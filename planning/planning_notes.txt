@@ -1,0 +1,30 @@
+Notes from November 18th
+- Include measures of uncertainty, with multiple runs and checks
+- Choose between paper or website
+- Ensure that there is no data leakage in project
+- Think about test suites that might be relevant to career path
+- Think about formatting answers so it's easier to evaluate
+- Include methods, discussion, measures of uncertainty 
+- Test things on a free model first - cost will be a concern. However, OpenCode offers, for 10$/month, access to many frontier models, etc.
+- Benchmarks tend to be saturated quickly
+- Reproducibility
+- Include pass^k/pass@k terminology 
+- Decided between 3-4 test suites
+- Difficulties of evaluating LLMs - defining parameters, context, long-horizon tasks
+- Reference "Bitter Lesson"
+- Self-bias, models favour their own responses, verbosity bias, position bias (prefer first answer), AI judges should be combined with human judgement
+- An application evolves overtime, but evaluation method should be fixed
+- AI as a judge? Probabilistic in nature.
+
+Ideas for benchmarking
+IMAGES
+- Handwriting: asking the model to read doctor's notes or poor handwriting
+- Reasoning based on photos (related to finances). For example, take a photo of some money and ask model to sum how much $$, give it a picture of a receipt and ask it to perform calculations (e.g. "Here's the receipt for a dinner I had with my 3 friends. How much should I e-transfer them")
+- Finding something (e.g. "I think I lost my keys. Here's a picture of my bedroom floor. I think I dropped it somewhere here. Can you find it?")
+- Food allergies given an ingredient list (e.g. "I have XYZ allergies. Given this ingredient list, is this safe for me to eat?")
+- Identifying/diagnosing medical conditions (e.g. MRI scans)
+- Categorizing/reasoning based on documents (e.g. "Look at this patient's assessment and the symptoms they checked off. Do they have X illness?" or "Based on this patient's demographic profile, do we need to provide special services (e.g. language translation, etc.?)")
+
+TEXT
+- Translation tasks: can the AI accurately navigate between multiple languages?
+- Reasoning but changing the phrasing of the questions (e.g. "What university did Abraham Lincoln's eldest sibling's great-great granddaughter graduate from?")
