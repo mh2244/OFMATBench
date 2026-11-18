@@ -15,8 +15,11 @@ Notes from November 18th
 - Self-bias, models favour their own responses, verbosity bias, position bias (prefer first answer), AI judges should be combined with human judgement
 - An application evolves overtime, but evaluation method should be fixed
 - AI as a judge? Probabilistic in nature.
+- Agentic evaluation? Or simply using the API? Mentioned that "reasoning replaced temperature".
+- Moreso concerned about broader notion of capability or ability that is difficult to make precise/measure, than the numerical scores on the benchmarks.
 
-Ideas for benchmarking
+Ideas for benchmarking:
+
 IMAGES
 - Handwriting: asking the model to read doctor's notes or poor handwriting
 - Reasoning based on photos (related to finances). For example, take a photo of some money and ask model to sum how much $$, give it a picture of a receipt and ask it to perform calculations (e.g. "Here's the receipt for a dinner I had with my 3 friends. How much should I e-transfer them")
