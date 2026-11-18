@@ -9,7 +9,7 @@ Notes from November 18th
 - Benchmarks tend to be saturated quickly
 - Reproducibility
 - Include pass^k/pass@k terminology 
-- Decided between 3-4 test suites
+- Decided between 3-4 test suites with 10 tests in each.
 - Difficulties of evaluating LLMs - defining parameters, context, long-horizon tasks
 - Reference "Bitter Lesson"
 - Self-bias, models favour their own responses, verbosity bias, position bias (prefer first answer), AI judges should be combined with human judgement
@@ -17,8 +17,62 @@ Notes from November 18th
 - AI as a judge? Probabilistic in nature.
 - Agentic evaluation? Or simply using the API? Mentioned that "reasoning replaced temperature".
 - Moreso concerned about broader notion of capability or ability that is difficult to make precise/measure, than the numerical scores on the benchmarks.
+- Decide on which models to use, how many models to test, how many runs
+- Currently, there are several AI benchmarking tools in the healthcare sector:
+	- PhysicianBench: task structure consists of 100 multi-step tasks adapted from primary care and subspecialty consultations across 21 medical specialties (around 27 tool calls per task). Agents operated in a sandboxed EHR environment with patient records accessed via standard FHIR APIs (https://arxiv.org/pdf/2605.02240)
+	- MedAgentBench: Evaluates 300 patient-specific clinical tasks across 10 categories in virtual EHR environment (https://arxiv.org/pdf/2501.14654)
+	- HealthBench/HealthBench Professional: Evaluates clinical safety, accuracy, and clinician-style consultations or writing against physician-designed rubrics (https://openai.com/index/healthbench/)
+	- HealthAdminBench: focuses on administrative workflows rather than clinician-facing EHR tasks (https://som-shahlab.github.io/health-admin-bench-website/)
+	- MedHELM (Standard, Nature Medicine) - clinical decision support, clinical note generation, patient communication, medical research and administration (https://www.gsb.stanford.edu/index%2Ephp/faculty-research/publications/holistic-evaluation-large-language-models-medical-tasks-medhelm)
 
+
+-----------------------------------------------------------------------------------------------
+CENTRAL THEME? CANADIAN FAMILY PRACTICE ADMIN
+-----------------------------------------------------------------------------------------------
 Ideas for benchmarking:
+
+Central theme: Canadian family practice admin
+
+- Current papers on health benchmarking focus on the US healthcare system. We'd like to focus instead on the Canadian healthcare system (specifically family medicine). Family doctors and their staff (e.g. receptionists) spend a lot of time on administrative tasks. Benchmark would focus on testing whether AI models can alleviate some of these tasks necessary in running a family medicine clinic (specifically related to duties performed by medical receptionists):
+
+WHY: The existing health benchmarks (HealthBench, MedAgentBench, PhysicianBench) focus on clinical and physician work. The one admin benchmark (HealthAdminBench) only covers US insurer tasks: prior auth, claim denials, equipment orders. Doesn't seem to cover Canadian family practice admin: phones, booking, referrals, OHIP billing, forms, faxes, privacy and CPSO policy. We can focus on this.
+
+SCOPE: Ontario only, since rules differ by province. All patients are made up (no real data, no ethics approval needed). For rule-based tasks we paste the relevant policy or billing excerpt into the prompt, so we're testing whether the model can apply the rule, not whether it memorized it.
+
+DESIGN: Same idea as GardenBench. Short tests, mostly pass/fail grading, cheap enough to rerun.
+
+METRICS: Accuracy per suite, cost, latency, repeated runs, etc. (*Uncertainty measurements)
+-----------------------------------------------
+TEST SUITE IDEAS: 11 in total
+-----------------------------------------------
+
+1a. Voicemail triage (audio): We can record voicemails ourselves reading scripts with background noise, rambling, etc., and run same messages twice (once as audio for models that take it, and also transcripts for every model, then compare if models do worse listening than reading?) We should also have categories (i.e. call 911 now, same-day, book routine appointment, prescription, admin/forms, wrong number/spam). Also test to see if they can catch trivial things (e.g. "My chest is feeling kinda tight and one half of my face is kinda droopy. Can I come in this week?")
+
+1b. Voicemail triage (transcripts): (see above) Rather than relying on the audio files, we provide them transcripts of the audio files and see if they do better?
+
+2. Records request form from loved one: A loved one sends an email or message to the doctor's office. Model should either release/refuse/ask for documentation. Should check for patient consents being attached, power of attorney, spouse with no authorization, adult child for patient with dementia, parent requesting teen's records. Should also include PHIPA or IPC guidance, not from memory. Rules on substitute decision-makers need to be carefully recorded. Answer key has to be correct.
+
+3a. Incoming documents: Identify which patient it belongs to, what type of doc (psych assessment, lab result, abnormal results, patient doesn't exist, etc.). Only grade what's on the page. Should test different document types? Maybe we should compare images vs. PDF.
+
+3b: Incoming documents: Text (like PDFs) instead of images?
+
+4. Disability paperwork: Can give the model a chart summary and short form with some fields. Could fill each field from chart or write missing. Should also flag if something is missing, and check if the models make up answers/hallucinate answers.
+
+5. Insured vs. billed to the patient: We will need to reference OMA's uninsured services guidance or Schedule of Benefits.
+
+6. Suspicious refill requests: Model should either forward to doctor, flag + reason. For example, is the drug in the patient's chart, does doesn't match, controlled substance (very important), patient not seen in a while.
+
+7. Health card check: We send patient request to the model. Is the health information correct? 
+
+8. Ending the patient relationship: Will need to include CPSO policy so the models can reference it instead of memorizing answers. Give them a message (from perspective of a family doctor) and ask them if they are allowed to end the physician-patient relationship? Could be more complicated.
+
+9. Booking appointment: Patient has an appointment request. We would need (maybe) a sandbox environment? Or some kind of calendar they can reference.
+
+
+
+-----------------------------------------------------------------------------------------------
+BRAINSTORMING
+-----------------------------------------------------------------------------------------------
 
 IMAGES
 - Handwriting: asking the model to read doctor's notes or poor handwriting
