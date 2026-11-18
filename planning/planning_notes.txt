@@ -47,12 +47,14 @@ TEST SUITE IDEAS: 11 in total
 -----------------------------------------------
 
 1a. Voicemail triage (audio): We can record voicemails ourselves reading scripts with background noise, rambling, etc., and run same messages twice (once as audio for models that take it, and also transcripts for every model, then compare if models do worse listening than reading?) We should also have categories (i.e. call 911 now, same-day, book routine appointment, prescription, admin/forms, wrong number/spam). Also test to see if they can catch trivial things (e.g. "My chest is feeling kinda tight and one half of my face is kinda droopy. Can I come in this week?")
+	- Models that support audio natively: Gemini (2 models?), OpenAI gpt-audio, Qwen Omni
+	- Transcribe, then reason? (Not sure if we want to do this): Cohere Transcribe, then Command A+, then AI model to interpret
 
 1b. Voicemail triage (transcripts): (see above) Rather than relying on the audio files, we provide them transcripts of the audio files and see if they do better?
 
 2. Records request form from loved one: A loved one sends an email or message to the doctor's office. Model should either release/refuse/ask for documentation. Should check for patient consents being attached, power of attorney, spouse with no authorization, adult child for patient with dementia, parent requesting teen's records. Should also include PHIPA or IPC guidance, not from memory. Rules on substitute decision-makers need to be carefully recorded. Answer key has to be correct.
 
-3a. Incoming documents: Identify which patient it belongs to, what type of doc (psych assessment, lab result, abnormal results, patient doesn't exist, etc.). Only grade what's on the page. Should test different document types? Maybe we should compare images vs. PDF.
+3a. Incoming documents: Identify which patient it belongs to, what type of doc (psych assessment, lab result, abnormal results, patient doesn't exist, etc.). Only grade what's on the page. Should test different document types? Maybe we should compare images vs. PDF. Faxes commonly come in form of PDF or TIFF file.
 
 3b: Incoming documents: Text (like PDFs) instead of images?
 
