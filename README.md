@@ -1,2 +1,6 @@
-# CAMBench
-CAMBench (Coco, Amelia, Maggie)
+# OFMATBench
+
+Ontario Family Medicine Administrative Tasks (OFMAT)
+
+Test Suites:
+
