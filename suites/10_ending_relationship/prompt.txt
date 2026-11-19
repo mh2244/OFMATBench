@@ -1,0 +1,3 @@
+DRAFT - copy the locked prompt from planning/suite_specs.md
+
+Using only the CPSO policy excerpt provided, decide whether the physician in this scenario may end the physician-patient relationship. Respond with only a JSON object with keys verdict and required_steps.

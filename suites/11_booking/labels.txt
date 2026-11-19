@@ -1,0 +1,2 @@
+a slot ID from the schedule
+NONE_AVAILABLE

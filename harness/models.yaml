@@ -1,0 +1,7 @@
+# Fill in exact model IDs from each provider's docs. Record them in the paper.
+models:
+  - name: example-model
+    provider: openai        # openai | google | anthropic | alibaba | cohere
+    model_id: TODO
+    audio: false            # true if used for suite 01
+runs_per_test: 3

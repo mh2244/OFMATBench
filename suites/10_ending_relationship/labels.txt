@@ -1,0 +1,2 @@
+verdict: ALLOWED, NOT_ALLOWED
+required_steps: list from a fixed set (to be defined from the policy text), or []

@@ -1,0 +1,1 @@
+Each field: value from chart, or MISSING
