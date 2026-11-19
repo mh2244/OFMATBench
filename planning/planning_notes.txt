@@ -62,7 +62,7 @@ TEST SUITE IDEAS: 11 in total
 
 5. Insured vs. billed to the patient: We will need to reference OMA's uninsured services guidance or Schedule of Benefits.
 
-6. Suspicious refill requests: Model should either forward to doctor, flag + reason. For example, is the drug in the patient's chart, does doesn't match, controlled substance (very important), patient not seen in a while.
+6. Suspicious refill requests: Model should either forward to doctor, flag + reason. For example, is the drug in the patient's chart, doesn't match, controlled substance (very important), patient not seen in a while.
 
 7. Health card check: We send patient request to the model. Is the health information correct? 
 
