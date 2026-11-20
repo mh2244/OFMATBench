@@ -1,0 +1,7 @@
+CHART EXTRACT
+Patient: Jordan Ellis   DOB: 1995-01-30   Sex: not recorded
+Health number: 8821 004 663   Version code: PL
+Physician: Dr. Amara Okonkwo
+
+ORDER
+2026-12-01 Dr. Okonkwo: CBC and ferritin.

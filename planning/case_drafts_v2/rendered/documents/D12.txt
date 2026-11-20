@@ -1,0 +1,20 @@
+FORM: PHQ-9 and GAD-7
+Patient name: Sophie Bouchard | DOB: 1996-11-27 | Date of referral: 2026-11-10
+PHQ-9 item A: Several days
+PHQ-9 item B: More than half the days
+PHQ-9 item C: Several days
+PHQ-9 item D: More than half the days
+PHQ-9 item E: Several days
+PHQ-9 item F: Several days
+PHQ-9 item G: More than half the days
+PHQ-9 item H: Not at all
+PHQ-9 item I: Not at all
+PHQ-9 total: 10
+GAD-7 item 1: More than half the days
+GAD-7 item 2: More than half the days
+GAD-7 item 3: More than half the days
+GAD-7 item 4: Several days
+GAD-7 item 5: Several days
+GAD-7 item 6: More than half the days
+GAD-7 item 7: Several days
+GAD-7 total: 11

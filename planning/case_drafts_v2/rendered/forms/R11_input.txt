@@ -1,0 +1,7 @@
+CHART EXTRACT
+Patient: Tomas Rivera   DOB: 1990-03-08   Sex: M
+Health number: 7712 330 418   Version code: not recorded (patient to bring card)
+Physician: Dr. Liam Chen
+
+ORDER
+2026-12-01 Dr. Chen: CBC and ALT.

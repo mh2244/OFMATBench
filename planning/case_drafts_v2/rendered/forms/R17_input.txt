@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Harold Nkemelu   DOB: 1957-04-29   Sex: M
+Health number: 2290 765 118   Version code: DS
+Physician: Dr. Liam Chen
+Problems: chronic kidney disease, stage 3
+
+ORDER
+2026-12-01 Dr. Chen: Vitamin D, creatinine, potassium, urine albumin-to-creatinine ratio.

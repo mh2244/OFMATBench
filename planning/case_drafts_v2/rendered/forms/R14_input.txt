@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Grace Lee   DOB: 1999-09-09   Sex: F
+Health number: 3995 880 370   Version code: MO
+Physician: Dr. Sophie Tremblay
+Problems: asthma
+
+ORDER
+2026-12-01 Dr. Tremblay: Urine pregnancy test and CBC.
