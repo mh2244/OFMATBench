@@ -12,9 +12,15 @@ Record each decision with a date so the group can see what is settled.
 - **Leakage:** repository private while the benchmark is in progress; no copied public cases.
 - **Metrics:** accuracy per suite, cost, latency, repeated runs (pass@k / pass^k), uncertainty.
 
+## Updated scope (Nov 20, 2026)
+
+- **Time available:** ten days.
+- **Five suites:** voicemail understanding, document routing, records access authorization, form completion, and appointment scheduling.
+- **Audio priority:** retain voicemail evaluation. Audio/transcript and scan/text inputs are conditions within suites, not separate suites.
+- **Working plan:** see [workflow.md](workflow.md) for the proposed ten-day schedule. Dataset sizes, model counts, and assignments remain proposals.
+
 ## To decide
 
-- [ ] Final number of suites (notes say 3–4 in one place, 11 in another)
 - [ ] Benchmark name (repo says OFMATBench, paper says CAMBench)
 - [ ] Paper vs. website
 - [ ] Which models, how many, how many runs per model
