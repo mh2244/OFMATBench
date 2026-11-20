@@ -59,3 +59,11 @@ suites/NN_name/
 - Never commit API keys. Put them in `.env` (already in `.gitignore`).
 - Keep the repository **private** until the benchmark is finished (prevents answer leakage).
 - Do not change a suite's prompt or labels after tests are written without telling the group.
+
+- Do not upload or paste any benchmark file (roster, tests, prompts, answer keys) into a chatbot app
+  (ChatGPT, Gemini, Claude, etc.). Models only see tests through the API, run by the harness, with tools off.
+- The roster's "Edge cases" tab and "Admin notes" column contain answers. Never send them to a model.
+- Draft answers must be checked by hand against the source document before becoming a ground_truth.txt.
+  Do not use a model we are evaluating to check answers.
+- Keep the repository private. Never commit API keys (use `.env`).
+- Do not change a suite's prompt or labels after tests are written without telling the group.

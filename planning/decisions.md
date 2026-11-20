@@ -14,7 +14,7 @@ Record each decision with a date so the group can see what is settled.
 
 ## To decide
 
-- [ ] Final number of suites (notes say 3–4 in one place, 11 in another; professor asked for 10–11)
+- [ ] Final number of suites (notes say 3–4 in one place, 11 in another)
 - [ ] Benchmark name (repo says OFMATBench, paper says CAMBench)
 - [ ] Paper vs. website
 - [ ] Which models, how many, how many runs per model
