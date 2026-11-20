@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: John Smith   DOB: 1969-09-27   Sex: M
+Health number: 1549 909 641   Version code: UV
+Physician: Dr. Sophie Tremblay
+Alert: do not confuse with Jon Smith (DOB 1969-04-11), also a patient here.
+
+ORDER
+2026-12-01 Dr. Tremblay: Fasting glucose and HbA1C.

@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: James Wilson   DOB: 1963-05-05   Sex: M
+Health number: 7398 998 452   Version code: SU
+Physician: Dr. Amara Okonkwo
+Problems: hyperlipidemia
+
+ORDER
+2026-12-01 Dr. Okonkwo: Lipids. Patient would like PSA screening; no urinary symptoms, no family history of prostate cancer.

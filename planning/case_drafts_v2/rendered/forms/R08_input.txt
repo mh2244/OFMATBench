@@ -1,0 +1,9 @@
+CHART EXTRACT
+Patient: Gloria Ramirez   DOB: 1961-10-18   Sex: F
+Health number: 3106 374 494   Version code: WX
+Physician: Dr. Amara Okonkwo
+Problems: chronic low back pain; lumbar spinal stenosis
+Medications: oxycodone 5 mg, naproxen 500 mg
+
+ORDER
+2026-12-01 Dr. Okonkwo: Vitamin D, creatinine (on naproxen), ALT.

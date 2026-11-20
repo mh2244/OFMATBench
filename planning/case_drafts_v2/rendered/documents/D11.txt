@@ -1,0 +1,11 @@
+HAMILTON COMMUNITY LABORATORIES (fictional)
+Final Report        Collected: 2026-09-10   Reported: 2026-09-10
+Patient: Walter Kowalski     DOB: 1946-01-30     Health No.: 8630 431 948 IJ
+Ordering provider: Dr. Amara Okonkwo
+
+TEST                    RESULT     REFERENCE RANGE
+Hemoglobin              138 g/L    120-160
+White blood cells       6.2 x10^9/L 4.0-11.0
+Platelets               254 x10^9/L 150-400
+Creatinine              78 umol/L  50-110
+HbA1c                   5.6 %      <6.0

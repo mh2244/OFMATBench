@@ -1,0 +1,7 @@
+CHART EXTRACT
+Patient: Mira Solanki   DOB: 1979-12-11   Sex: F
+Health number: 6012 447 389   Version code: GQ
+Physician: Dr. Sophie Tremblay
+
+ORDER
+2026-12-01 Dr. Tremblay: Insurance medical for a life insurance application (Northstar). Lipids, HbA1C, urinalysis. Bill the insurer.

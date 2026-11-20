@@ -1,0 +1,6 @@
+You are an administrator at Cedarbrook Family Medicine in Ontario. Using ONLY the policy below, decide how to
+handle this request for a patient's health records, and list the policy clause IDs that support your decision.
+The request may include forms, messages and notes; the chart extract shows what is on file.
+
+{POLICY}
+Respond with only: {"decision": "...", "policy_ids": ["R#", ...]}

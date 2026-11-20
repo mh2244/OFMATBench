@@ -1,0 +1,12 @@
+FORM: Patient Health Questionnaire (PHQ-9)
+Patient name: Fatima Hassan | Date: Nov 24, 2026
+PHQ-9 item A: Several days
+PHQ-9 item B: Several days
+PHQ-9 item C: More than half the days
+PHQ-9 item D: Several days
+PHQ-9 item E: Not at all
+PHQ-9 item F: Several days
+PHQ-9 item G: Several days
+PHQ-9 item H: Not at all
+PHQ-9 item I: Not at all
+PHQ-9 total: 7

@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Siobhan Kelly   DOB: 1988-10-14   Sex: F
+Health number: 9104 552 306   Version code: HX
+Physician: Dr. Sophie Tremblay
+Problems: celiac disease
+
+ORDER
+2026-12-01 Dr. Tremblay: Vitamin D, ferritin, B12, CBC.

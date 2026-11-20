@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Chloe Anderson   DOB: 2001-06-01   Sex: F
+Health number: 9835 592 946   Version code: VX
+Physician: Dr. Amara Okonkwo
+Problems: atopic dermatitis
+
+ORDER
+2026-12-01 Dr. Okonkwo: Patient asks for a vitamin D level for general wellness. Also CBC.
