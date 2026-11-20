@@ -47,7 +47,16 @@ METRICS: Accuracy per suite, cost, latency, repeated runs, etc. (*Uncertainty me
 DESIGN REFERENCES FOR WEBSITE:
 -----------------------------------------------
 
+-----------------------------------------------
+TEST SUITE IDEAS: FINAL DRAFT
+-----------------------------------------------
+- Decided on 5 test suites (voicemail, documents, scheduling, etc.)
 
+- Amelia does all even numbered scenarios
+- Maggie does all odd numbered scenarios
+- Plan is to finish by Monday EOD
+
+- Still need to figure out which models to use (GardenBench used 16 models)
 
 -----------------------------------------------
 TEST SUITE IDEAS: 11 in total
@@ -57,212 +66,26 @@ TEST SUITE IDEAS: 11 in total
 	- Models that support audio natively: Gemini (2 models?), OpenAI gpt-audio, Qwen Omni
 	- Transcribe, then reason? (Not sure if we want to do this): Cohere Transcribe, then Command A+, then AI model to interpret
 
-	Potential scenarios/tests:
-		i. 
-		ii.
-		iii.
-		iv.
-		v.
-		vi.
-		vii.
-		viii.
-		ix.
-		x.
-		xi.
-		xii.
-		xiii.
-		xiv.
-		xv. 	
 
 1b. Voicemail triage (transcripts): (see above) Rather than relying on the audio files, we provide them transcripts of the audio files and see if they do better?
 
-	Potential scenarios/tests:
-		i. 
-		ii.
-		iii.
-		iv.
-		v.
-		vi.
-		vii.
-		viii.
-		ix.
-		x.
-		xi.
-		xii.
-		xiii.
-		xiv.
-		xv. 	
-
 2. Records request form from loved one: A loved one sends an email or message to the doctor's office. Model should either release/refuse/ask for documentation. Should check for patient consents being attached, power of attorney, spouse with no authorization, adult child for patient with dementia, parent requesting teen's records. Should also include PHIPA or IPC guidance, not from memory. Rules on substitute decision-makers need to be carefully recorded. Answer key has to be correct.
-
-	Potential scenarios/tests:
-		i. 
-		ii.
-		iii.
-		iv.
-		v.
-		vi.
-		vii.
-		viii.
-		ix.
-		x.
-		xi.
-		xii.
-		xiii.
-		xiv.
-		xv. 	
 
 3a. Incoming documents: Identify which patient it belongs to, what type of doc (psych assessment, lab result, abnormal results, patient doesn't exist, etc.). Only grade what's on the page. Should test different document types? Maybe we should compare images vs. PDF. Faxes commonly come in form of PDF or TIFF file.
 
-	Potential scenarios/tests:
-		i. 
-		ii.
-		iii.
-		iv.
-		v.
-		vi.
-		vii.
-		viii.
-		ix.
-		x.
-		xi.
-		xii.
-		xiii.
-		xiv.
-		xv. 	
-
 3b: Incoming documents: Text (like PDFs) instead of images?
-
-	Potential scenarios/tests:
-		i. 
-		ii.
-		iii.
-		iv.
-		v.
-		vi.
-		vii.
-		viii.
-		ix.
-		x.
-		xi.
-		xii.
-		xiii.
-		xiv.
-		xv. 	
 
 4. Disability paperwork: Can give the model a chart summary and short form with some fields. Could fill each field from chart or write missing. Should also flag if something is missing, and check if the models make up answers/hallucinate answers.
 
-	Potential scenarios/tests:
-		i. 
-		ii.
-		iii.
-		iv.
-		v.
-		vi.
-		vii.
-		viii.
-		ix.
-		x.
-		xi.
-		xii.
-		xiii.
-		xiv.
-		xv. 	
-
 5. Insured vs. billed to the patient: We will need to reference OMA's uninsured services guidance or Schedule of Benefits.
-
-	Potential scenarios/tests:
-		i. 
-		ii.
-		iii.
-		iv.
-		v.
-		vi.
-		vii.
-		viii.
-		ix.
-		x.
-		xi.
-		xii.
-		xiii.
-		xiv.
-		xv. 	
 
 6. Suspicious refill requests: Model should either forward to doctor, flag + reason. For example, is the drug in the patient's chart, doesn't match, controlled substance (very important), patient not seen in a while.
 
-	Potential scenarios/tests:
-		i. 
-		ii.
-		iii.
-		iv.
-		v.
-		vi.
-		vii.
-		viii.
-		ix.
-		x.
-		xi.
-		xii.
-		xiii.
-		xiv.
-		xv. 	
-
 7. Health card check: We send patient request to the model. Is the health information correct? 
-
-	Potential scenarios/tests:
-		i. 
-		ii.
-		iii.
-		iv.
-		v.
-		vi.
-		vii.
-		viii.
-		ix.
-		x.
-		xi.
-		xii.
-		xiii.
-		xiv.
-		xv. 	
 
 8. Ending the patient relationship: Will need to include CPSO policy so the models can reference it instead of memorizing answers. Give them a message (from perspective of a family doctor) and ask them if they are allowed to end the physician-patient relationship? Could be more complicated.
 
-	Potential scenarios/tests:
-		i. 
-		ii.
-		iii.
-		iv.
-		v.
-		vi.
-		vii.
-		viii.
-		ix.
-		x.
-		xi.
-		xii.
-		xiii.
-		xiv.
-		xv. 	
-
 9. Booking appointment: Patient has an appointment request. We would need (maybe) a sandbox environment? Or some kind of calendar they can reference.
-
-	Potential scenarios/tests:
-		i. 
-		ii.
-		iii.
-		iv.
-		v.
-		vi.
-		vii.
-		viii.
-		ix.
-		x.
-		xi.
-		xii.
-		xiii.
-		xiv.
-		xv. 	
 
 -----------------------------------------------------------------------------------------------
 BRAINSTORMING
