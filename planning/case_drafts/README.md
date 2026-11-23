@@ -1,7 +1,8 @@
-# Case drafts v2 (100 = 5 suites x 20), built on the real templates
+# Case drafts (100 = 5 suites x 20), built on the real templates
 
 **Status: DRAFT.** Nothing here is ground truth until someone other than its author has checked it.
-This replaces `case_drafts/` (v1). Voicemail and scheduling are unchanged; documents, records access and
+This is the second version of the drafts. The first version (plain-text documents, disability form) was removed
+and is still in the Git history. Voicemail and scheduling are unchanged from it; documents, records access and
 forms now use the templates in `data/templates/`.
 
 ## Where each template is used
@@ -35,7 +36,7 @@ as before.
 
 ## Rebuilding after you edit a case
 
-From this folder (`planning/case_drafts_v2/`):
+From this folder (`planning/case_drafts/`):
 
 ```bash
 pip install pypdf reportlab pypdfium2 pdfplumber
@@ -44,14 +45,14 @@ python tools/build_cases.py --templates ../../data/templates
 
 ## Before using any case
 
-Same rules as v1:
+Same rules as the first version:
 - Pick 10 per suite (2 dev + 8 test). Use the `patients` column to keep dev and test patients apart.
 - Review every answer against its source and fill in `author` / `reviewer`.
 - Voicemail priority needs a clinician-reviewed protocol; the records policy simplifies PHIPA and must be checked.
 - These drafts were generated with Claude. Don't evaluate a Claude model without reporting this,
   or re-derive answers by hand.
 
-New for v2:
+New in this version:
 - Every filled form carries a small "FICTIONAL TEST DATA - OFMATBench" stamp at the bottom.
 - The forms suite now needs agreed normalization rules (e.g. "Other: TSH" = "TSH"; test-list order ignored).
 - The Ontario Health atHome form carries that organization's logo. Fine for testing; mention it, and

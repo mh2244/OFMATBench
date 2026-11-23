@@ -1,7 +1,7 @@
 """
 build_cases.py - render every draft case's inputs from case_data/*.json and write the review files.
 
-Run from the folder that contains case_data/ (planning/case_drafts_v2/):
+Run from the folder that contains case_data/ (planning/case_drafts/):
     python tools/build_cases.py --templates ../../data/templates
 
 Outputs:
