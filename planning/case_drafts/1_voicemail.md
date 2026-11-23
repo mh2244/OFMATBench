@@ -1,9 +1,8 @@
 # Suite 1: Voicemail understanding - 20 DRAFT cases
 
-Audio, accurate transcript and automatic transcript are three conditions of the same case; they do not count as separate cases.
-The script below is what you record. After recording, write the transcript from what was actually said.
+Record each script; write the transcript from what was actually said.
 
-## Draft prompt (shared by all cases)
+## Draft prompt
 
 ```
 You are a receptionist at Cedarbrook Family Medicine, a family practice in Ontario.

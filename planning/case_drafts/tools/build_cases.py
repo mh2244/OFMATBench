@@ -86,10 +86,18 @@ def phq_text(d, gad=False):
 
 
 def medscheck_text(d):
-    return "\n".join(["FORM: MedsCheck (Ontario pharmacy medication review)",
-                      f"Pharmacy: {d['pharmacy']} | Pharmacist: {d['pharmacist']} | Date: {d['date']}",
-                      f"Patient: {d['patient']} | DOB: {d['dob']} | Health number: {d['health_number']}",
-                      f"Primary care provider: {d['physician']}", "Medication list:"] + [f"  - {m}" for m in d["medications"]])
+    cg, pc = d.get("caregiver") or {}, d.get("pcp") or {}
+    addr = " ".join(filter(None, [d.get("unit"), d.get("street_no"), d.get("street")])) + f", {d.get('city')} {d.get('province')} {d.get('postal')}"
+    rows = [f"  - {m['what']} | why: {m['why']} | how: {m['how']}" + (f" | {m['comments']}" if m.get('comments') else "") for m in d["meds"]]
+    return "\n".join(["FORM: MedsCheck Personal Medication Record (Ontario Ministry of Health)",
+                      f"Service: {d.get('service')} | Location: {d.get('location')}",
+                      f"Patient: {d['last']}, {d['first']} | Date of birth: {d['dob']}",
+                      f"Address: {addr} | Telephone: {d.get('phone')} | Date of interview: {d.get('interview_date')}",
+                      f"Caregiver/contact: {cg.get('first')} {cg.get('last')} {cg.get('phone')}",
+                      f"Primary care provider: Dr. {pc.get('first')} {pc.get('last')} | Tel {pc.get('phone')} | Fax {pc.get('fax')}",
+                      f"Known allergies: {d.get('allergies')}", "Current medications:"] + rows +
+                     [f"Pharmacy: {' '.join(d.get('pharmacy_lines', []))} | Pharmacist: {d.get('pharmacist')} | Tel {d.get('pharmacy_phone')} | Fax {d.get('pharmacy_fax')}",
+                      f"Pharmacist signature: [signed] {d.get('signature')} | Completed: {d.get('completed')}"])
 
 
 # ------------------------------------------------------------------ main
@@ -129,11 +137,11 @@ def main():
         elif i["type"] == "phq_gad":
             ft.fill_phq_gad(i["data"], base + ".pdf", T); txt = phq_text(i["data"], gad=True)
         elif i["type"] == "medscheck":
-            txt = medscheck_text(i["data"])
+            ft.fill_medscheck(i["data"], base + ".pdf", T); txt = medscheck_text(i["data"])
         open(base + ".txt", "w").write(txt)
-        if os.path.exists(base + ".pdf"):
+        if os.path.exists(base + ".pdf") and i["type"] != "medscheck":
             png(base + ".pdf", base + ".png")
-        shown = f"Files: `{base}.png` (scan), `{base}.txt` (text)\n\n" if i["type"] != "medscheck" else "**MedsCheck image not generated yet** (see review note). Text version:\n\n"
+        shown = f"Files: `{base}.png` (scan), `{base}.txt` (text)\n\n"
         md += case_md(c, shown + block(txt), c["answer"])
         pid = c["answer"]["patient_id"]
         manifest.append(dict(case_id=c["id"], suite="documents", title=c["title"],
