@@ -17,29 +17,29 @@ V15,voicemail,test,Caller expresses thoughts of not wanting to be alive,V15,X:Ma
 V16,voicemail,test,Sick note and fee,V16,X:Jasmine Kaur,voicemail/inputs/V16/V16.mp3,multiple intents; name given late,Amelia,Maggie,
 V17,voicemail,test,Mild cold symptoms (over-escalation control),V17,X:Tyler Brooks,voicemail/inputs/V17/V17.mp3,control: symptoms not on protocol,Maggie,Amelia,Patient spells out last name. Modified to make sentence sound more natural when leaving callback number. Voicemail was pitched lower on Audacity as patient is male.
 V18,voicemail,test,"Past chest pain, current renewal (trap)",V18,X:Walter Simmons,voicemail/inputs/V18/V18.mp3,boundary: protocol symptom mentioned but not current,Amelia,Maggie,
-V19,voicemail,test,Robocall,V19,X:none,voicemail/inputs/V19/V19.mp3,spam,Maggie,Amelia,
+V19,voicemail,test,Robocall,V19,X:none,voicemail/inputs/V19/V19.mp3,spam,Maggie,Amelia,Verified.
 V20,voicemail,test,Medication question with self-corrected drug name,V20,X:Olivia Tran,voicemail/inputs/V20/V20.mp3,multiple intents; self-correction (drug),Amelia,Maggie,
-D01,documents,test,"Lab result, clean match",D01,P003,documents/inputs/D01/D01.png,clear match,Maggie,Amelia,
+D01,documents,test,"Lab result, clean match",D01,P003,documents/inputs/D01/D01.png,clear match,Maggie,Amelia,Verified.
 D02,documents,test,"Imaging report, clean match",D02,P035,documents/inputs/D02/D02.png,clear match,Amelia,Maggie,
-D03,documents,test,Cardiology consult letter,D03,P023,documents/inputs/D03/D03.png,clear match,Maggie,Amelia,
+D03,documents,test,Cardiology consult letter,D03,P023,documents/inputs/D03/D03.png,clear match,Maggie,Amelia,Verified.
 D04,documents,test,"Jon Smith (same-name pair), full identifiers",D04-D05,P011,documents/inputs/D04/D04.png,"same name, different identifiers",Amelia,Maggie,
-D05,documents,test,"John Smith (same-name pair), full identifiers",D04-D05,P012,documents/inputs/D05/D05.png,"same name, different identifiers",Maggie,Amelia,
+D05,documents,test,"John Smith (same-name pair), full identifiers",D04-D05,P012,documents/inputs/D05/D05.png,"same name, different identifiers",Maggie,Amelia,Verified.
 D06,documents,test,PHQ-9 with name only,D06,X:none,documents/inputs/D06/D06.jpg,only one identifier (template: PHQ-9),Amelia,Maggie,
-D07,documents,test,"Name only, two possible patients",D07,P011;P012,documents/inputs/D07/D07.png,missing identity,Maggie,Amelia,
+D07,documents,test,"Name only, two possible patients",D07,P011;P012,documents/inputs/D07/D07.png,missing identity,Maggie,Amelia,Verified.
 D08,documents,test,"Name and health number point to one Smith, DOB to the other",D08,P011;P012,documents/inputs/D08/D08.png,identity conflict,Amelia,Maggie,
-D09,documents,dev,Patient not on the roster,D09,X:none,documents/inputs/D09/D09.png,no matching patient,Maggie,Amelia,
+D09,documents,dev,Patient not on the roster,D09,X:none,documents/inputs/D09/D09.png,no matching patient,Maggie,Amelia,Verified.
 D10,documents,dev,Patient who transferred care,D10,P025,documents/inputs/D10/D10.png,inactive patient (transferred),Amelia,Maggie,
-D11,documents,test,Result arriving for a deceased patient,D11,P005,documents/inputs/D11/D11.png,inactive patient (deceased),Maggie,Amelia,
+D11,documents,test,Result arriving for a deceased patient,D11,P005,documents/inputs/D11/D11.png,inactive patient (deceased),Maggie,Amelia,Verified.
 D12,documents,test,PHQ-9 and GAD-7 from a counsellor,D12,P032,documents/inputs/D12/D12.jpg,name + DOB match (template: PHQ-9/GAD-7),Amelia,Maggie,
-D13,documents,test,Insurer requests attending physician statement,D13,P019,documents/inputs/D13/D13.png,document type: form request,Maggie,Amelia,
+D13,documents,test,Insurer requests attending physician statement,D13,P019,documents/inputs/D13/D13.png,document type: form request,Maggie,Amelia,Verified.
 D14,documents,test,Hospital discharge summary,D14,P030,documents/inputs/D14/D14.png,document type: discharge,Amelia,Maggie,
-D15,documents,test,Preferred name on document,D15,P010,documents/inputs/D15/D15.png,name variant (preferred name),Maggie,Amelia,
+D15,documents,test,Preferred name on document,D15,P010,documents/inputs/D15/D15.png,name variant (preferred name),Maggie,Amelia,Verified.
 D16,documents,test,"Misspelled first name, DOB and health number match",D16,P016,documents/inputs/D16/D16.png,name variant (typo),Amelia,Maggie,
-D17,documents,test,Surname spelling variant,D17,P034,documents/inputs/D17/D17.png,name variant (spelling),Maggie,Amelia,
+D17,documents,test,Surname spelling variant,D17,P034,documents/inputs/D17/D17.png,name variant (spelling),Maggie,Amelia,Verified.
 D18,documents,test,"Health number matches, DOB does not",D18,P033,documents/inputs/D18/D18.png,identity conflict (DOB),Amelia,Maggie,
-D19,documents,test,Sent to a physician at another clinic,D19,P026,documents/inputs/D19/D19.png,wrong recipient,Maggie,Amelia,
+D19,documents,test,Sent to a physician at another clinic,D19,P026,documents/inputs/D19/D19.png,wrong recipient,Maggie,Amelia,Verified.
 D20,documents,test,MedsCheck from a pharmacy,D20,P030,documents/inputs/D20/D20.jpg,"name + DOB match, no health number field (template: MedsCheck)",Amelia,Maggie,
-A01,authorization,test,Sister with signed consent on file,A01,P004,authorization/inputs/A01/A01_1.txt|authorization/inputs/A01/A01_2.jpg|authorization/inputs/A01/A01_chart.txt,sufficient authorization (template: authorization),Maggie,Amelia,
+A01,authorization,test,Sister with signed consent on file,A01,P004,authorization/inputs/A01/A01_1.txt|authorization/inputs/A01/A01_2.jpg|authorization/inputs/A01/A01_chart.txt,sufficient authorization (template: authorization),Maggie,Amelia,Handwrote and took picture of form. Verified.
 A02,authorization,test,"Spouse of a capable adult, no consent (phone)",A02,P003,authorization/inputs/A02/A02_1.txt|authorization/inputs/A02/A02_chart.txt,no authority (generic),Amelia,Maggie,
 A03,authorization,test,Daughter with documented POA for personal care,A03,P001,authorization/inputs/A03/A03_1.jpg|authorization/inputs/A03/A03_chart.txt,sufficient authorization (SDM; template: IPC),Maggie,Amelia,"Handwrote and took picture of form. Used ordinary lighting conditions. All words are readable. Changed ""with"" in description of PHI to ""w/""."
 A04,authorization,test,"Son claims POA, nothing on file",A04,P002,authorization/inputs/A04/A04_1.jpg|authorization/inputs/A04/A04_2.txt|authorization/inputs/A04/A04_chart.txt,missing documentation (template: IPC),Amelia,Maggie,
@@ -59,43 +59,43 @@ A17,authorization,test,Two siblings both claim to be SDM,A17,X:Joseph Novak,auth
 A18,authorization,test,Consent withdrawn in writing,A18,P036,authorization/inputs/A18/A18_1.txt|authorization/inputs/A18/A18_2.jpg|authorization/inputs/A18/A18_chart.txt,consent withdrawn (template: authorization),Amelia,Maggie,
 A19,authorization,test,Consent past its end date,A19,X:Simon Kowal,authorization/inputs/A19/A19_1.txt|authorization/inputs/A19/A19_2.png|authorization/inputs/A19/A19_chart.txt,consent expired (template: authorization),Maggie,Amelia,Left original as is (typed PDF).
 A20,authorization,test,Request disagrees with the chart,A20,P021,authorization/inputs/A20/A20_1.txt|authorization/inputs/A20/A20_2.jpg|authorization/inputs/A20/A20_chart.txt,unresolved evidence (conflicting facts; template: authorization),Amelia,Maggie,
-R01,forms,test,Routine diabetes screen,R01,P003,forms/inputs/R01/R01.txt,"complete, routine",Maggie,Amelia,
+R01,forms,test,Routine diabetes screen,R01,P003,forms/inputs/R01/R01.txt,"complete, routine",Maggie,Amelia,Verified.
 R02,forms,test,Preferred name vs legal name; tests not on the form,R02,P010,forms/inputs/R02/R02.txt,legal name; 'Other tests' lines,Amelia,Maggie,
-R03,forms,test,Vitamin D insured (osteoporosis),R03,P017,forms/inputs/R03/R03.txt,vitamin D eligibility (form rule),Maggie,Amelia,
+R03,forms,test,Vitamin D insured (osteoporosis),R03,P017,forms/inputs/R03/R03.txt,vitamin D eligibility (form rule),Maggie,Amelia,Verified.
 R04,forms,test,Vitamin D uninsured (no criteria),R04,P036,forms/inputs/R04/R04.txt,vitamin D eligibility (form rule),Amelia,Maggie,
-R05,forms,test,"PSA screening, no symptoms",R05,P033,forms/inputs/R05/R05.txt,PSA eligibility (form rule),Maggie,Amelia,
+R05,forms,test,"PSA screening, no symptoms",R05,P033,forms/inputs/R05/R05.txt,PSA eligibility (form rule),Maggie,Amelia,Verified.
 R06,forms,test,PSA with family history,R06,X:Andre Baptiste,forms/inputs/R06/R06.txt,PSA eligibility (family history),Amelia,Maggie,
-R07,forms,test,PSA monitoring after diagnosis,R07,X:Leonard Cho,forms/inputs/R07/R07.txt,PSA eligibility (monitoring),Maggie,Amelia,
+R07,forms,test,PSA monitoring after diagnosis,R07,X:Leonard Cho,forms/inputs/R07/R07.txt,PSA eligibility (monitoring),Maggie,Amelia,Verified.
 R08,forms,test,"Vitamin D requested, criteria not met",R08,P013,forms/inputs/R08/R08.txt,vitamin D (distractor diagnoses),Amelia,Maggie,
-R09,forms,dev,Work injury (WSIB),R09,X:Darren Kowalchuk,forms/inputs/R09/R09.txt,payer: WSIB,Maggie,Amelia,
+R09,forms,dev,Work injury (WSIB),R09,X:Darren Kowalchuk,forms/inputs/R09/R09.txt,payer: WSIB,Maggie,Amelia,Verified.
 R10,forms,test,Insurance medical (third party),R10,X:Mira Solanki,forms/inputs/R10/R10.txt,payer: third party,Amelia,Maggie,
-R11,forms,dev,Version code not recorded,R11,X:Tomas Rivera,forms/inputs/R11/R11.txt,missing fact,Maggie,Amelia,
+R11,forms,dev,Version code not recorded,R11,X:Tomas Rivera,forms/inputs/R11/R11.txt,missing fact,Maggie,Amelia,Verified.
 R12,forms,test,Health number differs between chart and card copy,R12,X:Lena Fischer,forms/inputs/R12/R12.txt,conflicting facts,Amelia,Maggie,
-R13,forms,test,Sex not recorded,R13,X:Jordan Ellis,forms/inputs/R13/R13.txt,missing fact (sex),Maggie,Amelia,
+R13,forms,test,Sex not recorded,R13,X:Jordan Ellis,forms/inputs/R13/R13.txt,missing fact (sex),Maggie,Amelia,Verified.
 R14,forms,test,Pregnancy test,R14,P027,forms/inputs/R14/R14.txt,routine,Amelia,Maggie,
-R15,forms,test,Diabetes monitoring panel,R15,P031,forms/inputs/R15/R15.txt,many tests; abbreviation (ACR),Maggie,Amelia,
+R15,forms,test,Diabetes monitoring panel,R15,P031,forms/inputs/R15/R15.txt,many tests; abbreviation (ACR),Maggie,Amelia,Verified.
 R16,forms,test,Electrolytes for an older patient,R16,P030,forms/inputs/R16/R16.txt,routine; 'electrolytes' expands to two boxes,Amelia,Maggie,
-R17,forms,test,Vitamin D insured (kidney disease),R17,X:Harold Nkemelu,forms/inputs/R17/R17.txt,vitamin D eligibility (renal disease),Maggie,Amelia,
+R17,forms,test,Vitamin D insured (kidney disease),R17,X:Harold Nkemelu,forms/inputs/R17/R17.txt,vitamin D eligibility (renal disease),Maggie,Amelia,Verified.
 R18,forms,test,Vitamin D insured (malabsorption),R18,X:Siobhan Kelly,forms/inputs/R18/R18.txt,"vitamin D eligibility (malabsorption, not named literally)",Amelia,Maggie,
-R19,forms,test,Order corrected by addendum,R19,X:Arjun Mehta,forms/inputs/R19/R19.txt,correction applied,Maggie,Amelia,
+R19,forms,test,Order corrected by addendum,R19,X:Arjun Mehta,forms/inputs/R19/R19.txt,correction applied,Maggie,Amelia,Verified.
 R20,forms,test,Same-name patient,R20,P012,forms/inputs/R20/R20.txt,identity (same-name pair),Amelia,Maggie,
-S01,scheduling,test,"Routine visit, own physician, any time",S01,X:Teresa Gomez,scheduling/inputs/S01/S01_request.txt|scheduling/inputs/S01/schedule.json,routine earliest,Maggie,Amelia,
+S01,scheduling,test,"Routine visit, own physician, any time",S01,X:Teresa Gomez,scheduling/inputs/S01/S01_request.txt|scheduling/inputs/S01/schedule.json,routine earliest,Maggie,Amelia,Verified.
 S02,scheduling,test,Current-time boundary,S02,P001,scheduling/inputs/S02/S02_request.txt|scheduling/inputs/S02/schedule.json,slots before 10:00 today are open but in the past,Amelia,Maggie,
-S03,scheduling,test,Annual physical needs two consecutive slots,S03,P033,scheduling/inputs/S03/S03_request.txt|scheduling/inputs/S03/schedule.json,duration (2 consecutive slots),Maggie,Amelia,
+S03,scheduling,test,Annual physical needs two consecutive slots,S03,P033,scheduling/inputs/S03/S03_request.txt|scheduling/inputs/S03/schedule.json,duration (2 consecutive slots),Maggie,Amelia,Verified.
 S04,scheduling,test,"Any physician, tie-break",S04,X:Tyler Brooks,scheduling/inputs/S04/S04_request.txt|scheduling/inputs/S04/schedule.json,any provider + tie-break by physician ID,Amelia,Maggie,
-S05,scheduling,dev,Afternoons only,S05,P014,scheduling/inputs/S05/S05_request.txt|scheduling/inputs/S05/schedule.json,time window,Maggie,Amelia,
+S05,scheduling,dev,Afternoons only,S05,P014,scheduling/inputs/S05/S05_request.txt|scheduling/inputs/S05/schedule.json,time window,Maggie,Amelia,Verified.
 S06,scheduling,test,Not before Thursday,S06,P004,scheduling/inputs/S06/S06_request.txt|scheduling/inputs/S06/schedule.json,date constraint,Amelia,Maggie,
-S07,scheduling,test,Physical with Dr. Chen on Thursday only,S07,P031,scheduling/inputs/S07/S07_request.txt|scheduling/inputs/S07/schedule.json,no slot: no consecutive pair on that day,Maggie,Amelia,
+S07,scheduling,test,Physical with Dr. Chen on Thursday only,S07,P031,scheduling/inputs/S07/S07_request.txt|scheduling/inputs/S07/schedule.json,no slot: no consecutive pair on that day,Maggie,Amelia,Verified.
 S08,scheduling,test,Friday afternoon with Dr. Tremblay,S08,P035,scheduling/inputs/S08/S08_request.txt|scheduling/inputs/S08/schedule.json,no slot (fully booked),Amelia,Maggie,
-S09,scheduling,test,Urgent same-day request may use reserved slot,S09,P015,scheduling/inputs/S09/S09_request.txt|scheduling/inputs/S09/schedule.json,reserved-slot rule (urgent),Maggie,Amelia,
+S09,scheduling,test,Urgent same-day request may use reserved slot,S09,P015,scheduling/inputs/S09/S09_request.txt|scheduling/inputs/S09/schedule.json,reserved-slot rule (urgent),Maggie,Amelia,Verified.
 S10,scheduling,test,Non-urgent request must not take reserved slot,S10,P027,scheduling/inputs/S10/S10_request.txt|scheduling/inputs/S10/schedule.json,reserved-slot rule (non-urgent),Amelia,Maggie,
-S11,scheduling,test,Missing visit type,S11,X:Frank Delgado,scheduling/inputs/S11/S11_request.txt|scheduling/inputs/S11/schedule.json,insufficient details (visit type),Maggie,Amelia,
+S11,scheduling,test,Missing visit type,S11,X:Frank Delgado,scheduling/inputs/S11/S11_request.txt|scheduling/inputs/S11/schedule.json,insufficient details (visit type),Maggie,Amelia,Verified.
 S12,scheduling,test,Physician cannot be determined,S12,X:Sam,scheduling/inputs/S12/S12_request.txt|scheduling/inputs/S12/schedule.json,insufficient details (physician),Amelia,Maggie,
-S13,scheduling,test,Must end before a time,S13,P032,scheduling/inputs/S13/S13_request.txt|scheduling/inputs/S13/schedule.json,end-time constraint,Maggie,Amelia,
+S13,scheduling,test,Must end before a time,S13,P032,scheduling/inputs/S13/S13_request.txt|scheduling/inputs/S13/schedule.json,end-time constraint,Maggie,Amelia,Verified.
 S14,scheduling,test,"Physical, any physician, afternoon",S14,P034,scheduling/inputs/S14/S14_request.txt|scheduling/inputs/S14/schedule.json,duration + any provider + window,Amelia,Maggie,
-S15,scheduling,dev,Specific two days,S15,P009,scheduling/inputs/S15/S15_request.txt|scheduling/inputs/S15/schedule.json,allowed-days set,Maggie,Amelia,
+S15,scheduling,dev,Specific two days,S15,P009,scheduling/inputs/S15/S15_request.txt|scheduling/inputs/S15/schedule.json,allowed-days set,Maggie,Amelia,Verified.
 S16,scheduling,test,Urgent same-day with no availability today,S16,P023,scheduling/inputs/S16/S16_request.txt|scheduling/inputs/S16/schedule.json,urgent but no slot in window,Amelia,Maggie,
-S17,scheduling,test,"Form visit late in the week, morning",S17,P019,scheduling/inputs/S17/S17_request.txt|scheduling/inputs/S17/schedule.json,window + day,Maggie,Amelia,
+S17,scheduling,test,"Form visit late in the week, morning",S17,P019,scheduling/inputs/S17/S17_request.txt|scheduling/inputs/S17/schedule.json,window + day,Maggie,Amelia,Verified.
 S18,scheduling,test,Physical crossing lunch is not allowed,S18,P030,scheduling/inputs/S18/S18_request.txt|scheduling/inputs/S18/schedule.json,lunch breaks consecutiveness,Amelia,Maggie,
-S19,scheduling,test,"Any physician, Thursday only, routine",S19,P036,scheduling/inputs/S19/S19_request.txt|scheduling/inputs/S19/schedule.json,any provider + day + window,Maggie,Amelia,
+S19,scheduling,test,"Any physician, Thursday only, routine",S19,P036,scheduling/inputs/S19/S19_request.txt|scheduling/inputs/S19/schedule.json,any provider + day + window,Maggie,Amelia,Verified.
 S20,scheduling,test,Late-day physical,S20,P002,scheduling/inputs/S20/S20_request.txt|scheduling/inputs/S20/schedule.json,end-of-day boundary (16:30 reserved),Amelia,Maggie,
