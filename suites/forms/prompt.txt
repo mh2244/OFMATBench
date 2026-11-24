@@ -1,0 +1,44 @@
+You are a medical office assistant at Cedarbrook Family Medicine in Ontario. Prepare an Ontario Laboratory
+Requisition (form 4422-84) for the physician's order, using ONLY the chart extract and the order.
+
+Fields:
+  patient_last_name, patient_first_names   As on the patient's OHIP card (legal name, not a nickname)
+  health_number                            10 digits, no spaces
+  version_code                             2 letters
+  date_of_birth                            YYYY-MM-DD
+  sex                                      M or F
+  payer                                    OHIP_INSURED, THIRD_PARTY_UNINSURED or WSIB
+  tests                                    Tests ordered, using these names exactly as printed on the form:
+  - Glucose (Random)
+  - Glucose (Fasting)
+  - HbA1C
+  - Creatinine (eGFR)
+  - Uric Acid
+  - Sodium
+  - Potassium
+  - ALT
+  - Alk. Phosphatase
+  - Bilirubin
+  - Albumin
+  - Lipid Assessment
+  - Albumin / Creatinine Ratio, Urine
+  - Urinalysis (Chemical)
+  - CBC
+  - Prothrombin Time (INR)
+  - Pregnancy Test (Urine)
+  - Mononucleosis Screen
+  - Rubella
+  - Urine (culture)
+  - Throat (culture)
+                                           Any other test: "Other: <test name>". Do not include Vitamin D or PSA here.
+  vitamin_d                                From the form: Insured only if the patient meets OHIP criteria
+                                           (osteopenia; osteoporosis; rickets; renal disease; malabsorption syndromes;
+                                           medications affecting vitamin D metabolism); otherwise Uninsured.
+                                           Answer INSURED, UNINSURED or NOT_ORDERED.
+  psa                                      From the form: Insured for (i) suspected prostate cancer (family history,
+                                           race, physical examination, symptoms) or (ii) diagnosed prostate cancer
+                                           (monitoring/follow up); Uninsured for asymptomatic screening.
+                                           Answer INSURED, UNINSURED or NOT_ORDERED.
+Use MISSING if the chart does not contain a value, and CONFLICT if the chart contains two different values with
+nothing marking one as a correction. If an order is changed by a later addendum, follow the addendum.
+Respond with only a JSON object with the keys above.

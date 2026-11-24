@@ -1,0 +1,14 @@
+FORM: MedsCheck Personal Medication Record (Ontario Ministry of Health)
+Service: Annual MedsCheck | Location: Pharmacy
+Patient: Wright, Evelyn | Date of birth: 1930/01/11
+Address: 27 Willow Dr, Burlington ON L7R 2K4 | Telephone: (905) 555-0147 | Date of interview: 2026/11/25
+Caregiver/contact: Ruth Wright (905) 555-0163
+Primary care provider: Dr. Amara Okonkwo | Tel (905) 555-0100 | Fax (905) 555-0101
+Known allergies: No known drug allergies
+Current medications:
+  - Apixaban 2.5 mg tablet | why: Atrial fibrillation | how: 1 tablet by mouth twice daily
+  - Ramipril 2.5 mg capsule | why: High blood pressure | how: 1 capsule by mouth once daily
+  - Acetaminophen 500 mg tablet (OTC) | why: Knee pain | how: 1-2 tablets as needed, max 6/day | Non-prescription
+  - Vitamin D3 1000 IU tablet | why: Supplement | how: 1 tablet daily | Natural health product
+Pharmacy: Lakeview Pharmacy 12 Lakeshore Rd Burlington ON L7R 1A1 | Pharmacist: Alicia Reyes, RPh | Tel (905) 555-0190 | Fax (905) 555-0191
+Pharmacist signature: [signed] A. Reyes | Completed: 2026/11/25

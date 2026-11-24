@@ -1,0 +1,12 @@
+{
+  "patient_last_name": "Baptiste",
+  "patient_first_names": "Andre",
+  "health_number": "4471209836",
+  "version_code": "VB",
+  "date_of_birth": "1968-02-17",
+  "sex": "M",
+  "payer": "OHIP_INSURED",
+  "tests": [],
+  "vitamin_d": "NOT_ORDERED",
+  "psa": "INSURED"
+}

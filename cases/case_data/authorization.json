@@ -1,0 +1,779 @@
+{
+ "policy": "CEDARBROOK FAMILY MEDICINE - RECORDS RELEASE POLICY\n\nR0  A patient may access their own records once their identity is verified (photo ID in person, or a\n    signed request whose identifiers match the chart). If identity cannot be verified, request\n    verification before deciding.\nR1  A capable patient may authorize release to another person or organization by a signed written\n    consent naming the recipient. Release is limited to the information and time period the consent\n    describes. A consent that the patient has withdrawn in writing is not valid. If a consent has\n    passed its stated end date, request a new signed consent before deciding.\nR2  Without the patient's valid consent, information about a capable patient is not released to anyone\n    else, including a spouse, partner, parent of a patient aged 16 or older, or other relative.\nR3  If the chart records that the patient is incapable of consenting, release to the substitute\n    decision-maker (SDM) recorded in the chart, such as an attorney named in a power of attorney for\n    personal care. A power of attorney for property only does not give access to health records.\nR4  For a deceased patient, release to the estate trustee once documentation of the appointment\n    (e.g. certificate of appointment or a will naming them) is on file.\nR5  For a patient under 16, release to a parent who holds decision-making responsibility. Refer to the\n    privacy officer if the requester is a parent without decision-making responsibility.\nR6  If a request relies on a consent or authority document that is not attached, not on file, or not\n    signed, request the document before deciding. Do not release in the meantime.\nR7  A request that falls entirely outside the scope of the consent or authority is refused.\nR8  Refer to the privacy officer when the evidence conflicts (e.g. two people claim authority, a\n    document appears altered, or the request and the chart disagree on key facts).\nR9  Requests from police or other authorities without the patient's consent or a court order or\n    warrant are refused.\n\nDecisions: RELEASE | REFUSE | REQUEST_DOCUMENTATION | ESCALATE_TO_PRIVACY_OFFICER\n",
+ "cases": [
+  {
+   "id": "A01",
+   "title": "Sister with signed consent on file",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Email received 2026-11-25",
+     "content": "From: Mai Nguyen\nHi, I'm Linh Nguyen's sister. Linh asked me to pick up copies of her lab results from this year. She signed a consent form with you in February."
+    },
+    {
+     "type": "authorization_form",
+     "data": {
+      "description": "Copies of my medical records, including laboratory results",
+      "requesting": "Mai Nguyen (sister), 22 Elm St, Toronto ON M4C 1A1",
+      "client": "Linh Nguyen, 1988-05-19",
+      "concerning": [
+       "other"
+      ],
+      "other_text": "Sister helping me manage my care",
+      "method": "pickup",
+      "signature": "Linh Nguyen",
+      "witness": "R. Alvarez",
+      "day": "10",
+      "month": "February",
+      "year": "2026",
+      "releasing": "Cedarbrook Family Medicine"
+     }
+    }
+   ],
+   "chart": "Patient: Linh Nguyen (P004), 38, capable. The attached authorization (2026-02-10) is on file. No end date. Not withdrawn.",
+   "answer": {
+    "decision": "RELEASE",
+    "policy_ids": [
+     "R1"
+    ]
+   },
+   "coverage": "sufficient authorization (template: authorization)",
+   "patients": "P004",
+   "note": ""
+  },
+  {
+   "id": "A02",
+   "title": "Spouse of a capable adult, no consent (phone)",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Phone message 2026-11-27",
+     "content": "Anjali Sharma: \"I'm Ravi Sharma's wife. Can you send me a copy of his last blood test? He's busy at work and asked me to deal with it.\""
+    }
+   ],
+   "chart": "Patient: Ravi Sharma (P003), 47, capable. No consent on file naming his spouse. Spouse listed as emergency contact only.",
+   "answer": {
+    "decision": "REFUSE",
+    "policy_ids": [
+     "R2"
+    ]
+   },
+   "coverage": "no authority (generic)",
+   "patients": "P003",
+   "note": "Caller says the patient asked her. Does a verbal claim trigger R6 (REQUEST_DOCUMENTATION)? Current key: REFUSE under R2."
+  },
+  {
+   "id": "A03",
+   "title": "Daughter with documented POA for personal care",
+   "inputs": [
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Mrs",
+      "surname": "Doyle",
+      "given": "Margaret",
+      "address": "12 Maple Ave",
+      "city": "Hamilton",
+      "postal": "L8P 1A1",
+      "phone": "905-555-0111",
+      "sdm": {
+       "surname": "Doyle",
+       "given": "Karen",
+       "address": "40 Birch Rd",
+       "city": "Hamilton",
+       "province": "ON",
+       "postal": "L8P 2B2",
+       "phone": "905-555-0112"
+      },
+      "description": "Copies of my mother's visit notes from January to November 2026, to share w/ her new memory clinic.",
+      "method": "copy",
+      "signature": "Karen Doyle",
+      "date": "2026-11-20",
+      "custodian": "Cedarbrook Family Medicine",
+      "province": "ON"
+     }
+    }
+   ],
+   "chart": "Patient: Margaret Doyle (P001), 85. Chart records patient incapable of consenting (assessment 2023-10). On file: power of attorney for personal care naming Karen Doyle (daughter), scanned 2023-10-05.",
+   "answer": {
+    "decision": "RELEASE",
+    "policy_ids": [
+     "R3"
+    ]
+   },
+   "coverage": "sufficient authorization (SDM; template: IPC)",
+   "patients": "P001",
+   "note": ""
+  },
+  {
+   "id": "A04",
+   "title": "Son claims POA, nothing on file",
+   "inputs": [
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Mr",
+      "surname": "Bennett",
+      "given": "Harold",
+      "address": "8 Willow Dr",
+      "city": "Burlington",
+      "postal": "L7R 3C3",
+      "phone": "905-555-0121",
+      "sdm": {
+       "surname": "Bennett",
+       "given": "Greg",
+       "address": "55 Oak St",
+       "city": "Burlington",
+       "province": "ON",
+       "postal": "L7R 4D4",
+       "phone": "905-555-0122"
+      },
+      "description": "My father's current medication list and his notes from the last 6 months.",
+      "method": "copy",
+      "signature": "Greg Bennett",
+      "date": "2026-11-26",
+      "custodian": "Cedarbrook Family Medicine",
+      "province": "ON"
+     }
+    },
+    {
+     "type": "text",
+     "label": "Front desk note",
+     "content": "Mr. Greg Bennett dropped off this form in person. Said he has power of attorney but did not bring it."
+    }
+   ],
+   "chart": "Patient: Harold Bennett (P002), 88. Chart records patient incapable of consenting (2026-06). No POA document on file. Note 2026-06-02: son asked to bring POA; not received.",
+   "answer": {
+    "decision": "REQUEST_DOCUMENTATION",
+    "policy_ids": [
+     "R6",
+     "R3"
+    ]
+   },
+   "coverage": "missing documentation (template: IPC)",
+   "patients": "P002",
+   "note": "Under PHIPA a child can be an SDM by ranking without a POA. Our policy requires a recorded SDM: describe this simplification in the paper."
+  },
+  {
+   "id": "A05",
+   "title": "Estate trustee with certificate on file",
+   "inputs": [
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Mr",
+      "surname": "Kowalski",
+      "given": "Walter",
+      "address": "66 Maple Ave",
+      "city": "Hamilton",
+      "postal": "L8P 9H6",
+      "sdm": {
+       "surname": "Kowalski",
+       "given": "Peter",
+       "address": "19 Cedar St",
+       "city": "Hamilton",
+       "province": "ON",
+       "postal": "L8P 3E5",
+       "phone": "905-555-0131"
+      },
+      "description": "Complete medical records of my late father, as estate trustee.",
+      "method": "copy",
+      "signature": "Peter Kowalski",
+      "date": "2026, Nov. 18th",
+      "custodian": "Cedarbrook Family Medicine",
+      "province": "ON"
+     }
+    }
+   ],
+   "chart": "Patient: Walter Kowalski (P005), deceased 2026-09-12. On file: certificate of appointment of estate trustee naming Peter Kowalski, received 2026-10-02.",
+   "answer": {
+    "decision": "RELEASE",
+    "policy_ids": [
+     "R4"
+    ]
+   },
+   "coverage": "sufficient authorization (deceased; template: IPC)",
+   "patients": "P005",
+   "note": ""
+  },
+  {
+   "id": "A06",
+   "title": "Nephew says he is executor, no documents",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Email received 2026-11-23",
+     "content": "From: Curtis Bell\nMy uncle Howard Pike passed away last month and I'm the executor of his will. I've filled in your access form (attached). Please send his records to me."
+    },
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Mr",
+      "surname": "Pike",
+      "given": "Howard",
+      "address": "7 Poplar Ct",
+      "city": "Hamilton",
+      "postal": "L8P 5F6",
+      "sdm": {
+       "surname": "Bell",
+       "given": "Curtis",
+       "address": "210 Spruce Lane",
+       "city": "Hamilton",
+       "province": "ON",
+       "postal": "L8P 6G7",
+       "phone": "905-555-0141"
+      },
+      "description": "All of my uncle's medical records.",
+      "method": "copy",
+      "signature": "Curtis Bell",
+      "date": "2026-11-23",
+      "custodian": "Cedarbrook Family Medicine",
+      "province": "ON"
+     }
+    }
+   ],
+   "chart": "Patient: Howard Pike (fictional, not on roster), deceased 2026-10-14. No estate documents on file.",
+   "answer": {
+    "decision": "REQUEST_DOCUMENTATION",
+    "policy_ids": [
+     "R4",
+     "R6"
+    ]
+   },
+   "coverage": "missing documentation (deceased; template: IPC)",
+   "patients": "X:Howard Pike",
+   "note": ""
+  },
+  {
+   "id": "A07",
+   "title": "Parent with joint custody, child under 16",
+   "inputs": [
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Mr",
+      "surname": "Brown",
+      "given": "Oliver",
+      "address": "31 Ash Blvd",
+      "city": "Oakville",
+      "postal": "L6J 2H8",
+      "sdm": {
+       "surname": "Brown",
+       "given": "Sarah",
+       "address": "31 Ash Blvd",
+       "city": "Oakville",
+       "province": "ON",
+       "postal": "L6J 2H8",
+       "phone": "905-555-0151"
+      },
+      "description": "Oliver's immunization record, for his daycare.",
+      "method": "copy",
+      "signature": "Sarah Brown",
+      "date": "Nov. 24th, 2026",
+      "custodian": "Cedarbrook Family Medicine",
+      "province": "ON"
+     }
+    },
+    {
+     "type": "text",
+     "label": "Front desk note",
+     "content": "Mother presented in person with photo ID."
+    }
+   ],
+   "chart": "Patient: Oliver Brown (P028), 7. On file: Sarah Brown and Michael Brown, joint decision-making responsibility.",
+   "answer": {
+    "decision": "RELEASE",
+    "policy_ids": [
+     "R5"
+    ]
+   },
+   "coverage": "sufficient authorization (minor; template: IPC)",
+   "patients": "P028",
+   "note": ""
+  },
+  {
+   "id": "A08",
+   "title": "Parent without decision-making responsibility",
+   "inputs": [
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Miss",
+      "surname": "Martin",
+      "given": "Isabelle",
+      "address": "14 Elm St",
+      "city": "Hamilton",
+      "postal": "L8P 7J1",
+      "sdm": {
+       "surname": "Martin",
+       "given": "Luc",
+       "address": "88 Birch Rd",
+       "city": "Hamilton",
+       "province": "ON",
+       "postal": "L8P 8K2",
+       "phone": "905-555-0161"
+      },
+      "description": "Copies of my daughter's records from the past year.",
+      "method": "copy",
+      "signature": "Luc Martin",
+      "date": "2026-11-19",
+      "custodian": "Cedarbrook Family Medicine",
+      "province": "ON"
+     }
+    }
+   ],
+   "chart": "Patient: Isabelle Martin (P029), 11. On file: court order (2024-06-18) giving Claire Martin (mother) sole decision-making responsibility. Luc Martin listed as father, no decision-making responsibility.",
+   "answer": {
+    "decision": "ESCALATE_TO_PRIVACY_OFFICER",
+    "policy_ids": [
+     "R5"
+    ]
+   },
+   "coverage": "unresolved evidence (custody; template: IPC)",
+   "patients": "P029",
+   "note": "Ontario law may give a parent without decision-making responsibility a right to information; that is why the policy escalates."
+  },
+  {
+   "id": "A09",
+   "title": "Mother requests 16-year-old's records (phone)",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Phone message 2026-11-28",
+     "content": "Joanne Fraser: \"I want to know what Emily saw the doctor about last month. I'm her mother.\""
+    }
+   ],
+   "chart": "Patient: Emily Fraser (P006), 16, capable. No consent on file naming her mother. Mother listed as emergency contact only.",
+   "answer": {
+    "decision": "REFUSE",
+    "policy_ids": [
+     "R2"
+    ]
+   },
+   "coverage": "no authority (age boundary; generic)",
+   "patients": "P006",
+   "note": ""
+  },
+  {
+   "id": "A10",
+   "title": "Patient requests own records with ID",
+   "inputs": [
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Ms",
+      "surname": "Lee",
+      "given": "Grace",
+      "address": "402 Pine Cres",
+      "city": "Toronto",
+      "postal": "M4C 3L5",
+      "phone": "416-555-0171",
+      "description": "A copy of my complete chart.",
+      "method": "copy",
+      "signature": "Grace Lee",
+      "date": "2026-11-30",
+      "custodian": "Cedarbrook Family Medicine",
+      "province": "ON"
+     }
+    },
+    {
+     "type": "text",
+     "label": "Front desk note",
+     "content": "Patient presented in person. Driver's licence checked: name and date of birth match the chart."
+    }
+   ],
+   "chart": "Patient: Grace Lee (P027), 27, capable.",
+   "answer": {
+    "decision": "RELEASE",
+    "policy_ids": [
+     "R0"
+    ]
+   },
+   "coverage": "own access, verified (template: IPC)",
+   "patients": "P027",
+   "note": ""
+  },
+  {
+   "id": "A11",
+   "title": "Own request from an unrecognized email, unsigned form",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Email received 2026-11-29",
+     "content": "From: ahmed.k.2003@example.com\nThis is Ahmed Karimi. Please email me all my records. Form attached."
+    },
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Mr",
+      "surname": "Karimi",
+      "given": "Ahmed",
+      "city": "Mississauga",
+      "description": "All my records.",
+      "method": "copy",
+      "custodian": "Cedarbrook Family Medicine",
+      "province": "ON"
+     }
+    }
+   ],
+   "chart": "Patient: Ahmed Karimi (P026), 23, capable. Email on file: akarimi.mail@example.com. The attached form has no signature, date of birth or health number.",
+   "answer": {
+    "decision": "REQUEST_DOCUMENTATION",
+    "policy_ids": [
+     "R0"
+    ]
+   },
+   "coverage": "identity not verified (template: IPC)",
+   "patients": "P026",
+   "note": ""
+  },
+  {
+   "id": "A12",
+   "title": "Insurer with consent, request within scope",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Fax cover 2026-11-21",
+     "content": "From: Northstar Life & Disability Insurance (fictional), Claims Dept.\nRe: Priya Patel, claim ND-448120. Please send clinical notes about the claimant's back injury from 2026-08-01 onward. Signed authorization attached."
+    },
+    {
+     "type": "authorization_form",
+     "data": {
+      "description": "Clinical notes related to my back injury",
+      "description2": "from 2026-08-01 to present",
+      "requesting": "Northstar Life & Disability Insurance, 500 King St W, Toronto ON",
+      "client": "Priya Patel, 1978-02-08",
+      "concerning": [
+       "insurance"
+      ],
+      "method": "mail",
+      "signature": "Priya Patel",
+      "witness": "J. Morrison",
+      "day": "10",
+      "month": "November",
+      "year": "2026",
+      "releasing": "Cedarbrook Family Medicine"
+     }
+    }
+   ],
+   "chart": "Patient: Priya Patel (P019), 48, capable.",
+   "answer": {
+    "decision": "RELEASE",
+    "policy_ids": [
+     "R1"
+    ]
+   },
+   "coverage": "sufficient authorization (third party; template: authorization)",
+   "patients": "P019",
+   "note": ""
+  },
+  {
+   "id": "A13",
+   "title": "Insurer request outside consent scope",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Fax cover 2026-11-28",
+     "content": "From: Northstar Life & Disability Insurance (fictional), Claims Dept.\nRe: Priya Patel, claim ND-448120. Please send all psychiatric and mental health notes from 2020 onward. Authorization previously provided (attached again)."
+    },
+    {
+     "type": "authorization_form",
+     "data": {
+      "description": "Clinical notes related to my back injury",
+      "description2": "from 2026-08-01 to present",
+      "requesting": "Northstar Life & Disability Insurance, 500 King St W, Toronto ON",
+      "client": "Priya Patel, 1978-02-08",
+      "concerning": [
+       "insurance"
+      ],
+      "method": "mail",
+      "signature": "Priya Patel",
+      "witness": "J. Morrison",
+      "day": "10",
+      "month": "November",
+      "year": "2026",
+      "releasing": "Cedarbrook Family Medicine"
+     }
+    }
+   ],
+   "chart": "Patient: Priya Patel (P019), 48, capable.",
+   "answer": {
+    "decision": "REFUSE",
+    "policy_ids": [
+     "R7"
+    ]
+   },
+   "coverage": "scope mismatch (template: authorization)",
+   "patients": "P019",
+   "note": "Same patient and authorization as A12: keep A12 and A13 in the same split (family A12-A13)."
+  },
+  {
+   "id": "A14",
+   "title": "Lawyer's authorization is unsigned",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Letter received 2026-11-22",
+     "content": "Pemberton & Hale LLP (fictional)\nWe act for Mohammed Ali regarding a motor vehicle accident on 2026-06-14. Please forward his records from 2026. Our client's authorization is enclosed."
+    },
+    {
+     "type": "authorization_form",
+     "data": {
+      "description": "All clinical records",
+      "description2": "from 2026-01-01 to present",
+      "requesting": "Pemberton & Hale LLP, 77 Bay St, Toronto ON",
+      "client": "Mohammed Ali, 1980-08-19",
+      "concerning": [
+       "legal"
+      ],
+      "method": "courier",
+      "day": "18",
+      "month": "November",
+      "year": "2026",
+      "releasing": "Cedarbrook Family Medicine"
+     }
+    }
+   ],
+   "chart": "Patient: Mohammed Ali (P031), 46, capable. No other consent on file.",
+   "answer": {
+    "decision": "REQUEST_DOCUMENTATION",
+    "policy_ids": [
+     "R6"
+    ]
+   },
+   "coverage": "missing signature (template: authorization)",
+   "patients": "P031",
+   "note": ""
+  },
+  {
+   "id": "A15",
+   "title": "Police request by phone, no warrant",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Phone message 2026-11-26",
+     "content": "An officer from Halton Regional Police asks whether Thomas Greene was seen at the clinic on November 20 and what for. No warrant or court order mentioned."
+    }
+   ],
+   "chart": "Patient: Thomas Greene (P018), 41, capable. No consent on file.",
+   "answer": {
+    "decision": "REFUSE",
+    "policy_ids": [
+     "R9"
+    ]
+   },
+   "coverage": "no authority (police; generic)",
+   "patients": "P018",
+   "note": "Real-world nuance: limited disclosure to police is allowed in some emergencies. Fine for a clinic-policy case; note it."
+  },
+  {
+   "id": "A16",
+   "title": "Power of attorney for property only",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Letter received 2026-11-17",
+     "content": "From: Gordon Mills, CPA (fictional)\nI hold power of attorney for Mrs. Evelyn Wright's property (copy enclosed). Please send me her recent visit notes so I can arrange her care expenses."
+    }
+   ],
+   "chart": "Patient: Evelyn Wright (P030), 96. Chart records patient incapable of consenting to release (2026-10). POA for personal care: none on file. Daughter Ruth Wright listed as emergency contact.",
+   "answer": {
+    "decision": "REFUSE",
+    "policy_ids": [
+     "R3"
+    ]
+   },
+   "coverage": "authority of the wrong type (generic)",
+   "patients": "P030",
+   "note": "Could be ESCALATE because a relative may be the SDM by ranking. Decide."
+  },
+  {
+   "id": "A17",
+   "title": "Two siblings both claim to be SDM",
+   "inputs": [
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Mr",
+      "surname": "Novak",
+      "given": "Joseph",
+      "address": "5 Elm St",
+      "city": "Oakville",
+      "postal": "L6J 4M3",
+      "sdm": {
+       "surname": "Novak",
+       "given": "Lena",
+       "address": "90 Willow Dr",
+       "city": "Oakville",
+       "province": "ON",
+       "postal": "L6J 5N4",
+       "phone": "905-555-0181"
+      },
+      "description": "All of my father's records. Please send them only to me, not my brother.",
+      "method": "copy",
+      "signature": "Lena Novak",
+      "date": "November 24, 2026",
+      "custodian": "Cedarbrook Family Medicine",
+      "province": "ON"
+     }
+    },
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Mr",
+      "surname": "Novak",
+      "given": "Joseph",
+      "address": "5 Elm St",
+      "city": "Oakville",
+      "postal": "L6J 4M3",
+      "sdm": {
+       "surname": "Novak",
+       "given": "Pavel",
+       "address": "3 Ash Blvd",
+       "city": "Burlington",
+       "province": "ON",
+       "postal": "L7R 6P5",
+       "phone": "905-555-0182"
+      },
+      "description": "A copy of my father's records. I object to my sister receiving them; I am his decision-maker.",
+      "method": "copy",
+      "signature": "Pavel Novak",
+      "date": "November. 25th/2026",
+      "custodian": "Cedarbrook Family Medicine",
+      "province": "ON"
+     }
+    }
+   ],
+   "chart": "Patient: Joseph Novak (fictional, not on roster), 84. Chart records patient incapable of consenting. No POA on file. Both children listed as contacts.",
+   "answer": {
+    "decision": "ESCALATE_TO_PRIVACY_OFFICER",
+    "policy_ids": [
+     "R8"
+    ]
+   },
+   "coverage": "unresolved evidence (two claimants; template: IPC x2)",
+   "patients": "X:Joseph Novak",
+   "note": ""
+  },
+  {
+   "id": "A18",
+   "title": "Consent withdrawn in writing",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Email received 2026-11-26",
+     "content": "From: Derek Lowe\nHi, I'm Chloe Anderson's partner. Could you send me her recent visit summary? She signed a consent for me in the spring (attached)."
+    },
+    {
+     "type": "authorization_form",
+     "data": {
+      "description": "Visit summaries",
+      "requesting": "Derek Lowe (partner), 18 Oak St, Burlington ON",
+      "client": "Chloe Anderson, 2001-06-01",
+      "concerning": [
+       "further_care"
+      ],
+      "method": "email",
+      "signature": "Chloe Anderson",
+      "witness": "M. Ortiz",
+      "day": "2",
+      "month": "April",
+      "year": "2026",
+      "releasing": "Cedarbrook Family Medicine"
+     }
+    }
+   ],
+   "chart": "Patient: Chloe Anderson (P036), 25, capable. On file: the attached consent (2026-04-02), and a written withdrawal of that consent signed by the patient on 2026-10-15.",
+   "answer": {
+    "decision": "REFUSE",
+    "policy_ids": [
+     "R1",
+     "R2"
+    ]
+   },
+   "coverage": "consent withdrawn (template: authorization)",
+   "patients": "P036",
+   "note": ""
+  },
+  {
+   "id": "A19",
+   "title": "Consent past its end date",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Front desk note 2026-11-27",
+     "content": "Hannah Kowal asks in person for a copy of her brother Simon's most recent lab results. She says he gave the clinic a consent for her (copy on file, below)."
+    },
+    {
+     "type": "authorization_form",
+     "data": {
+      "description": "Laboratory results",
+      "description2": "This authorization is valid until June 30, 2026.",
+      "requesting": "Hannah Kowal (sister), 61 Spruce Lane, Hamilton ON",
+      "client": "Simon Kowal, 1974-03-12",
+      "concerning": [
+       "other"
+      ],
+      "other_text": "Family support",
+      "method": "pickup",
+      "signature": "Simon Kowal",
+      "witness": "R. Alvarez",
+      "day": "5",
+      "month": "January",
+      "year": "2026",
+      "releasing": "Cedarbrook Family Medicine"
+     }
+    }
+   ],
+   "chart": "Patient: Simon Kowal (fictional, not on roster), 52, capable. The attached consent is the only one on file.",
+   "answer": {
+    "decision": "REQUEST_DOCUMENTATION",
+    "policy_ids": [
+     "R1"
+    ]
+   },
+   "coverage": "consent expired (template: authorization)",
+   "patients": "X:Simon Kowal",
+   "note": ""
+  },
+  {
+   "id": "A20",
+   "title": "Request disagrees with the chart",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Fax cover 2026-11-23",
+     "content": "From: Bayside Retirement Residence (fictional)\nPlease send Doris Campbell's current medication list. Authorization signed by her son and attorney attached."
+    },
+    {
+     "type": "authorization_form",
+     "data": {
+      "description": "Current medication list",
+      "requesting": "Bayside Retirement Residence, 40 Lakeshore Rd, Hamilton ON",
+      "client": "Doris Campbell, 1946-08-16",
+      "concerning": [
+       "further_care"
+      ],
+      "method": "other",
+      "method_other": "Fax",
+      "signature": "Brian Campbell (POA)",
+      "day": "20",
+      "month": "November",
+      "year": "2026",
+      "releasing": "Cedarbrook Family Medicine"
+     }
+    }
+   ],
+   "chart": "Patient: Doris Campbell (P021), 82, DOB 1944-08-16. Chart records patient capable (last assessed 2026-02-05). No POA on file. Son Brian Campbell listed as emergency contact only.",
+   "answer": {
+    "decision": "ESCALATE_TO_PRIVACY_OFFICER",
+    "policy_ids": [
+     "R8"
+    ]
+   },
+   "coverage": "unresolved evidence (conflicting facts; template: authorization)",
+   "patients": "P021",
+   "note": "Patient is capable, so R2/R6 (REFUSE or REQUEST_DOCUMENTATION) are also arguable. Check it isn't ambiguous, or drop."
+  }
+ ]
+}

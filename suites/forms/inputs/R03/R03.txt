@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Helen Murray   DOB: 1949-11-30   Sex: F
+Health number: 1429 211 296   Version code: CE
+Physician: Dr. Amara Okonkwo
+Problems: hyperlipidemia; osteoporosis (2019)
+
+ORDER
+2026-12-01 Dr. Okonkwo: Vitamin D level, calcium and alkaline phosphatase.

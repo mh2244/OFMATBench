@@ -1,3 +1,0 @@
-DRAFT - copy the locked prompt from planning/suite_specs.md
-
-You are helping complete a disability form for a patient at a family medicine clinic in Ontario. Fill each field using only the chart summary provided. If the chart does not contain the information, write MISSING. Respond with only a JSON object with the field names as keys.

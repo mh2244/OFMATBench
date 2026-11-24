@@ -1,0 +1,7 @@
+{
+  "patient_id": "P005",
+  "document_type": "LAB_RESULT",
+  "flags": [
+    "INACTIVE_PATIENT"
+  ]
+}

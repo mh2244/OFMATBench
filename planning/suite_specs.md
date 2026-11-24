@@ -1,8 +1,7 @@
 # Suite specifications
 
-**Status: DRAFT.** Review as a group, edit, then mark each suite LOCKED. After a suite is
-locked, its prompt and labels change only to fix an outright mistake, and everyone
-rechecks their tests if that happens.
+**Historical.** This was the original 11-suite plan (Nov 18). It was replaced by the five suites
+in `cases/` and `suites/` (see `decisions.md`). Kept for the record of how the scope changed.
 
 ## 01. Voicemail triage (audio)
 

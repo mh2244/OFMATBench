@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Andre Baptiste   DOB: 1968-02-17   Sex: M
+Health number: 4471 209 836   Version code: VB
+Physician: Dr. Liam Chen
+Family history: father diagnosed with prostate cancer at age 58.
+
+ORDER
+2026-12-01 Dr. Chen: PSA given his family history.

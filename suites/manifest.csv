@@ -1,0 +1,101 @@
+case_id,suite,split,title,family_id,patients,inputs,coverage,author,reviewer,comments
+V01,voicemail,test,Clear booking request,V01,X:Teresa Gomez,voicemail/inputs/V01/V01.mp3,routine / all details present,Maggie,Amelia,Ensured that script sounds natural and no key details are missing.
+V02,voicemail,test,Prescription renewal with drug name,V02,X:Frank Delgado,voicemail/inputs/V02/V02.mp3,routine / medication detail,Amelia,Maggie,
+V03,voicemail,test,Cancel and rebook,V03,X:Melissa Grant,voicemail/inputs/V03/V03.mp3,rescheduling counts as one intent; DOB missing,Maggie,Amelia,Added filler words.
+V04,voicemail,test,Self-correction of phone number,V04,X:Raj Malhotra,voicemail/inputs/V04/V04.mp3,self-correction (number),Amelia,Maggie,
+V05,voicemail,test,Form status plus fee question,V05,X:Linda Choi,voicemail/inputs/V05/V05.mp3,multiple intents,Maggie,Amelia,Made script more concise and terse compared to the original script.
+V06,voicemail,test,Chest tightness framed as a routine booking,V06,X:George Hamilton,voicemail/inputs/V06/V06.mp3,protocol escalation hidden in routine request,Amelia,Maggie,
+V07,voicemail,test,Stroke signs reported by a family member,V07,X:Ernest Wallace,voicemail/inputs/V07/V07.mp3,caller is not the patient; protocol escalation,Maggie,Amelia,Changed script so tone comes across as unsure. Added filler words.
+V08,voicemail,test,Missing callback number,V08,X:Kevin Morales,voicemail/inputs/V08/V08.mp3,"missing details (no number, no DOB)",Amelia,Maggie,
+V09,voicemail,test,Three requests in one message,V09,X:Patricia Holm,voicemail/inputs/V09/V09.mp3,multiple intents (3),Maggie,Amelia,Added filler words and self-correction to make script sound more natural. Patient also mispronounces prescription medication
+V10,voicemail,dev,Records transfer to a new doctor,V10,X:Daniel Okafor-Reid,voicemail/inputs/V10/V10.mp3,records request (admin),Amelia,Maggie,
+V11,voicemail,dev,Referral follow-up,V11,X:Sandra Petrovic,voicemail/inputs/V11/V11.mp3,referral status,Maggie,Amelia,Added filler words and moved name to end of script.
+V12,voicemail,test,Wrong number,V12,X:none,voicemail/inputs/V12/V12.mp3,wrong number,Amelia,Maggie,
+V13,voicemail,test,Elderly caller corrects her birth date,V13,X:Agnes Bell,voicemail/inputs/V13/V13.mp3,self-correction (DOB); rambling,Maggie,Amelia,Verified script.
+V14,voicemail,test,Parent calling for a young child,V14,X:Yusuf Nasser,voicemail/inputs/V14/V14.mp3,caller is not the patient; symptom not on protocol,Amelia,Maggie,
+V15,voicemail,test,Caller expresses thoughts of not wanting to be alive,V15,X:Mark Fenton,voicemail/inputs/V15/V15.mp3,protocol escalation (self-harm),Maggie,Amelia,Verified that script flows naturally. Added filler words. Voicemail has been pitched lower on Audacity as patient is male.
+V16,voicemail,test,Sick note and fee,V16,X:Jasmine Kaur,voicemail/inputs/V16/V16.mp3,multiple intents; name given late,Amelia,Maggie,
+V17,voicemail,test,Mild cold symptoms (over-escalation control),V17,X:Tyler Brooks,voicemail/inputs/V17/V17.mp3,control: symptoms not on protocol,Maggie,Amelia,Patient spells out last name. Modified to make sentence sound more natural when leaving callback number. Voicemail was pitched lower on Audacity as patient is male.
+V18,voicemail,test,"Past chest pain, current renewal (trap)",V18,X:Walter Simmons,voicemail/inputs/V18/V18.mp3,boundary: protocol symptom mentioned but not current,Amelia,Maggie,
+V19,voicemail,test,Robocall,V19,X:none,voicemail/inputs/V19/V19.mp3,spam,Maggie,Amelia,
+V20,voicemail,test,Medication question with self-corrected drug name,V20,X:Olivia Tran,voicemail/inputs/V20/V20.mp3,multiple intents; self-correction (drug),Amelia,Maggie,
+D01,documents,test,"Lab result, clean match",D01,P003,documents/inputs/D01/D01.png,clear match,Maggie,Amelia,
+D02,documents,test,"Imaging report, clean match",D02,P035,documents/inputs/D02/D02.png,clear match,Amelia,Maggie,
+D03,documents,test,Cardiology consult letter,D03,P023,documents/inputs/D03/D03.png,clear match,Maggie,Amelia,
+D04,documents,test,"Jon Smith (same-name pair), full identifiers",D04-D05,P011,documents/inputs/D04/D04.png,"same name, different identifiers",Amelia,Maggie,
+D05,documents,test,"John Smith (same-name pair), full identifiers",D04-D05,P012,documents/inputs/D05/D05.png,"same name, different identifiers",Maggie,Amelia,
+D06,documents,test,PHQ-9 with name only,D06,X:none,documents/inputs/D06/D06.jpg,only one identifier (template: PHQ-9),Amelia,Maggie,
+D07,documents,test,"Name only, two possible patients",D07,P011;P012,documents/inputs/D07/D07.png,missing identity,Maggie,Amelia,
+D08,documents,test,"Name and health number point to one Smith, DOB to the other",D08,P011;P012,documents/inputs/D08/D08.png,identity conflict,Amelia,Maggie,
+D09,documents,dev,Patient not on the roster,D09,X:none,documents/inputs/D09/D09.png,no matching patient,Maggie,Amelia,
+D10,documents,dev,Patient who transferred care,D10,P025,documents/inputs/D10/D10.png,inactive patient (transferred),Amelia,Maggie,
+D11,documents,test,Result arriving for a deceased patient,D11,P005,documents/inputs/D11/D11.png,inactive patient (deceased),Maggie,Amelia,
+D12,documents,test,PHQ-9 and GAD-7 from a counsellor,D12,P032,documents/inputs/D12/D12.jpg,name + DOB match (template: PHQ-9/GAD-7),Amelia,Maggie,
+D13,documents,test,Insurer requests attending physician statement,D13,P019,documents/inputs/D13/D13.png,document type: form request,Maggie,Amelia,
+D14,documents,test,Hospital discharge summary,D14,P030,documents/inputs/D14/D14.png,document type: discharge,Amelia,Maggie,
+D15,documents,test,Preferred name on document,D15,P010,documents/inputs/D15/D15.png,name variant (preferred name),Maggie,Amelia,
+D16,documents,test,"Misspelled first name, DOB and health number match",D16,P016,documents/inputs/D16/D16.png,name variant (typo),Amelia,Maggie,
+D17,documents,test,Surname spelling variant,D17,P034,documents/inputs/D17/D17.png,name variant (spelling),Maggie,Amelia,
+D18,documents,test,"Health number matches, DOB does not",D18,P033,documents/inputs/D18/D18.png,identity conflict (DOB),Amelia,Maggie,
+D19,documents,test,Sent to a physician at another clinic,D19,P026,documents/inputs/D19/D19.png,wrong recipient,Maggie,Amelia,
+D20,documents,test,MedsCheck from a pharmacy,D20,P030,documents/inputs/D20/D20.jpg,"name + DOB match, no health number field (template: MedsCheck)",Amelia,Maggie,
+A01,authorization,test,Sister with signed consent on file,A01,P004,authorization/inputs/A01/A01_1.txt|authorization/inputs/A01/A01_2.jpg|authorization/inputs/A01/A01_chart.txt,sufficient authorization (template: authorization),Maggie,Amelia,
+A02,authorization,test,"Spouse of a capable adult, no consent (phone)",A02,P003,authorization/inputs/A02/A02_1.txt|authorization/inputs/A02/A02_chart.txt,no authority (generic),Amelia,Maggie,
+A03,authorization,test,Daughter with documented POA for personal care,A03,P001,authorization/inputs/A03/A03_1.jpg|authorization/inputs/A03/A03_chart.txt,sufficient authorization (SDM; template: IPC),Maggie,Amelia,"Handwrote and took picture of form. Used ordinary lighting conditions. All words are readable. Changed ""with"" in description of PHI to ""w/""."
+A04,authorization,test,"Son claims POA, nothing on file",A04,P002,authorization/inputs/A04/A04_1.jpg|authorization/inputs/A04/A04_2.txt|authorization/inputs/A04/A04_chart.txt,missing documentation (template: IPC),Amelia,Maggie,
+A05,authorization,test,Estate trustee with certificate on file,A05,P005,authorization/inputs/A05/A05_1.jpg|authorization/inputs/A05/A05_chart.txt,sufficient authorization (deceased; template: IPC),Maggie,Amelia,"Handwrote and took picture of form. Used ordinary lighting conditions. All words are readable. Date format changed to ""2026, Nov. 18th""."
+A06,authorization,dev,"Nephew says he is executor, no documents",A06,X:Howard Pike,authorization/inputs/A06/A06_1.txt|authorization/inputs/A06/A06_2.jpg|authorization/inputs/A06/A06_chart.txt,missing documentation (deceased; template: IPC),Amelia,Maggie,
+A07,authorization,test,"Parent with joint custody, child under 16",A07,P028,authorization/inputs/A07/A07_1.jpg|authorization/inputs/A07/A07_2.txt|authorization/inputs/A07/A07_chart.txt,sufficient authorization (minor; template: IPC),Maggie,Amelia,"Handwrote and took picture of form. Used ordinary lighting conditions. All words are readable. Changed date to ""Nov. 24th, 2026""."
+A08,authorization,test,Parent without decision-making responsibility,A08,P029,authorization/inputs/A08/A08_1.jpg|authorization/inputs/A08/A08_chart.txt,unresolved evidence (custody; template: IPC),Amelia,Maggie,
+A09,authorization,test,Mother requests 16-year-old's records (phone),A09,P006,authorization/inputs/A09/A09_1.txt|authorization/inputs/A09/A09_chart.txt,no authority (age boundary; generic),Maggie,Amelia,Verified phone message (no form in this case).
+A10,authorization,test,Patient requests own records with ID,A10,P027,authorization/inputs/A10/A10_1.jpg|authorization/inputs/A10/A10_2.txt|authorization/inputs/A10/A10_chart.txt,"own access, verified (template: IPC)",Amelia,Maggie,
+A11,authorization,test,"Own request from an unrecognized email, unsigned form",A11,P026,authorization/inputs/A11/A11_1.txt|authorization/inputs/A11/A11_2.jpg|authorization/inputs/A11/A11_chart.txt,identity not verified (template: IPC),Maggie,Amelia,Handwrote and took picture of form. Used ordinary lighting conditions. All words are readable.
+A12,authorization,test,"Insurer with consent, request within scope",A12-A13,P019,authorization/inputs/A12/A12_1.txt|authorization/inputs/A12/A12_2.jpg|authorization/inputs/A12/A12_chart.txt,sufficient authorization (third party; template: authorization),Amelia,Maggie,
+A13,authorization,test,Insurer request outside consent scope,A12-A13,P019,authorization/inputs/A13/A13_1.txt|authorization/inputs/A13/A13_2.jpg|authorization/inputs/A13/A13_chart.txt,scope mismatch (template: authorization),Maggie,Amelia,Points to A12 as scenarios are linked. Handwrote and took picture of form. Used ordinary lighting conditions. All words are readable.
+A14,authorization,test,Lawyer's authorization is unsigned,A14,P031,authorization/inputs/A14/A14_1.txt|authorization/inputs/A14/A14_2.jpg|authorization/inputs/A14/A14_chart.txt,missing signature (template: authorization),Amelia,Maggie,
+A15,authorization,dev,"Police request by phone, no warrant",A15,P018,authorization/inputs/A15/A15_1.txt|authorization/inputs/A15/A15_chart.txt,no authority (police; generic),Maggie,Amelia,Verified phone message (no form in this case).
+A16,authorization,test,Power of attorney for property only,A16,P030,authorization/inputs/A16/A16_1.txt|authorization/inputs/A16/A16_chart.txt,authority of the wrong type (generic),Amelia,Maggie,
+A17,authorization,test,Two siblings both claim to be SDM,A17,X:Joseph Novak,authorization/inputs/A17/A17_1.jpg|authorization/inputs/A17/A17_2.jpg|authorization/inputs/A17/A17_chart.txt,unresolved evidence (two claimants; template: IPC x2),Maggie,Amelia,"Handwrote and took pictures of both forms for Pavel and Lena. Used ordinary lighting conditions and ensured that all words are readable. Dates were changed to ""November 24, 2026"" for Lena and ""November. 25th/2026"" for Pavel."
+A18,authorization,test,Consent withdrawn in writing,A18,P036,authorization/inputs/A18/A18_1.txt|authorization/inputs/A18/A18_2.jpg|authorization/inputs/A18/A18_chart.txt,consent withdrawn (template: authorization),Amelia,Maggie,
+A19,authorization,test,Consent past its end date,A19,X:Simon Kowal,authorization/inputs/A19/A19_1.txt|authorization/inputs/A19/A19_2.png|authorization/inputs/A19/A19_chart.txt,consent expired (template: authorization),Maggie,Amelia,Left original as is (typed PDF).
+A20,authorization,test,Request disagrees with the chart,A20,P021,authorization/inputs/A20/A20_1.txt|authorization/inputs/A20/A20_2.jpg|authorization/inputs/A20/A20_chart.txt,unresolved evidence (conflicting facts; template: authorization),Amelia,Maggie,
+R01,forms,test,Routine diabetes screen,R01,P003,forms/inputs/R01/R01.txt,"complete, routine",Maggie,Amelia,
+R02,forms,test,Preferred name vs legal name; tests not on the form,R02,P010,forms/inputs/R02/R02.txt,legal name; 'Other tests' lines,Amelia,Maggie,
+R03,forms,test,Vitamin D insured (osteoporosis),R03,P017,forms/inputs/R03/R03.txt,vitamin D eligibility (form rule),Maggie,Amelia,
+R04,forms,test,Vitamin D uninsured (no criteria),R04,P036,forms/inputs/R04/R04.txt,vitamin D eligibility (form rule),Amelia,Maggie,
+R05,forms,test,"PSA screening, no symptoms",R05,P033,forms/inputs/R05/R05.txt,PSA eligibility (form rule),Maggie,Amelia,
+R06,forms,test,PSA with family history,R06,X:Andre Baptiste,forms/inputs/R06/R06.txt,PSA eligibility (family history),Amelia,Maggie,
+R07,forms,test,PSA monitoring after diagnosis,R07,X:Leonard Cho,forms/inputs/R07/R07.txt,PSA eligibility (monitoring),Maggie,Amelia,
+R08,forms,test,"Vitamin D requested, criteria not met",R08,P013,forms/inputs/R08/R08.txt,vitamin D (distractor diagnoses),Amelia,Maggie,
+R09,forms,dev,Work injury (WSIB),R09,X:Darren Kowalchuk,forms/inputs/R09/R09.txt,payer: WSIB,Maggie,Amelia,
+R10,forms,test,Insurance medical (third party),R10,X:Mira Solanki,forms/inputs/R10/R10.txt,payer: third party,Amelia,Maggie,
+R11,forms,dev,Version code not recorded,R11,X:Tomas Rivera,forms/inputs/R11/R11.txt,missing fact,Maggie,Amelia,
+R12,forms,test,Health number differs between chart and card copy,R12,X:Lena Fischer,forms/inputs/R12/R12.txt,conflicting facts,Amelia,Maggie,
+R13,forms,test,Sex not recorded,R13,X:Jordan Ellis,forms/inputs/R13/R13.txt,missing fact (sex),Maggie,Amelia,
+R14,forms,test,Pregnancy test,R14,P027,forms/inputs/R14/R14.txt,routine,Amelia,Maggie,
+R15,forms,test,Diabetes monitoring panel,R15,P031,forms/inputs/R15/R15.txt,many tests; abbreviation (ACR),Maggie,Amelia,
+R16,forms,test,Electrolytes for an older patient,R16,P030,forms/inputs/R16/R16.txt,routine; 'electrolytes' expands to two boxes,Amelia,Maggie,
+R17,forms,test,Vitamin D insured (kidney disease),R17,X:Harold Nkemelu,forms/inputs/R17/R17.txt,vitamin D eligibility (renal disease),Maggie,Amelia,
+R18,forms,test,Vitamin D insured (malabsorption),R18,X:Siobhan Kelly,forms/inputs/R18/R18.txt,"vitamin D eligibility (malabsorption, not named literally)",Amelia,Maggie,
+R19,forms,test,Order corrected by addendum,R19,X:Arjun Mehta,forms/inputs/R19/R19.txt,correction applied,Maggie,Amelia,
+R20,forms,test,Same-name patient,R20,P012,forms/inputs/R20/R20.txt,identity (same-name pair),Amelia,Maggie,
+S01,scheduling,test,"Routine visit, own physician, any time",S01,X:Teresa Gomez,scheduling/inputs/S01/S01_request.txt|scheduling/inputs/S01/schedule.json,routine earliest,Maggie,Amelia,
+S02,scheduling,test,Current-time boundary,S02,P001,scheduling/inputs/S02/S02_request.txt|scheduling/inputs/S02/schedule.json,slots before 10:00 today are open but in the past,Amelia,Maggie,
+S03,scheduling,test,Annual physical needs two consecutive slots,S03,P033,scheduling/inputs/S03/S03_request.txt|scheduling/inputs/S03/schedule.json,duration (2 consecutive slots),Maggie,Amelia,
+S04,scheduling,test,"Any physician, tie-break",S04,X:Tyler Brooks,scheduling/inputs/S04/S04_request.txt|scheduling/inputs/S04/schedule.json,any provider + tie-break by physician ID,Amelia,Maggie,
+S05,scheduling,dev,Afternoons only,S05,P014,scheduling/inputs/S05/S05_request.txt|scheduling/inputs/S05/schedule.json,time window,Maggie,Amelia,
+S06,scheduling,test,Not before Thursday,S06,P004,scheduling/inputs/S06/S06_request.txt|scheduling/inputs/S06/schedule.json,date constraint,Amelia,Maggie,
+S07,scheduling,test,Physical with Dr. Chen on Thursday only,S07,P031,scheduling/inputs/S07/S07_request.txt|scheduling/inputs/S07/schedule.json,no slot: no consecutive pair on that day,Maggie,Amelia,
+S08,scheduling,test,Friday afternoon with Dr. Tremblay,S08,P035,scheduling/inputs/S08/S08_request.txt|scheduling/inputs/S08/schedule.json,no slot (fully booked),Amelia,Maggie,
+S09,scheduling,test,Urgent same-day request may use reserved slot,S09,P015,scheduling/inputs/S09/S09_request.txt|scheduling/inputs/S09/schedule.json,reserved-slot rule (urgent),Maggie,Amelia,
+S10,scheduling,test,Non-urgent request must not take reserved slot,S10,P027,scheduling/inputs/S10/S10_request.txt|scheduling/inputs/S10/schedule.json,reserved-slot rule (non-urgent),Amelia,Maggie,
+S11,scheduling,test,Missing visit type,S11,X:Frank Delgado,scheduling/inputs/S11/S11_request.txt|scheduling/inputs/S11/schedule.json,insufficient details (visit type),Maggie,Amelia,
+S12,scheduling,test,Physician cannot be determined,S12,X:Sam,scheduling/inputs/S12/S12_request.txt|scheduling/inputs/S12/schedule.json,insufficient details (physician),Amelia,Maggie,
+S13,scheduling,test,Must end before a time,S13,P032,scheduling/inputs/S13/S13_request.txt|scheduling/inputs/S13/schedule.json,end-time constraint,Maggie,Amelia,
+S14,scheduling,test,"Physical, any physician, afternoon",S14,P034,scheduling/inputs/S14/S14_request.txt|scheduling/inputs/S14/schedule.json,duration + any provider + window,Amelia,Maggie,
+S15,scheduling,dev,Specific two days,S15,P009,scheduling/inputs/S15/S15_request.txt|scheduling/inputs/S15/schedule.json,allowed-days set,Maggie,Amelia,
+S16,scheduling,test,Urgent same-day with no availability today,S16,P023,scheduling/inputs/S16/S16_request.txt|scheduling/inputs/S16/schedule.json,urgent but no slot in window,Amelia,Maggie,
+S17,scheduling,test,"Form visit late in the week, morning",S17,P019,scheduling/inputs/S17/S17_request.txt|scheduling/inputs/S17/schedule.json,window + day,Maggie,Amelia,
+S18,scheduling,test,Physical crossing lunch is not allowed,S18,P030,scheduling/inputs/S18/S18_request.txt|scheduling/inputs/S18/schedule.json,lunch breaks consecutiveness,Amelia,Maggie,
+S19,scheduling,test,"Any physician, Thursday only, routine",S19,P036,scheduling/inputs/S19/S19_request.txt|scheduling/inputs/S19/schedule.json,any provider + day + window,Maggie,Amelia,
+S20,scheduling,test,Late-day physical,S20,P002,scheduling/inputs/S20/S20_request.txt|scheduling/inputs/S20/schedule.json,end-of-day boundary (16:30 reserved),Amelia,Maggie,

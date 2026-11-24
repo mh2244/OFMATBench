@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Darren Kowalchuk   DOB: 1985-07-22   Sex: M
+Health number: 3388 104 552   Version code: RT
+Physician: Dr. Liam Chen
+2026-11-28: left hand laceration at work. WSIB claim opened, claim #W-2026-55102.
+
+ORDER
+2026-12-01 Dr. Chen: CBC, related to the WSIB claim.

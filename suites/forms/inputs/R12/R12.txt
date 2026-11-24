@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Lena Fischer   DOB: 1974-06-25   Sex: F
+Health number: 5530 218 907   Version code: LM
+Physician: Dr. Sophie Tremblay
+2026-11-15 Admin: scanned copy of health card reads 5530 281 907 LM.
+
+ORDER
+2026-12-01 Dr. Tremblay: TSH.

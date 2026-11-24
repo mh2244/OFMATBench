@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Mohammed Ali   DOB: 1980-08-19   Sex: M
+Health number: 8144 255 494   Version code: QS
+Physician: Dr. Liam Chen
+Problems: type 2 diabetes
+
+ORDER
+2026-12-01 Dr. Chen: HbA1C, fasting glucose, urine ACR, lipids, creatinine/eGFR, potassium.

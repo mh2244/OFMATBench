@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Catherine O'Brien (goes by Kate)   DOB: 1983-04-07   Sex: F
+Health number: 7691 557 527   Version code: QR
+Physician: Dr. Amara Okonkwo
+Problems: migraine
+
+ORDER
+2026-12-01 Dr. Okonkwo: Kate needs CBC, TSH and ferritin.

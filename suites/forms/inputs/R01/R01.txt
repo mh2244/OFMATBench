@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Ravi Sharma   DOB: 1979-11-02   Sex: M
+Health number: 6623 388 807   Version code: EF
+Physician: Dr. Liam Chen
+Problems: hypertension
+
+ORDER
+2026-12-01 Dr. Chen: Please order CBC, HbA1C, fasting glucose, lipids, creatinine/eGFR.

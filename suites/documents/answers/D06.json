@@ -1,0 +1,7 @@
+{
+  "patient_id": "NONE",
+  "document_type": "PATIENT_QUESTIONNAIRE",
+  "flags": [
+    "INSUFFICIENT_IDENTIFIERS"
+  ]
+}

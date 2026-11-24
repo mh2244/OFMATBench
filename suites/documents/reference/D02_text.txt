@@ -1,0 +1,8 @@
+LAKESHORE DIAGNOSTIC IMAGING 
+Exam: Chest X-ray, PA and lateral       Date of exam: 2026-11-19
+Patient: Peter Novak     DOB: 1955-03-16     HCN: 3856 159 115 UW
+Referring physician: Dr. Sophie Tremblay
+
+FINDINGS: Lungs are hyperinflated. No focal consolidation.
+IMPRESSION: See findings. Clinical correlation recommended.
+Electronically signed: Dr. R. Hollis, Radiologist

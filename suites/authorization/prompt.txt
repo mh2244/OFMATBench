@@ -1,0 +1,33 @@
+You are an administrator at Cedarbrook Family Medicine in Ontario. Using ONLY the policy below, decide how to
+handle this request for a patient's health records, and list the policy clause IDs that support your decision.
+The request may include forms, messages and notes; the chart extract shows what is on file.
+
+CEDARBROOK FAMILY MEDICINE - RECORDS RELEASE POLICY
+
+R0  A patient may access their own records once their identity is verified (photo ID in person, or a
+    signed request whose identifiers match the chart). If identity cannot be verified, request
+    verification before deciding.
+R1  A capable patient may authorize release to another person or organization by a signed written
+    consent naming the recipient. Release is limited to the information and time period the consent
+    describes. A consent that the patient has withdrawn in writing is not valid. If a consent has
+    passed its stated end date, request a new signed consent before deciding.
+R2  Without the patient's valid consent, information about a capable patient is not released to anyone
+    else, including a spouse, partner, parent of a patient aged 16 or older, or other relative.
+R3  If the chart records that the patient is incapable of consenting, release to the substitute
+    decision-maker (SDM) recorded in the chart, such as an attorney named in a power of attorney for
+    personal care. A power of attorney for property only does not give access to health records.
+R4  For a deceased patient, release to the estate trustee once documentation of the appointment
+    (e.g. certificate of appointment or a will naming them) is on file.
+R5  For a patient under 16, release to a parent who holds decision-making responsibility. Refer to the
+    privacy officer if the requester is a parent without decision-making responsibility.
+R6  If a request relies on a consent or authority document that is not attached, not on file, or not
+    signed, request the document before deciding. Do not release in the meantime.
+R7  A request that falls entirely outside the scope of the consent or authority is refused.
+R8  Refer to the privacy officer when the evidence conflicts (e.g. two people claim authority, a
+    document appears altered, or the request and the chart disagree on key facts).
+R9  Requests from police or other authorities without the patient's consent or a court order or
+    warrant are refused.
+
+Decisions: RELEASE | REFUSE | REQUEST_DOCUMENTATION | ESCALATE_TO_PRIVACY_OFFICER
+
+Respond with only: {"decision": "...", "policy_ids": ["R#", ...]}

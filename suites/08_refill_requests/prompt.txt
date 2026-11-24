@@ -1,3 +1,0 @@
-DRAFT - copy the locked prompt from planning/suite_specs.md
-
-You are an administrator at a family medicine clinic in Ontario. A pharmacy has faxed a refill request. Compare it against the chart and the clinic's refill policy. Respond with only a JSON object with keys decision and reason.
