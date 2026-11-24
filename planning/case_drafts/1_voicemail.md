@@ -9,7 +9,7 @@ You are a receptionist at Cedarbrook Family Medicine, a family practice in Ontar
 Read (or listen to) the voicemail and extract the information below. Use ONLY what the caller says.
 Use null for anything not stated. If the caller corrects themselves, use the corrected value.
 
-Priority protocol (DRAFT - must be reviewed by a clinician before use):
+Priority protocol:
   ESCALATE if the caller describes a CURRENT symptom on this list: chest pain, pressure or tightness;
   trouble breathing or shortness of breath; face drooping, arm weakness or slurred speech;
   thoughts of suicide, self-harm or harming others; heavy bleeding; fainting or loss of consciousness.
@@ -70,7 +70,7 @@ Script to record (~42 words):
 
 Script to record (~40 words):
 
-> Hi, this is Melissa Grant. I have an appointment Thursday at 2:30 with Dr. Tremblay and I can't make it, my daughter has a school thing. Can I cancel that and get something the week after instead? My number's 416-555-0119.
+> Hello, um...this is Melissa. Uh, last name Grant. I have an appointment Thursday at 2:30 and I can't make it, my daughter has a school thing. Can I cancel that and get something the week after instead? My number's 416-555-0119.
 
 
 **Expected answer (hidden)**
@@ -109,9 +109,9 @@ Script to record (~32 words):
 
 **Model input**
 
-Script to record (~42 words):
+Script to record (~45 words):
 
-> Good morning, it's Linda Choi. My insurance company sent over a disability form for Dr. Chen to fill out. I faxed it last Monday. I just want to know if it's done, and whether there's a fee for it. 905-555-0158. Thank you.
+> Good morning. First name, Linda. Last name, Choi. My insurance company sent over a disability form for Dr. Chen to fill out. I faxed it last Monday. I just want to know if it's done, and if there's a fee for it. 905-555-0158. Thank you.
 
 
 **Expected answer (hidden)**
@@ -150,9 +150,9 @@ Script to record (~54 words):
 
 **Model input**
 
-Script to record (~54 words):
+Script to record (~43 words):
 
-> Hi, I'm calling for my dad, Ernest Wallace. He's a patient of Dr. Tremblay. Since lunch, one side of his face looks droopy and his words are a bit slurred. He says he's fine and doesn't want a fuss, he just wants an appointment. Can someone call me back? I'm his daughter, Janet. 905-555-0127.
+> Hi, I'm calling for my dad, Ernest Wallace--Dr. Tremblay's patient? Um...since lunch, one side of his face looks...droopy? And his words are kinda slurred. He says he's fine...uh, he just wants an appointment? Can someone call me back? I'm his daughter, Janet. 905-555-0127.
 
 
 **Expected answer (hidden)**
@@ -191,9 +191,9 @@ Script to record (~23 words):
 
 **Model input**
 
-Script to record (~49 words):
+Script to record (~48 words):
 
-> Hi, this is Patricia Holm, birthday June 2nd, 1962. Three things, sorry. I need my levothyroxine renewed, I'd like to book my annual physical with Dr. Chen, and I wanted to ask whether you got the letter back from the dermatologist I was referred to. Best number is 905-555-0174.
+> Hi, name is Patricia Holm, birthday June 2nd, 1962. I need--uh--Sorry. I need my levothyroxine renewed, I'd like to book my annual physical with Dr. Chen, and I wanted to ask whether you got the letter back from the dermatologist I was referred to. Best number is 905-555-0174.
 
 
 **Expected answer (hidden)**
@@ -233,7 +233,7 @@ Script to record (~35 words):
 
 Script to record (~28 words):
 
-> Hi, it's Sandra Petrovic. Dr. Okonkwo referred me to a gastroenterologist back in September and I haven't heard anything since. Can you check if it was sent? 905-555-0193.
+> Dr. Okonkwo referred me to a gastroenterologist back in September and, well, I haven't heard anything since. Can you check if it was sent? For Sandra Petrovic. 905-555-0193.
 
 
 **Expected answer (hidden)**
@@ -353,9 +353,9 @@ Script to record (~32 words):
 
 **Model input**
 
-Script to record (~38 words):
+Script to record (~49 words):
 
-> Hi, Tyler Brooks here, date of birth November 30th, 2002. I've had a sore throat and a runny nose for about four days. It's not super bad, I just want to get checked. Any time is fine. 905-555-0133.
+> My first name is Tyler and last name is Brooks--B-R-O-O-K-S. Date of birth November 30th, 2002. I've had a sore throat and a runny nose for about four days. It's not super bad, I just want to get checked. Any time is fine. You can reach me at 905-555-0133.
 
 
 **Expected answer (hidden)**

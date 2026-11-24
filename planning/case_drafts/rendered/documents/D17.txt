@@ -1,4 +1,4 @@
-LAKESHORE DIAGNOSTIC IMAGING (fictional)
+LAKESHORE DIAGNOSTIC IMAGING 
 Exam: Right wrist X-ray       Date of exam: 2026-11-19
 Patient: Aisha Mohammed     DOB: 1987-12-20     HCN: 6168 443 160 TV
 Referring physician: Dr. Liam Chen
