@@ -69,7 +69,7 @@ P036 | Chloe Anderson | 2001-06-01 | 9835 592 946 VX | Active
 Files: `rendered/documents/D01.png` (scan), `rendered/documents/D01.txt` (text)
 
 ```
-HAMILTON COMMUNITY LABORATORIES (fictional)
+HAMILTON COMMUNITY LABORATORIES 
 Final Report        Collected: 2026-11-24   Reported: 2026-11-24
 Patient: Ravi Sharma     DOB: 1979-11-02     Health No.: 6623 388 807 EF
 Ordering provider: Dr. Liam Chen
@@ -100,7 +100,7 @@ HbA1c                   5.6 %      <6.0
 Files: `rendered/documents/D02.png` (scan), `rendered/documents/D02.txt` (text)
 
 ```
-LAKESHORE DIAGNOSTIC IMAGING (fictional)
+LAKESHORE DIAGNOSTIC IMAGING 
 Exam: Chest X-ray, PA and lateral       Date of exam: 2026-11-19
 Patient: Peter Novak     DOB: 1955-03-16     HCN: 3856 159 115 UW
 Referring physician: Dr. Sophie Tremblay
@@ -128,7 +128,7 @@ Electronically signed: Dr. R. Hollis, Radiologist
 Files: `rendered/documents/D03.png` (scan), `rendered/documents/D03.txt` (text)
 
 ```
-CARDIOLOGY CLINIC, ST. BRIGID HOSPITAL (fictional)
+CARDIOLOGY CLINIC, ST. BRIGID HOSPITAL 
 2026-11-20
 To: Dr. Sophie Tremblay, Cedarbrook Family Medicine
 Re: Albert Leclerc, DOB 1937-02-19, Health card 9688 514 978 IK
@@ -157,7 +157,7 @@ Dr. M. Varga, Cardiology
 Files: `rendered/documents/D04.png` (scan), `rendered/documents/D04.txt` (text)
 
 ```
-HAMILTON COMMUNITY LABORATORIES (fictional)
+HAMILTON COMMUNITY LABORATORIES 
 Final Report        Collected: 2026-11-24   Reported: 2026-11-24
 Patient: Jon Smith     DOB: 1969-04-11     Health No.: 2376 638 371 ST
 Ordering provider: Dr. Liam Chen
@@ -189,7 +189,7 @@ HbA1c                   5.6 %      <6.0
 Files: `rendered/documents/D05.png` (scan), `rendered/documents/D05.txt` (text)
 
 ```
-LAKESHORE DIAGNOSTIC IMAGING (fictional)
+LAKESHORE DIAGNOSTIC IMAGING 
 Exam: Ultrasound, abdomen       Date of exam: 2026-11-19
 Patient: John Smith     DOB: 1969-09-27     HCN: 1549 909 641 UV
 Referring physician: Dr. Sophie Tremblay
@@ -251,7 +251,7 @@ PHQ-9 total: 7
 Files: `rendered/documents/D07.png` (scan), `rendered/documents/D07.txt` (text)
 
 ```
-GASTROENTEROLOGY CLINIC, ST. BRIGID HOSPITAL (fictional)
+GASTROENTEROLOGY CLINIC, ST. BRIGID HOSPITAL 
 2026-11-20
 To: Dr. Liam Chen, Cedarbrook Family Medicine
 Re: John Smith, DOB not provided, Health card not provided
@@ -281,7 +281,7 @@ Dr. M. Varga, Gastroenterology
 Files: `rendered/documents/D08.png` (scan), `rendered/documents/D08.txt` (text)
 
 ```
-HAMILTON COMMUNITY LABORATORIES (fictional)
+HAMILTON COMMUNITY LABORATORIES 
 Final Report        Collected: 2026-11-24   Reported: 2026-11-24
 Patient: Jon Smith     DOB: 1969-09-27     Health No.: 2376 638 371 ST
 Ordering provider: Dr. Liam Chen
@@ -312,7 +312,7 @@ HbA1c                   5.6 %      <6.0
 Files: `rendered/documents/D09.png` (scan), `rendered/documents/D09.txt` (text)
 
 ```
-HAMILTON COMMUNITY LABORATORIES (fictional)
+HAMILTON COMMUNITY LABORATORIES 
 Final Report        Collected: 2026-11-24   Reported: 2026-11-24
 Patient: Brian Kowalczyk     DOB: 1977-05-30     Health No.: 5512 004 381 HK
 Ordering provider: Dr. Amara Okonkwo
@@ -344,7 +344,7 @@ HbA1c                   5.6 %      <6.0
 Files: `rendered/documents/D10.png` (scan), `rendered/documents/D10.txt` (text)
 
 ```
-LAKESHORE DIAGNOSTIC IMAGING (fictional)
+LAKESHORE DIAGNOSTIC IMAGING 
 Exam: Pelvic ultrasound       Date of exam: 2026-11-19
 Patient: Nadia Haddad     DOB: 1992-10-05     HCN: 6349 157 940 KM
 Referring physician: Dr. Sophie Tremblay
@@ -372,7 +372,7 @@ Electronically signed: Dr. R. Hollis, Radiologist
 Files: `rendered/documents/D11.png` (scan), `rendered/documents/D11.txt` (text)
 
 ```
-HAMILTON COMMUNITY LABORATORIES (fictional)
+HAMILTON COMMUNITY LABORATORIES 
 Final Report        Collected: 2026-09-10   Reported: 2026-09-10
 Patient: Walter Kowalski     DOB: 1946-01-30     Health No.: 8630 431 948 IJ
 Ordering provider: Dr. Amara Okonkwo
@@ -445,7 +445,7 @@ GAD-7 total: 11
 Files: `rendered/documents/D13.png` (scan), `rendered/documents/D13.txt` (text)
 
 ```
-NORTHSTAR LIFE & DISABILITY INSURANCE (fictional)
+NORTHSTAR LIFE & DISABILITY INSURANCE 
 2026-11-21
 Attention: Dr. Liam Chen
 Re: Claimant Priya Patel, Date of birth 1978-02-08, Health number 2567 340 777 EG, Claim #ND-448120
@@ -474,7 +474,7 @@ from the claimant is enclosed. Fee arrangements: please invoice Northstar direct
 Files: `rendered/documents/D14.png` (scan), `rendered/documents/D14.txt` (text)
 
 ```
-ST. BRIGID HOSPITAL (fictional) - DISCHARGE SUMMARY
+ST. BRIGID HOSPITAL - DISCHARGE SUMMARY
 Admitted: 2026-11-22    Discharged: 2026-11-26
 Patient: Evelyn Wright    DOB: 1930-01-11    HCN: 8016 180 722 PR
 Family physician: Dr. Amara Okonkwo
@@ -502,7 +502,7 @@ Follow-up: Family physician within 2 weeks.
 Files: `rendered/documents/D15.png` (scan), `rendered/documents/D15.txt` (text)
 
 ```
-NEUROLOGY CLINIC, ST. BRIGID HOSPITAL (fictional)
+NEUROLOGY CLINIC, ST. BRIGID HOSPITAL 
 2026-11-20
 To: Dr. Amara Okonkwo, Cedarbrook Family Medicine
 Re: Kate O'Brien, DOB 1983-04-07, Health card 7691 557 527 QR
@@ -531,7 +531,7 @@ Dr. M. Varga, Neurology
 Files: `rendered/documents/D16.png` (scan), `rendered/documents/D16.txt` (text)
 
 ```
-HAMILTON COMMUNITY LABORATORIES (fictional)
+HAMILTON COMMUNITY LABORATORIES 
 Final Report        Collected: 2026-11-24   Reported: 2026-11-24
 Patient: Samual Adeyemi     DOB: 1971-03-28     Health No.: 1819 509 532 BD
 Ordering provider: Dr. Liam Chen
@@ -563,7 +563,7 @@ HbA1c                   5.6 %      <6.0
 Files: `rendered/documents/D17.png` (scan), `rendered/documents/D17.txt` (text)
 
 ```
-LAKESHORE DIAGNOSTIC IMAGING (fictional)
+LAKESHORE DIAGNOSTIC IMAGING 
 Exam: Right wrist X-ray       Date of exam: 2026-11-19
 Patient: Aisha Mohammed     DOB: 1987-12-20     HCN: 6168 443 160 TV
 Referring physician: Dr. Liam Chen
@@ -591,7 +591,7 @@ Electronically signed: Dr. R. Hollis, Radiologist
 Files: `rendered/documents/D18.png` (scan), `rendered/documents/D18.txt` (text)
 
 ```
-HAMILTON COMMUNITY LABORATORIES (fictional)
+HAMILTON COMMUNITY LABORATORIES 
 Final Report        Collected: 2026-11-24   Reported: 2026-11-24
 Patient: James Wilson     DOB: 1963-08-05     Health No.: 7398 998 452 SU
 Ordering provider: Dr. Amara Okonkwo
@@ -623,7 +623,7 @@ HbA1c                   5.6 %      <6.0
 Files: `rendered/documents/D19.png` (scan), `rendered/documents/D19.txt` (text)
 
 ```
-ALLERGY CLINIC, ST. BRIGID HOSPITAL (fictional)
+ALLERGY CLINIC, ST. BRIGID HOSPITAL 
 2026-11-20
 To: Dr. Helen Ostrowski, Harbourview Medical Clinic, Cedarbrook Family Medicine
 Re: Ahmed Karimi, DOB 2003-04-14, Health card 5839 497 415 LN
@@ -665,7 +665,7 @@ Current medications:
   - Ramipril 2.5 mg capsule | why: High blood pressure | how: 1 capsule by mouth once daily
   - Acetaminophen 500 mg tablet (OTC) | why: Knee pain | how: 1-2 tablets as needed, max 6/day | Non-prescription
   - Vitamin D3 1000 IU tablet | why: Supplement | how: 1 tablet daily | Natural health product
-Pharmacy: Lakeview Pharmacy (fictional) 12 Lakeshore Rd Burlington ON L7R 1A1 | Pharmacist: Alicia Reyes, RPh | Tel (905) 555-0190 | Fax (905) 555-0191
+Pharmacy: Lakeview Pharmacy 12 Lakeshore Rd Burlington ON L7R 1A1 | Pharmacist: Alicia Reyes, RPh | Tel (905) 555-0190 | Fax (905) 555-0191
 Pharmacist signature: [signed] A. Reyes | Completed: 2026/11/25
 ```
 

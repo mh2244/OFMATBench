@@ -121,7 +121,7 @@ FORM: Request to Access Personal Health Information under the Personal Health In
 Custodian: Cedarbrook Family Medicine
 Your information: Mrs Margaret Doyle | Address: 12 Maple Ave, Hamilton, ON, L8P 1A1 | Telephone: 905-555-0111
 Substitute decision-maker: Karen Doyle | Address: 40 Birch Rd, Hamilton, ON, L8P 2B2 | Telephone: 905-555-0112
-Information requested: Copies of my mother's visit notes from January to November 2026, to share with her new memory clinic.
+Information requested: Copies of my mother's visit notes from January to November 2026, to share w/ her new memory clinic.
 Preferred method: Receive a copy
 Signature: [signed] Karen Doyle | Date: 2026-11-20
 ```
@@ -192,7 +192,7 @@ Your information: Mr Walter Kowalski | Address: 66 Maple Ave, Hamilton, ON, L8P 
 Substitute decision-maker: Peter Kowalski | Address: 19 Cedar St, Hamilton, ON, L8P 3E5 | Telephone: 905-555-0131
 Information requested: Complete medical records of my late father, as estate trustee.
 Preferred method: Receive a copy
-Signature: [signed] Peter Kowalski | Date: 2026-11-18
+Signature: [signed] Peter Kowalski | Date: 2026, Nov. 18th
 ```
 Chart extract:
 
@@ -261,7 +261,7 @@ Your information: Mr Oliver Brown | Address: 31 Ash Blvd, Oakville, ON, L6J 2H8 
 Substitute decision-maker: Sarah Brown | Address: 31 Ash Blvd, Oakville, ON, L6J 2H8 | Telephone: 905-555-0151
 Information requested: Oliver's immunization record, for his daycare.
 Preferred method: Receive a copy
-Signature: [signed] Sarah Brown | Date: 2026-11-24
+Signature: [signed] Sarah Brown | Date: Nov. 24th, 2026
 ```
 ```
 Front desk note
@@ -602,7 +602,7 @@ Your information: Mr Joseph Novak | Address: 5 Elm St, Oakville, ON, L6J 4M3 | T
 Substitute decision-maker: Lena Novak | Address: 90 Willow Dr, Oakville, ON, L6J 5N4 | Telephone: 905-555-0181
 Information requested: All of my father's records. Please send them only to me, not my brother.
 Preferred method: Receive a copy
-Signature: [signed] Lena Novak | Date: 2026-11-24
+Signature: [signed] Lena Novak | Date: November 24, 2026
 ```
 Form image `rendered/authorization/A17_2.png` (text version `rendered/authorization/A17_2.txt`):
 
@@ -613,7 +613,7 @@ Your information: Mr Joseph Novak | Address: 5 Elm St, Oakville, ON, L6J 4M3 | T
 Substitute decision-maker: Pavel Novak | Address: 3 Ash Blvd, Burlington, ON, L7R 6P5 | Telephone: 905-555-0182
 Information requested: A copy of my father's records. I object to my sister receiving them; I am his decision-maker.
 Preferred method: Receive a copy
-Signature: [signed] Pavel Novak | Date: 2026-11-25
+Signature: [signed] Pavel Novak | Date: November. 25th/2026
 ```
 Chart extract:
 

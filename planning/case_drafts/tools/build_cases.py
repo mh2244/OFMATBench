@@ -204,19 +204,34 @@ def main():
     open("5_scheduling.md", "w").write(md)
 
     # ---------- manifest with suggested dev split
+    # Columns that people fill in by hand are KEPT from the existing case_manifest.csv:
+    # suggested_split, status, author, reviewer, and any extra columns someone added (e.g. comments).
+    # Generated columns (title, patients, inputs, coverage, expected...) are always refreshed.
     from collections import Counter
+    GENERATED = ["case_id", "suite", "title", "family_id", "patients", "inputs", "coverage", "expected"]
+    HUMAN = ["suggested_split", "status", "author", "reviewer"]
+    old, extra = {}, []
+    if os.path.exists("case_manifest.csv"):
+        with open("case_manifest.csv", newline="", encoding="utf-8-sig") as fh:
+            rd = csv.DictReader(fh)
+            extra = [c for c in (rd.fieldnames or []) if c and c not in GENERATED + HUMAN]
+            old = {r["case_id"]: r for r in rd if r.get("case_id")}
     cnt = Counter(p for m in manifest for p in m["patients"].split(";") if p and p != "X:none")
     DEV = {"V10", "V11", "D09", "D10", "A06", "A15", "R09", "R11", "S05", "S15"}
     for m in manifest:
-        m["suggested_split"] = "dev" if m["case_id"] in DEV else "test-pool"
-        m.update(status="DRAFT", author="", reviewer="")
-        if m["case_id"] in DEV:
+        prev = old.get(m["case_id"], {})
+        m["suggested_split"] = prev.get("suggested_split") or ("dev" if m["case_id"] in DEV else "test-pool")
+        m["status"] = prev.get("status") or "DRAFT"
+        for col in ["author", "reviewer"] + extra:
+            m[col] = prev.get(col, "")
+        if m["suggested_split"] == "dev":
             clash = [p for p in m["patients"].split(";") if p and p != "X:none" and cnt[p] > 1]
             if clash:
                 print(f"warning: dev case {m['case_id']} shares patients {clash} with other cases")
-    with open("case_manifest.csv", "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["case_id", "suite", "title", "family_id", "patients", "suggested_split", "inputs",
-                                           "coverage", "expected", "status", "author", "reviewer"])
+    with open("case_manifest.csv", "w", newline="", encoding="utf-8") as fh:
+        cols = ["case_id", "suite", "title", "family_id", "patients", "suggested_split", "inputs",
+                "coverage", "expected", "status", "author", "reviewer"] + extra
+        w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader(); w.writerows(manifest)
     print("built", len(manifest), "cases")
 
