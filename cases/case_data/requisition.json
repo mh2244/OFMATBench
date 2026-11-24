@@ -164,7 +164,7 @@
    },
    "coverage": "PSA eligibility (family history)",
    "patients": "X:Andre Baptiste",
-   "note": "The form lists family history as a reason prostate cancer may be suspected. Confirm a reviewer agrees this makes it INSURED."
+   "note": "Decided: family history is listed on the form as a reason prostate cancer may be suspected, so PSA is INSURED."
   },
   {
    "id": "R07",
@@ -211,7 +211,7 @@
    },
    "coverage": "vitamin D (distractor diagnoses)",
    "patients": "P013",
-   "note": "Check none of her medications counts as 'affecting vitamin D metabolism'."
+   "note": "Checked: neither oxycodone nor naproxen affects vitamin D metabolism, so vitamin D is UNINSURED."
   },
   {
    "id": "R09",

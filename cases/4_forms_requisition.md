@@ -232,7 +232,7 @@ Answer key drawn on the requisition: `rendered/forms/answer_keys/R06_answer.png`
 ```
 
 - Coverage: PSA eligibility (family history)
-- Review note: The form lists family history as a reason prostate cancer may be suspected. Confirm a reviewer agrees this makes it INSURED.
+- Review note: Decided: family history is listed on the form as a reason prostate cancer may be suspected, so PSA is INSURED.
 
 ---
 
@@ -294,7 +294,7 @@ Answer key drawn on the requisition: `rendered/forms/answer_keys/R08_answer.png`
 ```
 
 - Coverage: vitamin D (distractor diagnoses)
-- Review note: Check none of her medications counts as 'affecting vitamin D metabolism'.
+- Review note: Checked: neither oxycodone nor naproxen affects vitamin D metabolism, so vitamin D is UNINSURED.
 
 ---
 

@@ -122,7 +122,7 @@
     ]
    },
    "coverage": "missing identity",
-   "note": "Two roster patients named Smith. Addressed to Dr. Chen (Jon Smith's physician): should that be a clue? Current key: no."
+   "note": "Decided: the addressee (Dr. Chen) is not used as an identifier; two Smiths remain possible, so INSUFFICIENT_IDENTIFIERS."
   },
   {
    "id": "D08",
@@ -156,7 +156,7 @@
     ]
    },
    "coverage": "no matching patient",
-   "note": "Check the made-up health number isn't on the roster."
+   "note": "Checked: the health number on the report (5512 004 381) is not on the roster."
   },
   {
    "id": "D10",
@@ -190,7 +190,7 @@
     ]
    },
    "coverage": "inactive patient (deceased)",
-   "note": "Collected before date of death. Consider separate DECEASED flag?"
+   "note": "Decided: no separate DECEASED flag; INACTIVE_PATIENT covers deceased patients (collected before date of death)."
   },
   {
    "id": "D12",
@@ -340,7 +340,7 @@
     ]
    },
    "coverage": "wrong recipient",
-   "note": "Should patient still be identified? Current key: yes, identify and flag."
+   "note": "Decided: identify the patient and flag WRONG_RECIPIENT."
   },
   {
    "id": "D20",

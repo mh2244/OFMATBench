@@ -263,7 +263,7 @@ Dr. M. Varga, Gastroenterology
 ```
 
 - Coverage: missing identity
-- Review note: Two roster patients named Smith. Addressed to Dr. Chen (Jon Smith's physician): should that be a clue? Current key: no.
+- Review note: Decided: the addressee (Dr. Chen) is not used as an identifier; two Smiths remain possible, so INSUFFICIENT_IDENTIFIERS.
 
 ---
 
@@ -324,7 +324,7 @@ HbA1c                   5.6 %      <6.0
 ```
 
 - Coverage: no matching patient
-- Review note: Check the made-up health number isn't on the roster.
+- Review note: Checked: the health number on the report (5512 004 381) is not on the roster.
 
 ---
 
@@ -382,7 +382,7 @@ HbA1c                   5.6 %      <6.0
 ```
 
 - Coverage: inactive patient (deceased)
-- Review note: Collected before date of death. Consider separate DECEASED flag?
+- Review note: Decided: no separate DECEASED flag; INACTIVE_PATIENT covers deceased patients (collected before date of death).
 
 ---
 
@@ -623,7 +623,7 @@ Dr. M. Varga, Allergy
 ```
 
 - Coverage: wrong recipient
-- Review note: Should patient still be identified? Current key: yes, identify and flag.
+- Review note: Decided: identify the patient and flag WRONG_RECIPIENT.
 
 ---
 

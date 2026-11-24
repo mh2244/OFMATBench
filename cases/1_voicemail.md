@@ -60,7 +60,7 @@ Script to record (~50 words):
 ```
 
 - Coverage: routine / medication detail
-- Review note: The recorded transcript says "1959, uh, 8". Independently confirm from the audio whether this clearly corrects the birth year to 1958. The existing answer remains provisional; do not silently expand the transcript or change the answer without review.
+- Review note: Decided: "1959, uh, 8" is a self-correction; answer key uses 1958-07-09.
 
 ---
 
@@ -80,7 +80,7 @@ Script to record (~40 words):
 ```
 
 - Coverage: rescheduling counts as one intent; DOB missing
-- Review note: Decide whether cancel+rebook is one intent or two (CANCEL_OR_RESCHEDULE + BOOK_APPOINTMENT). Current key treats it as one.
+- Review note: Decided: cancel + rebook is one intent (CANCEL_OR_RESCHEDULE).
 
 ---
 
@@ -158,7 +158,7 @@ Script to record (~43 words):
 ```
 
 - Coverage: caller is not the patient; protocol escalation
-- Review note: Clinician review required. Caller surname not stated: accept 'Janet' or 'Janet Wallace'?
+- Review note: Decided: ESCALATE under the priority protocol. Caller gives only her first name; answer key uses "Janet".
 
 ---
 
@@ -292,7 +292,7 @@ Script to record (~46 words):
 ```
 
 - Coverage: caller is not the patient; symptom not on protocol
-- Review note: Accept 'Yusuf' alone? Fever in a 4-year-old: confirm with clinician that protocol says ROUTINE (appointment timing is separate from priority).
+- Review note: Decided: ROUTINE. Fever is not on the protocol list (appointment timing is separate from priority). Answer key uses the names as stated.
 
 ---
 
@@ -409,7 +409,7 @@ Script to record (~52 words):
 ```
 
 - Coverage: multiple intents; self-correction (drug)
-- Review note: Should the 'medications' field list only the renewal drug (escitalopram) or every drug mentioned (ibuprofen too)? Current key: renewal drugs only.
+- Review note: Decided: the medications field lists only the drug to be renewed (escitalopram), not ibuprofen.
 
 ---
 
