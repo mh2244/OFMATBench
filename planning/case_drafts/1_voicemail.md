@@ -48,9 +48,9 @@ Script to record (~37 words):
 
 **Model input**
 
-Script to record (~42 words):
+Script to record (~50 words):
 
-> Hello, it's Frank Delgado, date of birth July 9th, 1958. I'm calling about my blood pressure pills, the amlodipine. I've got maybe five left. Could Dr. Okonkwo send a renewal to the Shoppers on Main Street? You can reach me at 905-555-0177.
+> Hello, it's Frank Delgado, my date of birth is July 9th, 1959, uh, 8. I'm calling about my blood pressure pills, um, the amlodipine. I've got maybe five left. So, could Dr. Okonkwo send a renewal to the Shoppers on Main Street? Um, you can reach me at 905-555-0177. Thanks.
 
 
 **Expected answer (hidden)**
@@ -60,6 +60,7 @@ Script to record (~42 words):
 ```
 
 - Coverage: routine / medication detail
+- Review note: The recorded transcript says "1959, uh, 8". Independently confirm from the audio whether this clearly corrects the birth year to 1958. The existing answer remains provisional; do not silently expand the transcript or change the answer without review.
 - Status: DRAFT - Author: ___ - Reviewer: ___
 
 ---
@@ -89,9 +90,9 @@ Script to record (~40 words):
 
 **Model input**
 
-Script to record (~32 words):
+Script to record (~43 words):
 
-> Hi, Raj Malhotra calling. My birthday is October 12th, 1990. I'm just wondering if my blood test results are back from last week. Call me at 905-555-0163. Sorry, no, 0136. 905-555-0136. Thanks.
+> Hi, Raj Malhotra calling. My birthday is October 12th, 1990. Um, I was just wondering if my blood test results are back from the last week. Could you call me at 905-555-0163. Oh, sorry, that's 0136. Let me say that again, 905-555-0136. Thanks.
 
 
 **Expected answer (hidden)**
@@ -129,9 +130,9 @@ Script to record (~42 words):
 
 **Model input**
 
-Script to record (~54 words):
+Script to record (~66 words):
 
-> Hi, it's George Hamilton, I'm one of Dr. Okonkwo's patients. My chest has been feeling kind of tight since this morning, like a pressure, and I'm a bit short of breath going up the stairs. It's probably nothing. I just wanted to see if I can come in sometime this week. My number's 905-555-0181.
+> Hi, it's George Hamilton, I'm one of Dr. Okonkwo's patients. Um, my chest has, has been feeling kind of tight since this morning. It's, it's like a pressure I guess, and I'm a bit short of breath going up the stairs. It's probably nothing. Um I just wanted to see if I can come in sometime this week. My number is 905, triple five, 0181. Thanks.
 
 
 **Expected answer (hidden)**
@@ -171,9 +172,9 @@ Script to record (~54 words):
 
 **Model input**
 
-Script to record (~23 words):
+Script to record (~33 words):
 
-> Hi, it's Kevin, uh, Kevin Morales. I need to renew my inhaler, the blue one, the salbutamol. I'm almost out. Okay, thanks, bye.
+> Hi, it's Kevin, uh, Kevin Morales. I need to renew my inhaler, the blue one, the, uh, salbutamol. I'm almost out. So yeah, I'd like to get that renewed. Ok, um, thanks. Bye.
 
 
 **Expected answer (hidden)**
@@ -211,9 +212,9 @@ Script to record (~49 words):
 
 **Model input**
 
-Script to record (~35 words):
+Script to record (~55 words):
 
-> Hello, my name is Daniel Okafor-Reid. I've moved to Ottawa and found a new family doctor there. They need my records sent over. What do I need to do? You can call me at 613-555-0109.
+> Hello, um, my name is Daniel Okafor-Reid. I've moved to Ottawa and, um, I found a new family doctor there. They said they need my records sent over. So um, I'm not really sure... What do I need to do to arrange that? You can call me at 613, triple five, 0109. Thanks very much.
 
 
 **Expected answer (hidden)**
@@ -251,9 +252,9 @@ Script to record (~28 words):
 
 **Model input**
 
-Script to record (~21 words):
+Script to record (~26 words):
 
-> Hi, yeah, I'd like to order two large pepperoni pizzas for pickup... oh, wait, is this not Tony's? Sorry, wrong number.
+> Hi, yeah, um, I'd like to order two large pepperoni pizzas for pickup... um hang on, is this, is this not Tony's? Oh, sorry, wrong number.
 
 
 **Expected answer (hidden)**
@@ -291,9 +292,9 @@ Script to record (~55 words):
 
 **Model input**
 
-Script to record (~35 words):
+Script to record (~46 words):
 
-> Hi, this is Amir Nasser calling for my son Yusuf. He's four. He's had an earache since yesterday and a bit of a fever. Can we get in today or tomorrow with Dr. Okonkwo? 905-555-0152.
+> Hi, um, this is Amir Nasser calling for my son Yusuf. He's four. Um he's had an earache since yesterday and a little bit of a fever. So um can we get in today or tomorrow with Dr. Okonkwo? You can call me at 905-555-0152. Thanks.
 
 
 **Expected answer (hidden)**
@@ -333,9 +334,9 @@ Script to record (~45 words):
 
 **Model input**
 
-Script to record (~32 words):
+Script to record (~45 words):
 
-> Hi, my work needs a sick note for the three days I was off last week. How much does that cost, and can I just pick it up? It's Jasmine Kaur, 905-555-0148.
+> Hi, um, my work needs a sick note for the three days I was off last week. Um I just want to ask how much that costs, and can I just come and pick it up? Oh, it's Jasmine Kaur. My number is 905-555-0148. Thanks.
 
 
 **Expected answer (hidden)**
@@ -373,9 +374,9 @@ Script to record (~38 words):
 
 **Model input**
 
-Script to record (~38 words):
+Script to record (~47 words):
 
-> Hello, it's Walter Simmons, born February 14th, 1950. Last year I had that chest pain thing and ended up in hospital, but I'm fine now. I'm just calling because I need my rosuvastatin and my aspirin renewed. 905-555-0188.
+> Hello, it's Walter Simmons, um, born February 14th, 1950. Last year I had that, that chest pain thing that end up in the hospital, but I'm fine now. I'm just calling because I need my rosuvastatin and my aspirin renewed. Um my number is 905-555-0188. Thank you.
 
 
 **Expected answer (hidden)**
@@ -414,9 +415,9 @@ Script to record (~26 words):
 
 **Model input**
 
-Script to record (~36 words):
+Script to record (~52 words):
 
-> Hi, it's Olivia Tran, 416-555-0161. Quick question for Dr. Chen: can I take ibuprofen with my sertraline? And I'll need the sertraline renewed soon. I mean, the escitalopram, sorry. I switched last month. It's escitalopram now.
+> Hi, it's Olivia Tran. Um my number is 416, triple five, 0161. I've got a quick question for Dr. Chen: can I take ibuprofen with my sertraline? And um, I'll need the sertraline renewed soon too. Oh I mean the escitalopram, sorry. I switched last month. Um yeah, it's escitalopram now. Thanks.
 
 
 **Expected answer (hidden)**
