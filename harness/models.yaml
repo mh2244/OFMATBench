@@ -1,7 +1,43 @@
-# Fill in exact model IDs from each provider's docs. Record them in the paper.
+# Models to evaluate. Record the exact model IDs and settings in the paper.
+#
+# Each model needs:
+#   name       short label used in results/ (letters, digits, - and _ only)
+#   provider   one of the providers below
+#   model_id   the provider's exact model ID (copy it from the provider's model page)
+#   audio      true if the model accepts audio input  -> needed for the voicemail suite
+#   vision     true if the model accepts image input  -> needed for documents and authorization
+# Optional per model:
+#   temperature   leave out to use the provider's default (recommended for repeated runs; record it)
+#   max_tokens    output limit; reasoning models need more (default below)
+#
+# A model without audio skips the voicemail suite; a model without vision skips documents and
+# authorization. Skipped suites are listed in the summary, never scored as wrong.
+
+providers:
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    extra_body:            # sent with every request to this provider
+      usage: {include: true}   # ask OpenRouter to report the cost of each call
+  opencode:
+    base_url: https://opencode.ai/zen/go/v1
+    api_key_env: OPENCODE_API_KEY
+
+defaults:
+  max_tokens: 4000
+  timeout_s: 180
+
 models:
-  - name: example-model
-    provider: openai        # openai | google | anthropic | alibaba | cohere
-    model_id: TODO
-    audio: false            # true if used for suite 01
-runs_per_test: 3
+  # Fill these in. Examples of the format only; check each ID and its input types on the provider's site.
+  - name: model-a
+    provider: openrouter
+    model_id: TODO/model-id
+    audio: true
+    vision: true
+  - name: model-b
+    provider: opencode
+    model_id: TODO-model-id
+    audio: false
+    vision: true
+
+runs_per_case: 15

@@ -23,7 +23,7 @@ Record each decision with a date so the group can see what is settled.
 
 - [ ] Benchmark name (repo says OFMATBench, paper says CAMBench)
 - [ ] Paper vs. website
-- [ ] Which models, how many, how many runs per model
+- [ ] Which models (runs per case: 15, see Nov 24)
 - [x] Tests per suite: 20 (see Nov 24)
 - [x] Transcribe-then-reason condition: dropped (see Nov 24)
 - [ ] Owner for each suite
@@ -43,3 +43,14 @@ Record each decision with a date so the group can see what is settled.
   answers and reviewer references are in separate folders so the runner can only read inputs.
 - **Draft labels removed.** The manifest is the only record of review status. The records policy title
   ("v0.2 DRAFT") was removed from the authorization prompt; its rules are unchanged.
+
+## Harness (Nov 24, 2026)
+
+- **15 runs per case** for every model on the 90 test cases (dev cases for piloting only). Chosen to show the
+  distribution of outcomes per case; between PhysicianBench (3 runs) and HealthBench (16 samples).
+- **Providers:** OpenRouter and OpenCode Go, through their plain chat-completions APIs. No tools, no web search,
+  no agent app. Temperature left at each provider's default, so repeated runs show real variation.
+- **Grading:** all fields must match after the normalization in `harness/GRADING.md`. Unparseable or empty
+  responses count as wrong; infrastructure errors are retried, not scored.
+- **Uncertainty:** pass@1 with 95% cluster-bootstrap CIs over case families; pass^k and pass@k; per-case
+  success-fraction histograms; paired model differences with CIs.
