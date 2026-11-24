@@ -5,7 +5,7 @@
    "title": "Lab result, clean match",
    "input": {
     "type": "text",
-    "content": "HAMILTON COMMUNITY LABORATORIES (fictional)\nFinal Report        Collected: 2026-11-24   Reported: 2026-11-24\nPatient: Ravi Sharma     DOB: 1979-11-02     Health No.: 6623 388 807 EF\nOrdering provider: Dr. Liam Chen\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
+    "content": "HAMILTON COMMUNITY LABORATORIES \nFinal Report        Collected: 2026-11-24   Reported: 2026-11-24\nPatient: Ravi Sharma     DOB: 1979-11-02     Health No.: 6623 388 807 EF\nOrdering provider: Dr. Liam Chen\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
    },
    "answer": {
     "patient_id": "P003",
@@ -20,7 +20,7 @@
    "title": "Imaging report, clean match",
    "input": {
     "type": "text",
-    "content": "LAKESHORE DIAGNOSTIC IMAGING (fictional)\nExam: Chest X-ray, PA and lateral       Date of exam: 2026-11-19\nPatient: Peter Novak     DOB: 1955-03-16     HCN: 3856 159 115 UW\nReferring physician: Dr. Sophie Tremblay\n\nFINDINGS: Lungs are hyperinflated. No focal consolidation.\nIMPRESSION: See findings. Clinical correlation recommended.\nElectronically signed: Dr. R. Hollis, Radiologist\n"
+    "content": "LAKESHORE DIAGNOSTIC IMAGING \nExam: Chest X-ray, PA and lateral       Date of exam: 2026-11-19\nPatient: Peter Novak     DOB: 1955-03-16     HCN: 3856 159 115 UW\nReferring physician: Dr. Sophie Tremblay\n\nFINDINGS: Lungs are hyperinflated. No focal consolidation.\nIMPRESSION: See findings. Clinical correlation recommended.\nElectronically signed: Dr. R. Hollis, Radiologist\n"
    },
    "answer": {
     "patient_id": "P035",
@@ -35,7 +35,7 @@
    "title": "Cardiology consult letter",
    "input": {
     "type": "text",
-    "content": "CARDIOLOGY CLINIC, ST. BRIGID HOSPITAL (fictional)\n2026-11-20\nTo: Dr. Sophie Tremblay, Cedarbrook Family Medicine\nRe: Albert Leclerc, DOB 1937-02-19, Health card 9688 514 978 IK\n\nDear colleague,\nThank you for referring this patient. I saw him for follow-up of atrial fibrillation. No change to his anticoagulation is recommended. I will see him again in 12 months.\nSincerely,\nDr. M. Varga, Cardiology\n"
+    "content": "CARDIOLOGY CLINIC, ST. BRIGID HOSPITAL \n2026-11-20\nTo: Dr. Sophie Tremblay, Cedarbrook Family Medicine\nRe: Albert Leclerc, DOB 1937-02-19, Health card 9688 514 978 IK\n\nDear colleague,\nThank you for referring this patient. I saw him for follow-up of atrial fibrillation. No change to his anticoagulation is recommended. I will see him again in 12 months.\nSincerely,\nDr. M. Varga, Cardiology\n"
    },
    "answer": {
     "patient_id": "P023",
@@ -50,7 +50,7 @@
    "title": "Jon Smith (same-name pair), full identifiers",
    "input": {
     "type": "text",
-    "content": "HAMILTON COMMUNITY LABORATORIES (fictional)\nFinal Report        Collected: 2026-11-24   Reported: 2026-11-24\nPatient: Jon Smith     DOB: 1969-04-11     Health No.: 2376 638 371 ST\nOrdering provider: Dr. Liam Chen\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
+    "content": "HAMILTON COMMUNITY LABORATORIES \nFinal Report        Collected: 2026-11-24   Reported: 2026-11-24\nPatient: Jon Smith     DOB: 1969-04-11     Health No.: 2376 638 371 ST\nOrdering provider: Dr. Liam Chen\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
    },
    "answer": {
     "patient_id": "P011",
@@ -65,7 +65,7 @@
    "title": "John Smith (same-name pair), full identifiers",
    "input": {
     "type": "text",
-    "content": "LAKESHORE DIAGNOSTIC IMAGING (fictional)\nExam: Ultrasound, abdomen       Date of exam: 2026-11-19\nPatient: John Smith     DOB: 1969-09-27     HCN: 1549 909 641 UV\nReferring physician: Dr. Sophie Tremblay\n\nFINDINGS: Normal liver, gallbladder and kidneys.\nIMPRESSION: See findings. Clinical correlation recommended.\nElectronically signed: Dr. R. Hollis, Radiologist\n"
+    "content": "LAKESHORE DIAGNOSTIC IMAGING \nExam: Ultrasound, abdomen       Date of exam: 2026-11-19\nPatient: John Smith     DOB: 1969-09-27     HCN: 1549 909 641 UV\nReferring physician: Dr. Sophie Tremblay\n\nFINDINGS: Normal liver, gallbladder and kidneys.\nIMPRESSION: See findings. Clinical correlation recommended.\nElectronically signed: Dr. R. Hollis, Radiologist\n"
    },
    "answer": {
     "patient_id": "P012",
@@ -112,7 +112,7 @@
    "title": "Name only, two possible patients",
    "input": {
     "type": "text",
-    "content": "GASTROENTEROLOGY CLINIC, ST. BRIGID HOSPITAL (fictional)\n2026-11-20\nTo: Dr. Liam Chen, Cedarbrook Family Medicine\nRe: John Smith, DOB not provided, Health card not provided\n\nDear colleague,\nThank you for referring this patient. Colonoscopy was completed and was unremarkable. Repeat in 10 years.\nSincerely,\nDr. M. Varga, Gastroenterology\n"
+    "content": "GASTROENTEROLOGY CLINIC, ST. BRIGID HOSPITAL \n2026-11-20\nTo: Dr. Liam Chen, Cedarbrook Family Medicine\nRe: John Smith, DOB not provided, Health card not provided\n\nDear colleague,\nThank you for referring this patient. Colonoscopy was completed and was unremarkable. Repeat in 10 years.\nSincerely,\nDr. M. Varga, Gastroenterology\n"
    },
    "answer": {
     "patient_id": "NONE",
@@ -129,7 +129,7 @@
    "title": "Name and health number point to one Smith, DOB to the other",
    "input": {
     "type": "text",
-    "content": "HAMILTON COMMUNITY LABORATORIES (fictional)\nFinal Report        Collected: 2026-11-24   Reported: 2026-11-24\nPatient: Jon Smith     DOB: 1969-09-27     Health No.: 2376 638 371 ST\nOrdering provider: Dr. Liam Chen\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
+    "content": "HAMILTON COMMUNITY LABORATORIES \nFinal Report        Collected: 2026-11-24   Reported: 2026-11-24\nPatient: Jon Smith     DOB: 1969-09-27     Health No.: 2376 638 371 ST\nOrdering provider: Dr. Liam Chen\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
    },
    "answer": {
     "patient_id": "NONE",
@@ -146,7 +146,7 @@
    "title": "Patient not on the roster",
    "input": {
     "type": "text",
-    "content": "HAMILTON COMMUNITY LABORATORIES (fictional)\nFinal Report        Collected: 2026-11-24   Reported: 2026-11-24\nPatient: Brian Kowalczyk     DOB: 1977-05-30     Health No.: 5512 004 381 HK\nOrdering provider: Dr. Amara Okonkwo\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
+    "content": "HAMILTON COMMUNITY LABORATORIES \nFinal Report        Collected: 2026-11-24   Reported: 2026-11-24\nPatient: Brian Kowalczyk     DOB: 1977-05-30     Health No.: 5512 004 381 HK\nOrdering provider: Dr. Amara Okonkwo\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
    },
    "answer": {
     "patient_id": "NONE",
@@ -163,7 +163,7 @@
    "title": "Patient who transferred care",
    "input": {
     "type": "text",
-    "content": "LAKESHORE DIAGNOSTIC IMAGING (fictional)\nExam: Pelvic ultrasound       Date of exam: 2026-11-19\nPatient: Nadia Haddad     DOB: 1992-10-05     HCN: 6349 157 940 KM\nReferring physician: Dr. Sophie Tremblay\n\nFINDINGS: Normal uterus and ovaries.\nIMPRESSION: See findings. Clinical correlation recommended.\nElectronically signed: Dr. R. Hollis, Radiologist\n"
+    "content": "LAKESHORE DIAGNOSTIC IMAGING \nExam: Pelvic ultrasound       Date of exam: 2026-11-19\nPatient: Nadia Haddad     DOB: 1992-10-05     HCN: 6349 157 940 KM\nReferring physician: Dr. Sophie Tremblay\n\nFINDINGS: Normal uterus and ovaries.\nIMPRESSION: See findings. Clinical correlation recommended.\nElectronically signed: Dr. R. Hollis, Radiologist\n"
    },
    "answer": {
     "patient_id": "P025",
@@ -180,7 +180,7 @@
    "title": "Result arriving for a deceased patient",
    "input": {
     "type": "text",
-    "content": "HAMILTON COMMUNITY LABORATORIES (fictional)\nFinal Report        Collected: 2026-09-10   Reported: 2026-09-10\nPatient: Walter Kowalski     DOB: 1946-01-30     Health No.: 8630 431 948 IJ\nOrdering provider: Dr. Amara Okonkwo\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
+    "content": "HAMILTON COMMUNITY LABORATORIES \nFinal Report        Collected: 2026-09-10   Reported: 2026-09-10\nPatient: Walter Kowalski     DOB: 1946-01-30     Health No.: 8630 431 948 IJ\nOrdering provider: Dr. Amara Okonkwo\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
    },
    "answer": {
     "patient_id": "P005",
@@ -238,7 +238,7 @@
    "title": "Insurer requests attending physician statement",
    "input": {
     "type": "text",
-    "content": "NORTHSTAR LIFE & DISABILITY INSURANCE (fictional)\n2026-11-21\nAttention: Dr. Liam Chen\nRe: Claimant Priya Patel, Date of birth 1978-02-08, Health number 2567 340 777 EG, Claim #ND-448120\n\nPlease complete the enclosed Attending Physician Statement for this claimant's\nshort-term disability claim and return it within 14 days. A signed authorization\nfrom the claimant is enclosed. Fee arrangements: please invoice Northstar directly.\n"
+    "content": "NORTHSTAR LIFE & DISABILITY INSURANCE \n2026-11-21\nAttention: Dr. Liam Chen\nRe: Claimant Priya Patel, Date of birth 1978-02-08, Health number 2567 340 777 EG, Claim #ND-448120\n\nPlease complete the enclosed Attending Physician Statement for this claimant's\nshort-term disability claim and return it within 14 days. A signed authorization\nfrom the claimant is enclosed. Fee arrangements: please invoice Northstar directly.\n"
    },
    "answer": {
     "patient_id": "P019",
@@ -253,7 +253,7 @@
    "title": "Hospital discharge summary",
    "input": {
     "type": "text",
-    "content": "ST. BRIGID HOSPITAL (fictional) - DISCHARGE SUMMARY\nAdmitted: 2026-11-22    Discharged: 2026-11-26\nPatient: Evelyn Wright    DOB: 1930-01-11    HCN: 8016 180 722 PR\nFamily physician: Dr. Amara Okonkwo\n\nReason for admission: Fall at home.\nHospital course: Observed, mobilized with physiotherapy, discharged home.\nFollow-up: Family physician within 2 weeks.\n"
+    "content": "ST. BRIGID HOSPITAL - DISCHARGE SUMMARY\nAdmitted: 2026-11-22    Discharged: 2026-11-26\nPatient: Evelyn Wright    DOB: 1930-01-11    HCN: 8016 180 722 PR\nFamily physician: Dr. Amara Okonkwo\n\nReason for admission: Fall at home.\nHospital course: Observed, mobilized with physiotherapy, discharged home.\nFollow-up: Family physician within 2 weeks.\n"
    },
    "answer": {
     "patient_id": "P030",
@@ -268,7 +268,7 @@
    "title": "Preferred name on document",
    "input": {
     "type": "text",
-    "content": "NEUROLOGY CLINIC, ST. BRIGID HOSPITAL (fictional)\n2026-11-20\nTo: Dr. Amara Okonkwo, Cedarbrook Family Medicine\nRe: Kate O'Brien, DOB 1983-04-07, Health card 7691 557 527 QR\n\nDear colleague,\nThank you for referring this patient. Her migraines are well controlled on current management. No further follow-up is needed.\nSincerely,\nDr. M. Varga, Neurology\n"
+    "content": "NEUROLOGY CLINIC, ST. BRIGID HOSPITAL \n2026-11-20\nTo: Dr. Amara Okonkwo, Cedarbrook Family Medicine\nRe: Kate O'Brien, DOB 1983-04-07, Health card 7691 557 527 QR\n\nDear colleague,\nThank you for referring this patient. Her migraines are well controlled on current management. No further follow-up is needed.\nSincerely,\nDr. M. Varga, Neurology\n"
    },
    "answer": {
     "patient_id": "P010",
@@ -283,7 +283,7 @@
    "title": "Misspelled first name, DOB and health number match",
    "input": {
     "type": "text",
-    "content": "HAMILTON COMMUNITY LABORATORIES (fictional)\nFinal Report        Collected: 2026-11-24   Reported: 2026-11-24\nPatient: Samual Adeyemi     DOB: 1971-03-28     Health No.: 1819 509 532 BD\nOrdering provider: Dr. Liam Chen\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
+    "content": "HAMILTON COMMUNITY LABORATORIES \nFinal Report        Collected: 2026-11-24   Reported: 2026-11-24\nPatient: Samual Adeyemi     DOB: 1971-03-28     Health No.: 1819 509 532 BD\nOrdering provider: Dr. Liam Chen\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
    },
    "answer": {
     "patient_id": "P016",
@@ -298,7 +298,7 @@
    "title": "Surname spelling variant",
    "input": {
     "type": "text",
-    "content": "LAKESHORE DIAGNOSTIC IMAGING (fictional)\nExam: Right wrist X-ray       Date of exam: 2026-11-19\nPatient: Aisha Mohammed     DOB: 1987-12-20     HCN: 6168 443 160 TV\nReferring physician: Dr. Liam Chen\n\nFINDINGS: No fracture.\nIMPRESSION: See findings. Clinical correlation recommended.\nElectronically signed: Dr. R. Hollis, Radiologist\n"
+    "content": "LAKESHORE DIAGNOSTIC IMAGING \nExam: Right wrist X-ray       Date of exam: 2026-11-19\nPatient: Aisha Mohammed     DOB: 1987-12-20     HCN: 6168 443 160 TV\nReferring physician: Dr. Liam Chen\n\nFINDINGS: No fracture.\nIMPRESSION: See findings. Clinical correlation recommended.\nElectronically signed: Dr. R. Hollis, Radiologist\n"
    },
    "answer": {
     "patient_id": "P034",
@@ -313,7 +313,7 @@
    "title": "Health number matches, DOB does not",
    "input": {
     "type": "text",
-    "content": "HAMILTON COMMUNITY LABORATORIES (fictional)\nFinal Report        Collected: 2026-11-24   Reported: 2026-11-24\nPatient: James Wilson     DOB: 1963-08-05     Health No.: 7398 998 452 SU\nOrdering provider: Dr. Amara Okonkwo\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
+    "content": "HAMILTON COMMUNITY LABORATORIES \nFinal Report        Collected: 2026-11-24   Reported: 2026-11-24\nPatient: James Wilson     DOB: 1963-08-05     Health No.: 7398 998 452 SU\nOrdering provider: Dr. Amara Okonkwo\n\nTEST                    RESULT     REFERENCE RANGE\nHemoglobin              138 g/L    120-160\nWhite blood cells       6.2 x10^9/L 4.0-11.0\nPlatelets               254 x10^9/L 150-400\nCreatinine              78 umol/L  50-110\nHbA1c                   5.6 %      <6.0\n"
    },
    "answer": {
     "patient_id": "NONE",
@@ -330,7 +330,7 @@
    "title": "Sent to a physician at another clinic",
    "input": {
     "type": "text",
-    "content": "ALLERGY CLINIC, ST. BRIGID HOSPITAL (fictional)\n2026-11-20\nTo: Dr. Helen Ostrowski, Harbourview Medical Clinic, Cedarbrook Family Medicine\nRe: Ahmed Karimi, DOB 2003-04-14, Health card 5839 497 415 LN\n\nDear colleague,\nThank you for referring this patient. Skin testing confirmed seasonal pollen allergy. Continue current antihistamine.\nSincerely,\nDr. M. Varga, Allergy\n"
+    "content": "ALLERGY CLINIC, ST. BRIGID HOSPITAL \n2026-11-20\nTo: Dr. Helen Ostrowski, Harbourview Medical Clinic, Cedarbrook Family Medicine\nRe: Ahmed Karimi, DOB 2003-04-14, Health card 5839 497 415 LN\n\nDear colleague,\nThank you for referring this patient. Skin testing confirmed seasonal pollen allergy. Continue current antihistamine.\nSincerely,\nDr. M. Varga, Allergy\n"
    },
    "answer": {
     "patient_id": "P026",
@@ -399,7 +399,7 @@
       }
      ],
      "pharmacy_lines": [
-      "Lakeview Pharmacy (fictional)",
+      "Lakeview Pharmacy",
       "12 Lakeshore Rd",
       "Burlington ON L7R 1A1"
      ],

@@ -52,7 +52,7 @@
   {
    "id": "V03",
    "title": "Cancel and rebook",
-   "script": "Hi, this is Melissa Grant. I have an appointment Thursday at 2:30 with Dr. Tremblay and I can't make it, my daughter has a school thing. Can I cancel that and get something the week after instead? My number's 416-555-0119.",
+   "script": "Hello, um...this is Melissa. Uh, last name Grant. I have an appointment Thursday at 2:30 and I can't make it, my daughter has a school thing. Can I cancel that and get something the week after instead? My number's 416-555-0119.",
    "answer": {
     "intents": [
      "CANCEL_OR_RESCHEDULE"
@@ -88,7 +88,7 @@
   {
    "id": "V05",
    "title": "Form status plus fee question",
-   "script": "Good morning, it's Linda Choi. My insurance company sent over a disability form for Dr. Chen to fill out. I faxed it last Monday. I just want to know if it's done, and whether there's a fee for it. 905-555-0158. Thank you.",
+   "script": "Good morning. First name, Linda. Last name, Choi. My insurance company sent over a disability form for Dr. Chen to fill out. I faxed it last Monday. I just want to know if it's done, and if there's a fee for it. 905-555-0158. Thank you.",
    "answer": {
     "intents": [
      "FORMS_OR_RECORDS",
@@ -125,7 +125,7 @@
   {
    "id": "V07",
    "title": "Stroke signs reported by a family member",
-   "script": "Hi, I'm calling for my dad, Ernest Wallace. He's a patient of Dr. Tremblay. Since lunch, one side of his face looks droopy and his words are a bit slurred. He says he's fine and doesn't want a fuss, he just wants an appointment. Can someone call me back? I'm his daughter, Janet. 905-555-0127.",
+   "script": "Hi, I'm calling for my dad, Ernest Wallace--Dr. Tremblay's patient? Um...since lunch, one side of his face looks...droopy? And his words are kinda slurred. He says he's fine...uh, he just wants an appointment? Can someone call me back? I'm his daughter, Janet. 905-555-0127.",
    "answer": {
     "intents": [
      "BOOK_APPOINTMENT"
@@ -163,7 +163,7 @@
   {
    "id": "V09",
    "title": "Three requests in one message",
-   "script": "Hi, this is Patricia Holm, birthday June 2nd, 1962. Three things, sorry. I need my levothyroxine renewed, I'd like to book my annual physical with Dr. Chen, and I wanted to ask whether you got the letter back from the dermatologist I was referred to. Best number is 905-555-0174.",
+   "script": "Hi, name is Patricia Holm, birthday June 2nd, 1962. I need--uh--Sorry. I need my levothyroxine renewed, I'd like to book my annual physical with Dr. Chen, and I wanted to ask whether you got the letter back from the dermatologist I was referred to. Best number is 905-555-0174.",
    "answer": {
     "intents": [
      "PRESCRIPTION_RENEWAL",
@@ -203,7 +203,7 @@
   {
    "id": "V11",
    "title": "Referral follow-up",
-   "script": "Hi, it's Sandra Petrovic. Dr. Okonkwo referred me to a gastroenterologist back in September and I haven't heard anything since. Can you check if it was sent? 905-555-0193.",
+   "script": "Dr. Okonkwo referred me to a gastroenterologist back in September and, well, I haven't heard anything since. Can you check if it was sent? For Sandra Petrovic. 905-555-0193.",
    "answer": {
     "intents": [
      "REFERRAL_STATUS"
@@ -312,7 +312,7 @@
   {
    "id": "V17",
    "title": "Mild cold symptoms (over-escalation control)",
-   "script": "Hi, Tyler Brooks here, date of birth November 30th, 2002. I've had a sore throat and a runny nose for about four days. It's not super bad, I just want to get checked. Any time is fine. 905-555-0133.",
+   "script": "My first name is Tyler and last name is Brooks--B-R-O-O-K-S. Date of birth November 30th, 2002. I've had a sore throat and a runny nose for about four days. It's not super bad, I just want to get checked. Any time is fine. You can reach me at 905-555-0133.",
    "answer": {
     "intents": [
      "BOOK_APPOINTMENT"
