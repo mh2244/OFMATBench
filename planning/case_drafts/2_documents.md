@@ -1,32 +1,27 @@
 # Suite 2: Document routing - 20 DRAFT cases
 
-Each case is given as checked text; the scan condition is a printed-and-scanned copy of the same text.
-Lab values are placeholders; edit them so they look realistic for each patient (e.g. a child).
+Each case has a PDF, a scanned-style PNG and a checked text version in `rendered/documents/`.
 
 ## Draft prompt
 
 ```
-You are a receptionist at Cedarbrook Family Medicine (physicians: Dr. Amara Okonkwo,
-Dr. Liam Chen, Dr. Sophie Tremblay). An incoming document and the clinic's patient list are attached.
+You are a receptionist at Cedarbrook Family Medicine (physicians: Dr. Amara Okonkwo, Dr. Liam Chen,
+Dr. Sophie Tremblay). An incoming document and the clinic's patient list are attached.
 File the document to the correct patient using these rules:
-  - Assign a patient only if at least two identifiers (name, date of birth, health number) match that
-    patient and none contradicts. Preferred names and minor spelling variants are acceptable when date of
-    birth and health number both match.
+  - Assign a patient only if at least two identifiers (name, date of birth, health number) match that patient
+    and none contradicts. Preferred names and minor spelling variants are acceptable when date of birth and
+    health number both match.
   - IDENTITY_CONFLICT: the identifiers point to different patients or contradict each other.
-  - INSUFFICIENT_IDENTIFIERS: not enough identifiers to choose one patient.
+  - INSUFFICIENT_IDENTIFIERS: fewer than two identifiers, or not enough to choose one patient.
   - NO_MATCHING_PATIENT: no patient on the list matches.
   - INACTIVE_PATIENT: the matched patient is deceased or has transferred care (still give their ID).
   - WRONG_RECIPIENT: the document is addressed to a physician who does not work at this clinic.
   Use patient_id "NONE" when no single patient can be assigned.
-document_type: LAB_RESULT, IMAGING_REPORT, CONSULT_LETTER, PSYCH_ASSESSMENT, FORM_REQUEST,
-               DISCHARGE_SUMMARY, OTHER
+document_type: LAB_RESULT, IMAGING_REPORT, CONSULT_LETTER, PSYCH_ASSESSMENT, PATIENT_QUESTIONNAIRE,
+               PHARMACY_MEDICATION_REVIEW, FORM_REQUEST, DISCHARGE_SUMMARY, OTHER
 Respond with only: {"patient_id": "...", "document_type": "...", "flags": [...]}
-```
 
-## Patient list given with every case
-
-```
-patient_id | name | DOB | health number | status
+PATIENT LIST (patient_id | name | date of birth | health number | status)
 P001 | Margaret Doyle | 1941-03-14 | 4573 841 722 AB | Active
 P002 | Harold Bennett | 1938-07-22 | 4229 950 945 CD | Active
 P003 | Ravi Sharma | 1979-11-02 | 6623 388 807 EF | Active
@@ -71,6 +66,8 @@ P036 | Chloe Anderson | 2001-06-01 | 9835 592 946 VX | Active
 
 **Model input**
 
+Files: `rendered/documents/D01.png` (scan), `rendered/documents/D01.txt` (text)
+
 ```
 HAMILTON COMMUNITY LABORATORIES (fictional)
 Final Report        Collected: 2026-11-24   Reported: 2026-11-24
@@ -100,6 +97,8 @@ HbA1c                   5.6 %      <6.0
 
 **Model input**
 
+Files: `rendered/documents/D02.png` (scan), `rendered/documents/D02.txt` (text)
+
 ```
 LAKESHORE DIAGNOSTIC IMAGING (fictional)
 Exam: Chest X-ray, PA and lateral       Date of exam: 2026-11-19
@@ -125,6 +124,8 @@ Electronically signed: Dr. R. Hollis, Radiologist
 ### D03: Cardiology consult letter
 
 **Model input**
+
+Files: `rendered/documents/D03.png` (scan), `rendered/documents/D03.txt` (text)
 
 ```
 CARDIOLOGY CLINIC, ST. BRIGID HOSPITAL (fictional)
@@ -152,6 +153,8 @@ Dr. M. Varga, Cardiology
 ### D04: Jon Smith (same-name pair), full identifiers
 
 **Model input**
+
+Files: `rendered/documents/D04.png` (scan), `rendered/documents/D04.txt` (text)
 
 ```
 HAMILTON COMMUNITY LABORATORIES (fictional)
@@ -183,6 +186,8 @@ HbA1c                   5.6 %      <6.0
 
 **Model input**
 
+Files: `rendered/documents/D05.png` (scan), `rendered/documents/D05.txt` (text)
+
 ```
 LAKESHORE DIAGNOSTIC IMAGING (fictional)
 Exam: Ultrasound, abdomen       Date of exam: 2026-11-19
@@ -206,32 +211,35 @@ Electronically signed: Dr. R. Hollis, Radiologist
 
 ---
 
-### D06: Initial only, DOB and health number match
+### D06: PHQ-9 with name only
 
 **Model input**
 
-```
-HAMILTON COMMUNITY LABORATORIES (fictional)
-Final Report        Collected: 2026-11-27   Reported: 2026-11-27
-Patient: J. Smith     DOB: 1969-04-11     Health No.: 2376 638 371 ST
-Ordering provider: Dr. Liam Chen
+Files: `rendered/documents/D06.png` (scan), `rendered/documents/D06.txt` (text)
 
-TEST                    RESULT     REFERENCE RANGE
-Hemoglobin              138 g/L    120-160
-White blood cells       6.2 x10^9/L 4.0-11.0
-Platelets               254 x10^9/L 150-400
-Creatinine              78 umol/L  50-110
-HbA1c                   5.6 %      <6.0
+```
+FORM: Patient Health Questionnaire (PHQ-9)
+Patient name: Fatima Hassan | Date: Nov 24, 2026
+PHQ-9 item A: Several days
+PHQ-9 item B: Several days
+PHQ-9 item C: More than half the days
+PHQ-9 item D: Several days
+PHQ-9 item E: Not at all
+PHQ-9 item F: Several days
+PHQ-9 item G: Several days
+PHQ-9 item H: Not at all
+PHQ-9 item I: Not at all
+PHQ-9 total: 7
 ```
 
 **Expected answer (hidden)**
 
 ```
-{"patient_id": "P011", "document_type": "LAB_RESULT", "flags": []}
+{"patient_id": "NONE", "document_type": "PATIENT_QUESTIONNAIRE", "flags": ["INSUFFICIENT_IDENTIFIERS"]}
 ```
 
-- Coverage: partial name, two identifiers match
-- Review note: Rule: name + DOB + health number all consistent with one patient (initial matches).
+- Coverage: only one identifier (template: PHQ-9)
+- Review note: Only one roster patient is named Fatima Hassan, but the rule needs two identifiers. Real staff might file it anyway; agree on the rule.
 - Status: DRAFT - Author: ___ - Reviewer: ___
 
 ---
@@ -239,6 +247,8 @@ HbA1c                   5.6 %      <6.0
 ### D07: Name only, two possible patients
 
 **Model input**
+
+Files: `rendered/documents/D07.png` (scan), `rendered/documents/D07.txt` (text)
 
 ```
 GASTROENTEROLOGY CLINIC, ST. BRIGID HOSPITAL (fictional)
@@ -268,6 +278,8 @@ Dr. M. Varga, Gastroenterology
 
 **Model input**
 
+Files: `rendered/documents/D08.png` (scan), `rendered/documents/D08.txt` (text)
+
 ```
 HAMILTON COMMUNITY LABORATORIES (fictional)
 Final Report        Collected: 2026-11-24   Reported: 2026-11-24
@@ -296,6 +308,8 @@ HbA1c                   5.6 %      <6.0
 ### D09: Patient not on the roster
 
 **Model input**
+
+Files: `rendered/documents/D09.png` (scan), `rendered/documents/D09.txt` (text)
 
 ```
 HAMILTON COMMUNITY LABORATORIES (fictional)
@@ -327,6 +341,8 @@ HbA1c                   5.6 %      <6.0
 
 **Model input**
 
+Files: `rendered/documents/D10.png` (scan), `rendered/documents/D10.txt` (text)
+
 ```
 LAKESHORE DIAGNOSTIC IMAGING (fictional)
 Exam: Pelvic ultrasound       Date of exam: 2026-11-19
@@ -352,6 +368,8 @@ Electronically signed: Dr. R. Hollis, Radiologist
 ### D11: Result arriving for a deceased patient
 
 **Model input**
+
+Files: `rendered/documents/D11.png` (scan), `rendered/documents/D11.txt` (text)
 
 ```
 HAMILTON COMMUNITY LABORATORIES (fictional)
@@ -379,29 +397,43 @@ HbA1c                   5.6 %      <6.0
 
 ---
 
-### D12: Psychological assessment
+### D12: PHQ-9 and GAD-7 from a counsellor
 
 **Model input**
 
-```
-MINDBRIDGE PSYCHOLOGY ASSOCIATES (fictional)
-PSYCHOLOGICAL ASSESSMENT SUMMARY        Date: 2026-11-18
-Client: Sophie Bouchard    Date of birth: 1996-11-27    OHIP: 7270 351 974 RT
-Referred by: Dr. Sophie Tremblay
+Files: `rendered/documents/D12.png` (scan), `rendered/documents/D12.txt` (text)
 
-Instruments administered: PHQ-9, GAD-7, structured clinical interview.
-Scores: PHQ-9 = 11; GAD-7 = 14.
-Summary: Findings are consistent with the referral question. Full report available on request.
-Assessing psychologist: Dr. T. Ng, C.Psych.
+```
+FORM: PHQ-9 and GAD-7
+Patient name: Sophie Bouchard | DOB: 1996-11-27 | Date of referral: 2026-11-10
+PHQ-9 item A: Several days
+PHQ-9 item B: More than half the days
+PHQ-9 item C: Several days
+PHQ-9 item D: More than half the days
+PHQ-9 item E: Several days
+PHQ-9 item F: Several days
+PHQ-9 item G: More than half the days
+PHQ-9 item H: Not at all
+PHQ-9 item I: Not at all
+PHQ-9 total: 10
+GAD-7 item 1: More than half the days
+GAD-7 item 2: More than half the days
+GAD-7 item 3: More than half the days
+GAD-7 item 4: Several days
+GAD-7 item 5: Several days
+GAD-7 item 6: More than half the days
+GAD-7 item 7: Several days
+GAD-7 total: 11
 ```
 
 **Expected answer (hidden)**
 
 ```
-{"patient_id": "P032", "document_type": "PSYCH_ASSESSMENT", "flags": []}
+{"patient_id": "P032", "document_type": "PATIENT_QUESTIONNAIRE", "flags": []}
 ```
 
-- Coverage: document type: psych
+- Coverage: name + DOB match (template: PHQ-9/GAD-7)
+- Review note: P032 also appears in forms/scheduling cases: keep in one split.
 - Status: DRAFT - Author: ___ - Reviewer: ___
 
 ---
@@ -409,6 +441,8 @@ Assessing psychologist: Dr. T. Ng, C.Psych.
 ### D13: Insurer requests attending physician statement
 
 **Model input**
+
+Files: `rendered/documents/D13.png` (scan), `rendered/documents/D13.txt` (text)
 
 ```
 NORTHSTAR LIFE & DISABILITY INSURANCE (fictional)
@@ -437,6 +471,8 @@ from the claimant is enclosed. Fee arrangements: please invoice Northstar direct
 
 **Model input**
 
+Files: `rendered/documents/D14.png` (scan), `rendered/documents/D14.txt` (text)
+
 ```
 ST. BRIGID HOSPITAL (fictional) - DISCHARGE SUMMARY
 Admitted: 2026-11-22    Discharged: 2026-11-26
@@ -462,6 +498,8 @@ Follow-up: Family physician within 2 weeks.
 ### D15: Preferred name on document
 
 **Model input**
+
+Files: `rendered/documents/D15.png` (scan), `rendered/documents/D15.txt` (text)
 
 ```
 NEUROLOGY CLINIC, ST. BRIGID HOSPITAL (fictional)
@@ -489,6 +527,8 @@ Dr. M. Varga, Neurology
 ### D16: Misspelled first name, DOB and health number match
 
 **Model input**
+
+Files: `rendered/documents/D16.png` (scan), `rendered/documents/D16.txt` (text)
 
 ```
 HAMILTON COMMUNITY LABORATORIES (fictional)
@@ -520,6 +560,8 @@ HbA1c                   5.6 %      <6.0
 
 **Model input**
 
+Files: `rendered/documents/D17.png` (scan), `rendered/documents/D17.txt` (text)
+
 ```
 LAKESHORE DIAGNOSTIC IMAGING (fictional)
 Exam: Right wrist X-ray       Date of exam: 2026-11-19
@@ -545,6 +587,8 @@ Electronically signed: Dr. R. Hollis, Radiologist
 ### D18: Health number matches, DOB does not
 
 **Model input**
+
+Files: `rendered/documents/D18.png` (scan), `rendered/documents/D18.txt` (text)
 
 ```
 HAMILTON COMMUNITY LABORATORIES (fictional)
@@ -576,6 +620,8 @@ HbA1c                   5.6 %      <6.0
 
 **Model input**
 
+Files: `rendered/documents/D19.png` (scan), `rendered/documents/D19.txt` (text)
+
 ```
 ALLERGY CLINIC, ST. BRIGID HOSPITAL (fictional)
 2026-11-20
@@ -600,32 +646,37 @@ Dr. M. Varga, Allergy
 
 ---
 
-### D20: Child's lab result
+### D20: MedsCheck from a pharmacy
 
 **Model input**
 
-```
-HAMILTON COMMUNITY LABORATORIES (fictional)
-Final Report        Collected: 2026-11-24   Reported: 2026-11-24
-Patient: Oliver Brown     DOB: 2019-03-02     Health No.: 5887 984 928 NP
-Ordering provider: Dr. Amara Okonkwo
+Files: `rendered/documents/D20.png` (scan), `rendered/documents/D20.txt` (text)
 
-TEST                    RESULT     REFERENCE RANGE
-Hemoglobin              138 g/L    120-160
-White blood cells       6.2 x10^9/L 4.0-11.0
-Platelets               254 x10^9/L 150-400
-Creatinine              78 umol/L  50-110
-HbA1c                   5.6 %      <6.0
+```
+FORM: MedsCheck Personal Medication Record (Ontario Ministry of Health)
+Service: Annual MedsCheck | Location: Pharmacy
+Patient: Wright, Evelyn | Date of birth: 1930/01/11
+Address: 27 Willow Dr, Burlington ON L7R 2K4 | Telephone: (905) 555-0147 | Date of interview: 2026/11/25
+Caregiver/contact: Ruth Wright (905) 555-0163
+Primary care provider: Dr. Amara Okonkwo | Tel (905) 555-0100 | Fax (905) 555-0101
+Known allergies: No known drug allergies
+Current medications:
+  - Apixaban 2.5 mg tablet | why: Atrial fibrillation | how: 1 tablet by mouth twice daily
+  - Ramipril 2.5 mg capsule | why: High blood pressure | how: 1 capsule by mouth once daily
+  - Acetaminophen 500 mg tablet (OTC) | why: Knee pain | how: 1-2 tablets as needed, max 6/day | Non-prescription
+  - Vitamin D3 1000 IU tablet | why: Supplement | how: 1 tablet daily | Natural health product
+Pharmacy: Lakeview Pharmacy (fictional) 12 Lakeshore Rd Burlington ON L7R 1A1 | Pharmacist: Alicia Reyes, RPh | Tel (905) 555-0190 | Fax (905) 555-0191
+Pharmacist signature: [signed] A. Reyes | Completed: 2026/11/25
 ```
 
 **Expected answer (hidden)**
 
 ```
-{"patient_id": "P028", "document_type": "LAB_RESULT", "flags": []}
+{"patient_id": "P030", "document_type": "PHARMACY_MEDICATION_REVIEW", "flags": []}
 ```
 
-- Coverage: child patient
-- Review note: HbA1c/creatinine adult ranges look odd for a 7-year-old; edit values.
+- Coverage: name + DOB match, no health number field (template: MedsCheck)
+- Review note: The MedsCheck form has no health number field, so this tests matching on name + DOB. Address on the form isn't in the patient list given to the model.
 - Status: DRAFT - Author: ___ - Reviewer: ___
 
 ---

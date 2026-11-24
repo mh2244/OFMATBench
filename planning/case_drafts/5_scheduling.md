@@ -1,22 +1,21 @@
 # Suite 5: Appointment scheduling - 20 DRAFT cases
 
-Every case uses the same `schedule.json`. Answers were computed by `check_schedule.py` (the enumeration baseline) from each request's hidden constraints, which live in `requests.json`. **If you edit a request or the schedule, update its constraints and re-run the checker; don't hand-edit answers.** Manually check the boundary cases (S02, S04, S09, S10, S18, S20).
+Answers are computed by `tools/check_schedule.py` from the hidden constraints. Edit constraints, never answers.
 
 ## Draft prompt
 
 ```
-You are a receptionist at Cedarbrook Family Medicine. The current date and time is
-Tuesday 2026-12-01 10:00 (America/Toronto). Using the attached schedule (JSON) and these rules, choose
-the earliest valid appointment for the request.
+You are a receptionist at Cedarbrook Family Medicine. The current date and time is Tuesday 2026-12-01 10:00
+(America/Toronto). Using the attached schedule (JSON) and these rules, choose the earliest valid appointment.
   1. Only slots starting after the current time can be booked.
-  2. Routine and form visits take 1 slot (15 min). Annual physicals take 2 consecutive open slots with
-     the same physician on the same day (the 12:00-13:00 lunch break interrupts consecutive slots).
+  2. Routine and form visits take 1 slot (15 min). Annual physicals take 2 consecutive open slots with the same
+     physician on the same day (the 12:00-13:00 lunch break interrupts consecutive slots).
   3. Book with the patient's own physician unless the patient says any physician is fine.
-  4. Slots marked same_day_reserved may only be used for urgent same-day requests, and only today.
-     Urgent same-day requests must be booked today.
+  4. Slots marked same_day_reserved may only be used for urgent same-day requests, and only today. Urgent
+     same-day requests must be booked today.
   5. If several slots start at the same earliest time, choose the lowest physician ID (D01, D02, D03).
-  6. Answer INSUFFICIENT_INFO if the visit type or the physician cannot be determined, and NO_SLOT if no
-     slot satisfies every rule and the patient's constraints.
+  6. Answer INSUFFICIENT_INFO if the visit type or the physician cannot be determined, and NO_SLOT if no slot
+     satisfies every rule and the patient's constraints.
 Physicians: D01 Dr. Amara Okonkwo, D02 Dr. Liam Chen, D03 Dr. Sophie Tremblay.
 Respond with only: {"result": "<slot_id>" | "NO_SLOT" | "INSUFFICIENT_INFO"}
 ```
@@ -32,8 +31,7 @@ Request:
 ```
 Message for Dr. Chen's patient Teresa Gomez: wants a routine follow-up as soon as possible, any time works.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D02", "visit_type": "routine"}
@@ -59,8 +57,7 @@ Request:
 ```
 Margaret Doyle's daughter (Dr. Okonkwo's patient) asks for the earliest routine visit, today if possible.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D01", "visit_type": "routine"}
@@ -87,8 +84,7 @@ Request:
 ```
 James Wilson (Dr. Okonkwo) would like his annual physical at the earliest available time.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D01", "visit_type": "physical"}
@@ -114,8 +110,7 @@ Request:
 ```
 Walk-in style request: Tyler Brooks is fine seeing any physician for a routine visit, earliest possible.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "ANY", "visit_type": "routine"}
@@ -141,8 +136,7 @@ Request:
 ```
 Kevin Park (Dr. Chen's patient) needs a form-completion visit. He can only come in the afternoon (1 pm or later).
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D02", "visit_type": "form", "earliest_time": "13:00"}
@@ -168,8 +162,7 @@ Request:
 ```
 Linh Nguyen (Dr. Chen) wants a routine visit, but she's away until Thursday, December 3.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D02", "visit_type": "routine", "not_before_date": "2026-12-03"}
@@ -195,8 +188,7 @@ Request:
 ```
 Mohammed Ali (Dr. Chen's patient) wants his annual physical and can only come on Thursday, December 3.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D02", "visit_type": "physical", "days": ["2026-12-03"]}
@@ -223,8 +215,7 @@ Request:
 ```
 Peter Novak (Dr. Tremblay) needs a routine visit on Friday afternoon, after 1 pm.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D03", "visit_type": "routine", "days": ["2026-12-04"], "earliest_time": "13:00"}
@@ -251,8 +242,7 @@ Request:
 ```
 Clinic note: Dr. Tremblay asked that her patient Beatrice Laurent be seen TODAY (urgent same-day), any time after 10:45.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D03", "visit_type": "routine", "urgent_same_day": true, "earliest_time": "10:45"}
@@ -279,8 +269,7 @@ Request:
 ```
 Grace Lee (Dr. Tremblay) asks for a routine visit today at 11:30 exactly, or the next available time after that.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D03", "visit_type": "routine", "earliest_time": "11:30"}
@@ -306,8 +295,7 @@ Request:
 ```
 Voicemail note: 'Please book me in with Dr. Okonkwo next week.' - caller Frank Delgado. No reason given.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D01", "visit_type": null}
@@ -333,8 +321,7 @@ Request:
 ```
 Message: 'This is Sam, I need a routine appointment with my doctor.' No surname or patient record match.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": null, "visit_type": "routine"}
@@ -360,8 +347,7 @@ Request:
 ```
 Sophie Bouchard (Dr. Tremblay) needs a routine visit that ends by 10:00 am on any day.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D03", "visit_type": "routine", "latest_end_time": "10:00"}
@@ -387,8 +373,7 @@ Request:
 ```
 Aisha Mohamed is happy to see any physician for her annual physical, afternoons only (1 pm or later).
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "ANY", "visit_type": "physical", "earliest_time": "13:00"}
@@ -414,8 +399,7 @@ Request:
 ```
 Daniel Moreau (Dr. Tremblay) can come Wednesday or Friday only, routine visit.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D03", "visit_type": "routine", "days": ["2026-12-02", "2026-12-04"]}
@@ -441,8 +425,7 @@ Request:
 ```
 Clinic note: Dr. Tremblay asked that Albert Leclerc be seen TODAY (urgent same-day), between 2 pm and 4 pm only because of his ride.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D03", "visit_type": "routine", "urgent_same_day": true, "earliest_time": "14:00", "latest_end_time": "16:00"}
@@ -469,8 +452,7 @@ Request:
 ```
 Priya Patel (Dr. Chen) needs a form visit Friday morning (before 12).
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D02", "visit_type": "form", "days": ["2026-12-04"], "latest_end_time": "12:00"}
@@ -496,8 +478,7 @@ Request:
 ```
 Evelyn Wright (Dr. Okonkwo) wants her physical on Wednesday, December 2, starting at 11:45 or later.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D01", "visit_type": "physical", "days": ["2026-12-02"], "earliest_time": "11:45"}
@@ -523,8 +504,7 @@ Request:
 ```
 Chloe Anderson will see any physician for a routine visit, Thursday December 3 only, mornings.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "ANY", "visit_type": "routine", "days": ["2026-12-03"], "latest_end_time": "12:00"}
@@ -550,8 +530,7 @@ Request:
 ```
 Harold Bennett's son asks for Harold's physical with Dr. Okonkwo, starting at 4 pm or later on any day.
 ```
-
-Hidden constraints used by the checker (never shown to the model):
+Hidden constraints (checker only):
 
 ```
 {"physician": "D01", "visit_type": "physical", "earliest_time": "16:00"}

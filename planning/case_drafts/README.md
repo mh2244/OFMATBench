@@ -1,49 +1,59 @@
-# Case drafts (100 = 5 suites x 20)
+# Case drafts (100 = 5 suites x 20), built on the real templates
 
-**Status: DRAFT.** Every case, prompt and expected answer here is a first draft for the group to edit,
-cut and review. Nothing becomes ground truth until a person other than its author has checked it.
+**Status: DRAFT.** Nothing here is ground truth until someone other than its author has checked it.
+This is the second version of the drafts. The first version (plain-text documents, disability form) was removed
+and is still in the Git history. Voicemail and scheduling are unchanged from it; documents, records access and
+forms now use the templates in `data/templates/`.
+
+## Where each template is used
+
+| Template | Suite | How |
+|---|---|---|
+| `IPC_PHIPA_request_form.pdf` | 3 Records access | Filled access requests (patient, SDM, estate trustee, parent; one unsigned, two conflicting) |
+| `ON_HealthAtHome_PHIPA_request_form.pdf` | 3 Records access | Filled consents (sister, insurer, lawyer, partner; unsigned, withdrawn, past end date, out of scope) |
+| `requisition_form.pdf` | 4 Forms | **Forms suite is now the Ontario Lab Requisition.** Answer keys are drawn on the real form for review |
+| `PHQ9-and-GAD7-1.pdf`, `PHQ_9.pdf` | 2 Documents | Completed questionnaires arriving at the clinic (D06, D12) |
+| `MedsCheck_form.png` | 2 Documents | D20: a completed pharmacy MedsCheck record (values overlaid on the screenshot). The build looks for `MedsCheck*.png` in `data/templates/` |
+| `SPARK_tool_patient_version.pdf` | none | Not used |
+
+Seven records-access cases and 17 document cases keep generic inputs (phone messages, letters, lab reports),
+as before.
 
 ## Files
 
-| File | Contents |
+| Path | Contents |
 |---|---|
-| `1_voicemail.md` | Draft prompt with a DRAFT escalation protocol, 20 voicemail scripts to record |
-| `2_documents.md` | Draft prompt, the patient list, 20 incoming documents built from the roster |
-| `3_authorization.md` | Draft prompt with a fictional clinic records policy (clauses R0-R9), 20 requests |
-| `4_forms.md` | Draft prompt with field rules, 20 chart summaries |
-| `5_scheduling.md` | Draft prompt with booking rules, 20 requests |
-| `schedule.json` | The static schedule every scheduling case uses (Dec 1-4, 2026, 3 physicians) |
-| `requests.json` | Scheduling requests plus hidden constraints for the checker |
-| `check_schedule.py` | Enumeration baseline: computes the scheduling answer key, and can check model answers |
-| `case_manifest.csv` | One row per case: suite, family, patients used, suggested split, coverage, expected answer |
+| `1_voicemail.md` ... `5_scheduling.md` | Review files: prompt, model input, expected answer, coverage, review notes |
+| `case_data/*.json` | **The source of truth.** Edit cases here |
+| `case_data/prompts/*.txt` | Shared prompt per suite |
+| `case_data/schedule.json`, `requests.json` | Scheduling schedule and requests (with hidden constraints) |
+| `tools/fill_templates.py` | Fills the real templates; renders PDFs to PNG |
+| `tools/build_cases.py` | Rebuilds everything in `rendered/`, the review files and the manifest |
+| `tools/check_schedule.py` | Scheduling answer key / checker |
+| `rendered/` | Generated inputs (PDF, PNG scan, text version) and requisition answer keys. Don't edit by hand |
+| `case_manifest.csv` | One row per case: patients used, suggested split, input files, expected answer |
+| `old_4_forms_disability.md` | v1 disability-form cases, kept for reference |
 
-Each case lists: **model input**, **expected answer (hidden)**, coverage, and sometimes a **review note**.
-Review notes flag decisions the group needs to make or things that need checking (about 40 in total).
+## Rebuilding after you edit a case
+
+From this folder (`planning/case_drafts/`):
+
+```bash
+pip install pypdf reportlab pypdfium2 pdfplumber
+python tools/build_cases.py --templates ../../data/templates
+```
 
 ## Before using any case
 
-1. **Pick 10 per suite** (2 dev + 8 test, per the plan) and drop or rewrite the rest. Prefer coverage
-   of different boundary conditions over filling every label.
-2. **Splits:** `case_manifest.csv` marks 10 suggested dev cases whose patients appear in no other case.
-   When choosing test cases, use the `patients` column: a patient (or name) used in a dev case must not
-   appear in any test case, in any suite. Linked cases share a `family_id` and must stay in the same split.
-3. **Review every expected answer** against the source (protocol, policy, rules). Fill in `author` and
-   `reviewer` in the manifest.
-4. **Voicemail priority labels need a clinician-reviewed protocol** (plan, Day 2). If none is available,
-   drop the `priority` field and keep intents and details only.
-5. **The records policy is fictional and simplifies PHIPA.** Check it against PHIPA/IPC guidance and say so
-   in the paper. Several cases flag where the simplification matters.
-6. **Scheduling answers come from the checker.** If you change a request or the schedule, update the
-   constraints in `requests.json` and re-run `python check_schedule.py schedule.json requests.json`.
-7. **Split inputs from answers** before freezing: each test folder gets its input file(s) and a separate
-   `ground_truth.txt` / `.json`. Review notes stay out of anything sent to a model.
+Same rules as the first version:
+- Pick 10 per suite (2 dev + 8 test). Use the `patients` column to keep dev and test patients apart.
+- Review every answer against its source and fill in `author` / `reviewer`.
+- Voicemail priority needs a clinician-reviewed protocol; the records policy simplifies PHIPA and must be checked.
+- These drafts were generated with Claude. Don't evaluate a Claude model without reporting this,
+  or re-derive answers by hand.
 
-## Notes
-
-- Voicemail scripts are 21-55 words. Spoken naturally with a greeting, pauses and "um"s, most land around
-  15-30 seconds; pad the short ones (V08, V11, V12, V19) if you want 20-45 seconds.
-- Lab values in the document suite are placeholders. Edit them per patient (e.g. the child in D20).
-- These drafts were generated with Claude (Anthropic). If you evaluate any Claude model, either report that
-  as a limitation or have answers re-derived by a human. Your plan says models under evaluation must not
-  generate or verify answers.
-- Today's date for every suite is 2026-12-01 (scheduling: 10:00, America/Toronto).
+New in this version:
+- Every filled form carries a small "FICTIONAL TEST DATA - OFMATBench" stamp at the bottom.
+- The forms suite now needs agreed normalization rules (e.g. "Other: TSH" = "TSH"; test-list order ignored).
+- The Ontario Health atHome form carries that organization's logo. Fine for testing; mention it, and
+  don't publish filled copies.

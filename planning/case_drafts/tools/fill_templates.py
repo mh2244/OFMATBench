@@ -294,3 +294,64 @@ def text_document_pdf(text, out_pdf):
     c.drawCentredString(366, 8, STAMP)
     c.save()
     return out_pdf
+
+
+# ------------------------------------------------------------------ MedsCheck (image template)
+def _ttf(size, italic=False):
+    from PIL import ImageFont
+    paths = (["C:/Windows/Fonts/ariali.ttf", "/System/Library/Fonts/Supplemental/Arial Italic.ttf",
+              "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"]
+             if italic else
+             ["C:/Windows/Fonts/arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf",
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"])
+    for p in paths:
+        if os.path.exists(p):
+            return ImageFont.truetype(p, size)
+    return ImageFont.load_default()
+
+
+def find_medscheck_template(templates):
+    import glob
+    hits = sorted(glob.glob(os.path.join(templates, "MedsCheck*.png")))
+    if not hits:
+        raise FileNotFoundError(f"No MedsCheck*.png in {templates}")
+    return hits[0]
+
+
+def fill_medscheck(d, out_pdf, templates="data/templates"):
+    """Overlay values on the MedsCheck Personal Medication Record screenshot (1594 x 1234 px).
+    d keys: service, location, last, first, dob, unit, street_no, street, po_box, city, province, postal,
+    phone, interview_date, email, caregiver {last, first, phone}, pcp {last, first, phone, fax}, allergies,
+    meds [ {what, why, how, comments} ] (max 4 rows), pharmacy_lines [..], pharmacist, pharmacy_phone,
+    signature, completed, pharmacy_fax. Writes out_pdf and a .png next to it."""
+    from PIL import Image, ImageDraw
+    img = Image.open(find_medscheck_template(templates)).convert("RGB")
+    dr = ImageDraw.Draw(img)
+    f, small, sig = _ttf(17), _ttf(15), _ttf(22, italic=True)
+    ink = (20, 20, 20)
+    put = lambda x, y, t, font=f: t and dr.text((x, y), str(t), font=font, fill=ink)
+    put(40, 199, d.get("service")); put(912, 199, d.get("location"))
+    put(40, 287, d.get("last")); put(728, 287, d.get("first")); put(1312, 287, d.get("dob"))
+    for x, k in [(36, "unit"), (182, "street_no"), (327, "street"), (764, "po_box"), (912, "city"),
+                 (1200, "province"), (1420, "postal")]:
+        put(x, 341, d.get(k))
+    put(36, 395, d.get("phone")); put(254, 395, d.get("interview_date")); put(547, 395, d.get("email"))
+    cg, pc = d.get("caregiver") or {}, d.get("pcp") or {}
+    put(36, 481, cg.get("last")); put(728, 481, cg.get("first")); put(1312, 481, cg.get("phone"))
+    put(36, 568, pc.get("last")); put(547, 568, pc.get("first")); put(1057, 568, pc.get("phone")); put(1312, 568, pc.get("fax"))
+    put(40, 657, d.get("allergies"))
+    cols = [32, 506, 834, 1198]
+    for row, m in zip([798, 833, 868, 903], d.get("meds", [])[:4]):
+        for x, k in zip(cols, ["what", "why", "how", "comments"]):
+            put(x, row, m.get(k), small)
+    for i, line in enumerate(d.get("pharmacy_lines", [])):
+        put(36, 1100 + i * 22, line, small)
+    put(490, 1092, d.get("pharmacist")); put(1255, 1092, d.get("pharmacy_phone"))
+    if d.get("signature"):
+        dr.text((495, 1146), d["signature"], font=sig, fill=(20, 30, 110))
+    put(910, 1150, d.get("completed")); put(1345, 1150, d.get("pharmacy_fax"))
+    dr.text((560, 1214), STAMP, font=_ttf(13), fill=(115, 115, 115))
+    os.makedirs(os.path.dirname(out_pdf) or ".", exist_ok=True)
+    img.save(out_pdf.replace(".pdf", ".png"))
+    img.save(out_pdf, "PDF", resolution=150)
+    return out_pdf
