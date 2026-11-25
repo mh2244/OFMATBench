@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Leonard Cho   DOB: 1951-09-03   Sex: M
+Health number: 5209 381 774   Version code: KJ
+Physician: Dr. Sophie Tremblay
+Problems: prostate cancer (diagnosed 2024), treated with radiation
+
+ORDER
+2026-12-01 Dr. Tremblay: PSA for monitoring, plus creatinine.

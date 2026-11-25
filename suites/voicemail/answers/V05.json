@@ -1,0 +1,12 @@
+{
+  "intents": [
+    "FORMS_OR_RECORDS",
+    "BILLING_OR_FEES"
+  ],
+  "caller_name": "Linda Choi",
+  "patient_name": "Linda Choi",
+  "patient_dob": null,
+  "callback_number": "905-555-0158",
+  "medications": [],
+  "priority": "ROUTINE"
+}

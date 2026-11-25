@@ -1,0 +1,8 @@
+ST. BRIGID HOSPITAL - DISCHARGE SUMMARY
+Admitted: 2026-11-22    Discharged: 2026-11-26
+Patient: Evelyn Wright    DOB: 1930-01-11    HCN: 8016 180 722 PR
+Family physician: Dr. Amara Okonkwo
+
+Reason for admission: Fall at home.
+Hospital course: Observed, mobilized with physiotherapy, discharged home.
+Follow-up: Family physician within 2 weeks.

@@ -1,0 +1,8 @@
+LAKESHORE DIAGNOSTIC IMAGING 
+Exam: Ultrasound, abdomen       Date of exam: 2026-11-19
+Patient: John Smith     DOB: 1969-09-27     HCN: 1549 909 641 UV
+Referring physician: Dr. Sophie Tremblay
+
+FINDINGS: Normal liver, gallbladder and kidneys.
+IMPRESSION: See findings. Clinical correlation recommended.
+Electronically signed: Dr. R. Hollis, Radiologist

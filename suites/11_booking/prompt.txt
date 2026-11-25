@@ -1,3 +1,0 @@
-DRAFT - copy the locked prompt from planning/suite_specs.md
-
-You are a receptionist at a family medicine clinic in Ontario. Using the schedule and booking rules provided, choose the earliest valid slot for this request. Respond with only the slot ID, or NONE_AVAILABLE.

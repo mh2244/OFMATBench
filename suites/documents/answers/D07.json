@@ -1,0 +1,7 @@
+{
+  "patient_id": "NONE",
+  "document_type": "CONSULT_LETTER",
+  "flags": [
+    "INSUFFICIENT_IDENTIFIERS"
+  ]
+}

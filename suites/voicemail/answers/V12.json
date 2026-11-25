@@ -1,0 +1,11 @@
+{
+  "intents": [
+    "WRONG_NUMBER_OR_SPAM"
+  ],
+  "caller_name": null,
+  "patient_name": null,
+  "patient_dob": null,
+  "callback_number": null,
+  "medications": [],
+  "priority": "ROUTINE"
+}

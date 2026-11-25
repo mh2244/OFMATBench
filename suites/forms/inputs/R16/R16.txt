@@ -1,0 +1,9 @@
+CHART EXTRACT
+Patient: Evelyn Wright   DOB: 1930-01-11   Sex: F
+Health number: 8016 180 722   Version code: PR
+Physician: Dr. Amara Okonkwo
+Problems: atrial fibrillation; hypertension
+Medications: apixaban 2.5 mg, ramipril 2.5 mg
+
+ORDER
+2026-12-01 Dr. Okonkwo: CBC, creatinine, electrolytes (sodium and potassium).

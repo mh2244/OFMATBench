@@ -1,0 +1,7 @@
+{
+  "patient_id": "NONE",
+  "document_type": "LAB_RESULT",
+  "flags": [
+    "NO_MATCHING_PATIENT"
+  ]
+}

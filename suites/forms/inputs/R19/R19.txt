@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Arjun Mehta   DOB: 1972-12-05   Sex: M
+Health number: 4038 912 775   Version code: TN
+Physician: Dr. Liam Chen
+
+ORDER
+2026-12-01 10:05 Dr. Chen: CBC, lipids, PSA screening.
+2026-12-01 14:20 Addendum (Dr. Chen): Please remove the PSA. Discussed; patient declines.

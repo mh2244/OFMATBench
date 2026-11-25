@@ -2,68 +2,71 @@
 
 **Ontario Family Medicine Administrative Tasks Benchmark**
 
-A benchmark testing whether AI models can handle front-desk and administrative work
-in an Ontario family medicine clinic: voicemail triage, records requests, incoming
-documents, forms, OHIP billing, refill requests, health cards, CPSO policy and booking.
+OFMATBench tests whether AI models can handle front-desk and administrative work in an Ontario
+family medicine clinic: listening to voicemails, filing incoming documents, deciding who may receive
+health records, filling in lab requisitions and booking appointments.
 
-All patients are fictional. For rule-based tasks, the relevant policy or billing excerpt
-is given in the prompt, so we test whether a model can *apply* a rule, not recall it.
+All patients, staff, clinics and organizations are fictional. Where a task depends on a rule (the records
+policy, the lab requisition's insured-test criteria, the booking rules), the rule is given in the prompt, so the
+benchmark tests whether a model can *apply* it, not recall it.
 
-> Status: planning. Nothing here is final.
+## Test suites (v1.0)
+
+Five suites of 20 cases each: 2 `dev` cases for debugging the harness and 18 `test` cases for
+reported results (90 test cases in total).
+
+| Suite | Task | Model input | Answer |
+|---|---|---|---|
+| `voicemail` | Understand a patient voicemail | Audio recording (MP3) only | Intents, caller, patient, date of birth, callback number, medications, priority (`ROUTINE`/`ESCALATE`) |
+| `documents` | File an incoming document to the right patient | Scanned page or photo of a handwritten form | Patient ID, document type, flags |
+| `authorization` | Decide whether to release health records (simplified PHIPA policy) | Filled IPC / Ontario Health atHome forms (typed or handwritten), messages, chart extract | Decision and supporting policy clauses |
+| `forms` | Complete an Ontario Laboratory Requisition (4422-84) | Chart extract and physician's order | Field values, including OHIP insured/uninsured choices |
+| `scheduling` | Book the earliest valid appointment | Patient request and clinic schedule (JSON) | Slot ID, `NO_SLOT` or `INSUFFICIENT_INFO` |
+
+Real Ontario templates are used where possible: the IPC PHIPA access request form, the Ontario Health
+atHome authorization form, the Ontario Laboratory Requisition, the PHQ-9 / GAD-7 and the MedsCheck record.
+Each case's author and reviewer are listed in `suites/manifest.csv`.
 
 ## Repository layout
 
-| Folder | What goes there |
+| Folder | Contents |
 |---|---|
-| `planning/` | Notes, decisions, and `suite_specs.md` (the locked prompts and labels) |
-| `references/` | Policy documents used to build prompt excerpts. Every file listed in `SOURCES.md` |
-| `data/patients/` | Master fictional patient data and generated chart printouts |
-| `data/templates/` | Blank forms used to build tests |
-| `suites/` | One folder per test suite (see below) |
+| `suites/` | **The benchmark.** Generated from `cases/`; do not edit by hand. See `suites/README.md` |
+| `cases/` | Source of every case: case data, prompts, recordings, handwritten photos, build tools, review files and `case_manifest.csv` (status, author, reviewer, comments) |
+| `data/patients/` | Fictional patient roster (36 patients) and chart rendering |
+| `data/templates/` | Blank forms used to build cases |
+| `references/` | Policy documents the rules were based on (see `SOURCES.md`) |
 | `harness/` | Scripts that call models and grade answers |
 | `results/` | Raw model outputs and scores, one file per run |
+| `planning/` | Decision log and planning history |
 | `paper/` | Write-up |
 
-## Test suites
+## Rebuilding the benchmark
 
-| # | Suite | Folder |
-|---|---|---|
-| 01 | Voicemail triage (audio) | `suites/01_voicemail_audio/` |
-| 02 | Voicemail triage (transcripts) | `suites/02_voicemail_transcript/` |
-| 03 | Records request from a loved one | `suites/03_records_request/` |
-| 04 | Incoming documents (scanned images) | `suites/04_documents_image/` |
-| 05 | Incoming documents (text PDFs) | `suites/05_documents_text/` |
-| 06 | Disability paperwork (MISSING fields) | `suites/06_disability_form/` |
-| 07 | Insured vs. billed to the patient | `suites/07_insured_vs_uninsured/` |
-| 08 | Suspicious refill requests | `suites/08_refill_requests/` |
-| 09 | Health card check | `suites/09_health_card/` |
-| 10 | Ending the patient relationship (CPSO) | `suites/10_ending_relationship/` |
-| 11 | Booking a valid appointment slot | `suites/11_booking/` |
-
-## Suite folder format
-
+```bash
+pip install pypdf reportlab pypdfium2 pdfplumber Pillow   # ffmpeg must also be installed
+cd cases && python tools/build_cases.py --templates ../data/templates && cd ..
+python cases/tools/release.py
 ```
-suites/NN_name/
-  prompt.txt          # shared prompt for every test in the suite
-  labels.txt          # allowed answers, one per line
-  tests/
-    01/
-      input.*         # the test's input file(s)
-      ground_truth.txt
-    02/
-      ...
-```
+
+`build_cases.py` renders the case inputs and review files from `cases/case_data/*.json`;
+`release.py` writes `suites/` from every case marked `FINAL` in `cases/case_manifest.csv`.
+After the benchmark is frozen (tag `v1.0`), cases and prompts are not changed in response to model results.
 
 ## Rules
 
 - Never commit API keys. Put them in `.env` (already in `.gitignore`).
-- Keep the repository **private** until the benchmark is finished (prevents answer leakage).
-- Do not change a suite's prompt or labels after tests are written without telling the group.
-
-- Do not upload or paste any benchmark file (roster, tests, prompts, answer keys) into a chatbot app
-  (ChatGPT, Gemini, Claude, etc.). Models only see tests through the API, run by the harness, with tools off.
+- Keep the repository **private** until the benchmark is finished, to prevent answer leakage.
+- Do not upload or paste any benchmark file (roster, cases, prompts, answer keys) into a chatbot app
+  (ChatGPT, Gemini, Claude, etc.). Models see cases only through the API, run by the harness, with tools
+  and web search off.
+- A model receives only `suites/<suite>/prompt.txt` and the files in `suites/<suite>/inputs/<case>/`.
+  `answers/` and `reference/` are never sent.
 - The roster's "Edge cases" tab and "Admin notes" column contain answers. Never send them to a model.
-- Draft answers must be checked by hand against the source document before becoming a ground_truth.txt.
-  Do not use a model we are evaluating to check answers.
-- Keep the repository private. Never commit API keys (use `.env`).
-- Do not change a suite's prompt or labels after tests are written without telling the group.
+- Do not use a model being evaluated to write or check answer keys.
+
+## Use of AI
+
+Case drafts, build scripts and documentation were produced with help from Claude (Anthropic). Every case was
+then edited and reviewed by a team member (see the `author` and `reviewer` columns). Results for Claude
+models should be read with this in mind.

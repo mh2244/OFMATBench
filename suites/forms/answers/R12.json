@@ -1,0 +1,14 @@
+{
+  "patient_last_name": "Fischer",
+  "patient_first_names": "Lena",
+  "health_number": "CONFLICT",
+  "version_code": "LM",
+  "date_of_birth": "1974-06-25",
+  "sex": "F",
+  "payer": "OHIP_INSURED",
+  "tests": [
+    "Other: TSH"
+  ],
+  "vitamin_d": "NOT_ORDERED",
+  "psa": "NOT_ORDERED"
+}

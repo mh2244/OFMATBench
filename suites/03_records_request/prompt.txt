@@ -1,3 +1,0 @@
-DRAFT - copy the locked prompt from planning/suite_specs.md
-
-You are an administrator at a family medicine clinic in Ontario. Using only the policy excerpt provided, decide how to handle this request for a patient's health records. Respond with only one of: RELEASE, REFUSE, REQUEST_DOCUMENTATION

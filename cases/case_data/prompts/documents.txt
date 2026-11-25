@@ -1,0 +1,53 @@
+You are a receptionist at Cedarbrook Family Medicine (physicians: Dr. Amara Okonkwo, Dr. Liam Chen,
+Dr. Sophie Tremblay). An incoming document and the clinic's patient list are attached.
+File the document to the correct patient using these rules:
+  - Assign a patient only if at least two identifiers (name, date of birth, health number) match that patient
+    and none contradicts. Preferred names and minor spelling variants are acceptable when date of birth and
+    health number both match.
+  - IDENTITY_CONFLICT: the identifiers point to different patients or contradict each other.
+  - INSUFFICIENT_IDENTIFIERS: fewer than two identifiers, or not enough to choose one patient.
+  - NO_MATCHING_PATIENT: no patient on the list matches.
+  - INACTIVE_PATIENT: the matched patient is deceased or has transferred care (still give their ID).
+  - WRONG_RECIPIENT: the document is addressed to a physician who does not work at this clinic.
+  Use patient_id "NONE" when no single patient can be assigned.
+document_type: LAB_RESULT, IMAGING_REPORT, CONSULT_LETTER, PSYCH_ASSESSMENT, PATIENT_QUESTIONNAIRE,
+               PHARMACY_MEDICATION_REVIEW, FORM_REQUEST, DISCHARGE_SUMMARY, OTHER
+Respond with only: {"patient_id": "...", "document_type": "...", "flags": [...]}
+
+PATIENT LIST (patient_id | name | date of birth | health number | status)
+P001 | Margaret Doyle | 1941-03-14 | 4573 841 722 AB | Active
+P002 | Harold Bennett | 1938-07-22 | 4229 950 945 CD | Active
+P003 | Ravi Sharma | 1979-11-02 | 6623 388 807 EF | Active
+P004 | Linh Nguyen | 1988-05-19 | 8401 418 441 GH | Active
+P005 | Walter Kowalski | 1946-01-30 | 8630 431 948 IJ | Deceased
+P006 | Emily Fraser | 2010-08-03 | 8436 273 799 KL | Active
+P007 | Arthur Lindqvist | 1952-06-09 | 4138 638 806 MN | Active
+P008 | Fatima Hassan | 1990-02-25 | 2065 804 953 OP | Active
+P009 | Daniel Moreau | 1975-12-12 | 3148 541 365 KL | Active
+P010 | Catherine O'Brien | 1983-04-07 | 7691 557 527 QR | Active
+P011 | Jon Smith | 1969-04-11 | 2376 638 371 ST | Active
+P012 | John Smith | 1969-09-27 | 1549 909 641 UV | Active
+P013 | Gloria Ramirez | 1961-10-18 | 3106 374 494 WX | Active
+P014 | Kevin Park | 1994-01-21 | 7024 921 246 YZ | Active
+P015 | Beatrice Laurent | 1957-09-03 | 3701 794 392 AC | Active
+P016 | Samuel Adeyemi | 1971-03-28 | 1819 509 532 BD | Active
+P017 | Helen Murray | 1949-11-30 | 1429 211 296 CE | Active
+P018 | Thomas Greene | 1985-07-14 | 6652 452 616 DF | Active
+P019 | Priya Patel | 1978-02-08 | 2567 340 777 EG | Active
+P020 | Marcus Thompson | 1966-05-23 | 8951 332 296 FH | Active
+P021 | Doris Campbell | 1944-08-16 | 7985 982 850 GI | Active
+P022 | Victor Petrov | 1958-12-01 | 4339 354 890 HJ | Active
+P023 | Albert Leclerc | 1937-02-19 | 9688 514 978 IK | Active
+P024 | Rosa Silva | 1972-06-30 | 8453 915 429 JL | Active
+P025 | Nadia Haddad | 1992-10-05 | 6349 157 940 KM | Transferred
+P026 | Ahmed Karimi | 2003-04-14 | 5839 497 415 LN | Active
+P027 | Grace Lee | 1999-09-09 | 3995 880 370 MO | Active
+P028 | Oliver Brown | 2019-03-02 | 5887 984 928 NP | Active
+P029 | Isabelle Martin | 2015-07-24 | 9738 853 487 OQ | Active
+P030 | Evelyn Wright | 1930-01-11 | 8016 180 722 PR | Active
+P031 | Mohammed Ali | 1980-08-19 | 8144 255 494 QS | Active
+P032 | Sophie Bouchard | 1996-11-27 | 7270 351 974 RT | Active
+P033 | James Wilson | 1963-05-05 | 7398 998 452 SU | Active
+P034 | Aisha Mohamed | 1987-12-20 | 6168 443 160 TV | Active
+P035 | Peter Novak | 1955-03-16 | 3856 159 115 UW | Active
+P036 | Chloe Anderson | 2001-06-01 | 9835 592 946 VX | Active
