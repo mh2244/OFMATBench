@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "forms",
+  "case_id": "R19",
+  "split": "test",
+  "run": 1,
+  "started_utc": "2026-11-25T21:55:06+00:00",
+  "latency_s": 4.188,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R19/R19.txt",
+      "sha256": "6eeb18ed735dcce6c1ee0c47de800f79e08afd39fb476fb6b0c8d5c63f5a9049"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"patient_last_name\": \"Mehta\",\n  \"patient_first_names\": \"Arjun\",\n  \"health_number\": \"4038912775\",\n  \"version_code\": \"TN\",\n  \"date_of_birth\": \"1972-12-05\",\n  \"sex\": \"M\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"CBC\",\n    \"Lipid Assessment\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"NOT_ORDERED\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 675,
+    "completion_tokens": 151,
+    "total_tokens": 826,
+    "cost": 0.00286,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00286,
+      "upstream_inference_prompt_cost": 0.00135,
+      "upstream_inference_completions_cost": 0.00151
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795643706-Bd7zLbix2DcPwr9cQqK0"
+}

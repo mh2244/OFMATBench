@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "voicemail",
+  "case_id": "V04",
+  "split": "test",
+  "run": 3,
+  "started_utc": "2026-11-25T22:00:54+00:00",
+  "latency_s": 8.018,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V04/V04.mp3",
+      "sha256": "69acdc81cf491cb95990e5d13bf3ecb735560db2bca69c05b8683a19096d0dad"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"TEST_RESULTS\"], \"caller_name\": \"Raj Malhotra\", \"patient_name\": \"Raj Malhotra\", \"patient_dob\": \"1990-10-12\", \"callback_number\": \"905-555-0136\", \"medications\": [], \"priority\": \"ROUTINE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1189,
+    "completion_tokens": 77,
+    "total_tokens": 1266,
+    "cost": 0.003148,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 863,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.003148,
+      "upstream_inference_prompt_cost": 0.002378,
+      "upstream_inference_completions_cost": 0.00077
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795644054-XXUp2TSBC3KYxX9kl427"
+}

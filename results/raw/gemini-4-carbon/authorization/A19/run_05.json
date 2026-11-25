@@ -1,0 +1,54 @@
+{
+  "model": "gemini-4-carbon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-carbon",
+  "suite": "authorization",
+  "case_id": "A19",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:08:22+00:00",
+  "latency_s": 0.081,
+  "attempts": 1,
+  "http_status": 403,
+  "params": {
+    "model": "google/gemini-4-carbon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "ff662afab182fe69b92db971e2eff83fde7592582b8996647e712c8c24b1da94",
+  "inputs": [
+    {
+      "file": "authorization/inputs/A19/A19_1.txt",
+      "sha256": "cd290b920784f4f5ce427532da5a7cbdf9506e2aa75b38c1634e88b92d0a4f50"
+    },
+    {
+      "file": "authorization/inputs/A19/A19_2.png",
+      "sha256": "1074b15b0e1c3ac74786305568cc5e7c175cd7228e2e412b9b4ffdd7cc806735"
+    },
+    {
+      "file": "authorization/inputs/A19/A19_chart.txt",
+      "sha256": "4f6dc204fda76f48100ebcfe45663f6eb9b00da21dbaa26de038e370ff872e5e"
+    }
+  ],
+  "status": "infra_error",
+  "error": {
+    "error": {
+      "message": "Workspace lifetime budget of $50.00 exceeded. Contact your org admin. $50.13 of $50.00 used; does not reset.",
+      "code": 403,
+      "metadata": {
+        "limit_source": "openrouter_workspace_budget",
+        "remedy_hint": "Wait for the budget interval to reset (see metadata.resets_at), or ask your org admin to raise the workspace budget.",
+        "scope": "workspace",
+        "limit_usd": 50,
+        "spend_usd": 50.134217222,
+        "resets_at": null
+      }
+    }
+  }
+}

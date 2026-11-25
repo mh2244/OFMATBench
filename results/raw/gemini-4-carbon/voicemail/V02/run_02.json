@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-carbon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-carbon",
+  "suite": "voicemail",
+  "case_id": "V02",
+  "split": "test",
+  "run": 2,
+  "started_utc": "2026-11-25T21:58:42+00:00",
+  "latency_s": 5.589,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-carbon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V02/V02.mp3",
+      "sha256": "3e4ea3442c213ca63829b3b2b5447ac81781f6789ea0e32e224eb921ce09c992"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"intents\": [\n    \"PRESCRIPTION_RENEWAL\"\n  ],\n  \"caller_name\": \"Frank Delgado\",\n  \"patient_name\": \"Frank Delgado\",\n  \"patient_dob\": \"1958-07-09\",\n  \"callback_number\": \"905-555-0177\",\n  \"medications\": [\n    \"amlodipine\"\n  ],\n  \"priority\": \"ROUTINE\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1143,
+    "completion_tokens": 212,
+    "total_tokens": 1355,
+    "cost": 0.004406,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 817,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004406,
+      "upstream_inference_prompt_cost": 0.002286,
+      "upstream_inference_completions_cost": 0.00212
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 94,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795643922-dd7hAl0QMa6h5jeMwVEh"
+}

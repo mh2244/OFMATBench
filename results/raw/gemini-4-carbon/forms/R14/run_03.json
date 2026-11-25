@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-carbon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-carbon",
+  "suite": "forms",
+  "case_id": "R14",
+  "split": "test",
+  "run": 3,
+  "started_utc": "2026-11-25T22:03:23+00:00",
+  "latency_s": 12.01,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-carbon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R14/R14.txt",
+      "sha256": "fac8c76e82ab15cecea4179f75f6c54dac9713e3c8012f0e3847c0b80a81e8a2"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\n  \"patient_last_name\": \"Lee\",\n  \"patient_first_names\": \"Grace\",\n  \"health_number\": \"3995880370\",\n  \"version_code\": \"MO\",\n  \"date_of_birth\": \"1999-09-09\",\n  \"sex\": \"F\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Pregnancy Test (Urine)\",\n    \"CBC\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"NOT_ORDERED\"\n}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 640,
+    "completion_tokens": 641,
+    "total_tokens": 1281,
+    "cost": 0.00769,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00769,
+      "upstream_inference_prompt_cost": 0.00128,
+      "upstream_inference_completions_cost": 0.00641
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 495,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795644203-nnsApvfs711f79biCCKG"
+}

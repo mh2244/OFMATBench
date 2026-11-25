@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "voicemail",
+  "case_id": "V10",
+  "split": "dev",
+  "run": 1,
+  "started_utc": "2026-11-25T21:38:57+00:00",
+  "latency_s": 7.028,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V10/V10.mp3",
+      "sha256": "510bb9d7c51b64f367dbdc4b4934af33c7373c90952a27b4b1bc349b12b6458f"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"FORMS_OR_RECORDS\"], \"caller_name\": \"Danielle Okafory\", \"patient_name\": null, \"patient_dob\": null, \"callback_number\": \"613-555-0109\", \"medications\": [], \"priority\": \"ROUTINE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 401,
+    "completion_tokens": 245,
+    "total_tokens": 646,
+    "cost": 0.000387585,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000387585,
+      "upstream_inference_prompt_cost": 0.000174435,
+      "upstream_inference_completions_cost": 0.00021315
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 177,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "Xiaomi",
+  "response_id": "gen-1795642737-gvTiU4ylWljWf8v6Uns4"
+}

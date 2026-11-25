@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "voicemail",
+  "case_id": "V01",
+  "split": "test",
+  "run": 1,
+  "started_utc": "2026-11-25T21:54:16+00:00",
+  "latency_s": 4.356,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V01/V01.mp3",
+      "sha256": "a842859365017b3de220b2f4408645f29697f7b5dbbc4887760a167358558230"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"BOOK_APPOINTMENT\"], \"caller_name\": \"Teresa Gomez\", \"patient_name\": \"Teresa Gomez\", \"patient_dob\": \"1985-03-03\", \"callback_number\": \"905-555-0142\", \"medications\": [], \"priority\": \"ROUTINE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 810,
+    "completion_tokens": 79,
+    "total_tokens": 889,
+    "cost": 0.00241,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 490,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00241,
+      "upstream_inference_prompt_cost": 0.00162,
+      "upstream_inference_completions_cost": 0.00079
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795643656-mJBk67lbP3df9yB9XUcm"
+}

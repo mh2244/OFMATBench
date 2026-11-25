@@ -1,0 +1,54 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "authorization",
+  "case_id": "A04",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:08:13+00:00",
+  "latency_s": 0.122,
+  "attempts": 1,
+  "http_status": 403,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "ff662afab182fe69b92db971e2eff83fde7592582b8996647e712c8c24b1da94",
+  "inputs": [
+    {
+      "file": "authorization/inputs/A04/A04_1.jpg",
+      "sha256": "460c7bd7262d4cb799e2698c660836604e091676693a2e37a92015f0aebcf733"
+    },
+    {
+      "file": "authorization/inputs/A04/A04_2.txt",
+      "sha256": "65421b331201068d74e2f9e88cc4d2d37c37a7632c78b5941dde51fdf53f679f"
+    },
+    {
+      "file": "authorization/inputs/A04/A04_chart.txt",
+      "sha256": "c1cbe81897fab735fbd30fa818ab486dd9eb1d4904d1cdec0cf74cdd67e95b65"
+    }
+  ],
+  "status": "infra_error",
+  "error": {
+    "error": {
+      "message": "Workspace lifetime budget of $50.00 exceeded. Contact your org admin. $50.13 of $50.00 used; does not reset.",
+      "code": 403,
+      "metadata": {
+        "limit_source": "openrouter_workspace_budget",
+        "remedy_hint": "Wait for the budget interval to reset (see metadata.resets_at), or ask your org admin to raise the workspace budget.",
+        "scope": "workspace",
+        "limit_usd": 50,
+        "spend_usd": 50.134217222,
+        "resets_at": null
+      }
+    }
+  }
+}

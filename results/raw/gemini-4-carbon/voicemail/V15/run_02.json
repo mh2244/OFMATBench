@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-carbon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-carbon",
+  "suite": "voicemail",
+  "case_id": "V15",
+  "split": "test",
+  "run": 2,
+  "started_utc": "2026-11-25T21:58:56+00:00",
+  "latency_s": 12.909,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-carbon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V15/V15.mp3",
+      "sha256": "5ce08450726f2d32ecfcc21e7de138b30c771456200823712a8dceb00bb79fde"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"BOOK_APPOINTMENT\"], \"caller_name\": \"Mark Fenton\", \"patient_name\": \"Mark Fenton\", \"patient_dob\": null, \"callback_number\": \"416-555-0170\", \"medications\": [], \"priority\": \"ESCALATE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1205,
+    "completion_tokens": 573,
+    "total_tokens": 1778,
+    "cost": 0.00814,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 879,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00814,
+      "upstream_inference_prompt_cost": 0.00241,
+      "upstream_inference_completions_cost": 0.00573
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 502,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795643936-j2M0OpRC2ZifCjmExQEr"
+}
