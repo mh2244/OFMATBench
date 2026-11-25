@@ -1,7 +1,62 @@
-# Fill in exact model IDs from each provider's docs. Record them in the paper.
+# Models to evaluate. Record the exact model IDs and settings in the paper.
+#
+# Each model needs:
+#   name       short label used in results/ (letters, digits, - and _ only)
+#   provider   one of the providers below
+#   model_id   the provider's exact model ID (copy it from the provider's model page)
+#   audio      true if the model accepts audio input  -> needed for the voicemail suite
+#   vision     true if the model accepts image input  -> needed for documents and authorization
+# Optional per model:
+#   temperature   leave out to use the provider's default (recommended for repeated runs; record it)
+#   max_tokens    output limit; reasoning models need more (default below)
+#
+# A model without audio skips the voicemail suite; a model without vision skips documents and
+# authorization. Skipped suites are listed in the summary, never scored as wrong.
+
+providers:
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    extra_body:            # sent with every request to this provider
+      usage: {include: true}   # ask OpenRouter to report the cost of each call
+      provider:
+        data_collection: deny  # never route to a host that stores or trains on prompts (protects the benchmark
+                               # and the voice recordings); a call fails rather than going to such a host
+  opencode:
+    base_url: https://opencode.ai/zen/go/v1
+    api_key_env: OPENCODE_API_KEY
+
+defaults:
+  max_tokens: 4000
+  timeout_s: 180
+
 models:
-  - name: example-model
-    provider: openai        # openai | google | anthropic | alibaba | cohere
-    model_id: TODO
-    audio: false            # true if used for suite 01
-runs_per_test: 3
+  # Chosen Nov 24, 2026 from OpenRouter (filters: audio + image input, zero data retention).
+  # Paste each exact model ID from its OpenRouter page in place of TODO.
+  - name: gemini-4-carbon
+    provider: openrouter
+    model_id: google/gemini-4-carbon   # Google: Gemini 4 Carbon
+    audio: true
+    vision: true
+  - name: gemini-4-argon
+    provider: openrouter
+    model_id: google/gemini-4-argon   # Google: Gemini 4 Argon
+    audio: true
+    vision: true
+  - name: muse-spark-open
+    provider: openrouter
+    model_id: meta/muse-spark-open   # Meta: Muse Spark Open
+    audio: true
+    vision: true
+  - name: mimo-v2-6-pro
+    provider: openrouter
+    model_id: xiaomi/mimo-v2.6-pro   # Xiaomi: MiMo-V2.6-Pro
+    audio: true
+    vision: true
+  - name: inkling
+    provider: openrouter
+    model_id: thinkingmachines/inkling   # Thinking Machines: Inkling (paid endpoint, not the free one)
+    audio: true
+    vision: true
+
+runs_per_case: 15
