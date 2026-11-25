@@ -1,0 +1,64 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "scheduling",
+  "case_id": "S17",
+  "split": "test",
+  "run": 1,
+  "started_utc": "2026-11-25T22:25:49+00:00",
+  "latency_s": 5.254,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "7cb7856b9893cb43b798bf66e7dde87b45ca7472bfc2203de23740ed6c38c195",
+  "inputs": [
+    {
+      "file": "scheduling/inputs/S17/S17_request.txt",
+      "sha256": "d5b113187e8db8af0483e0459231764e508f2da18b08da959d305528e4c2a1d1"
+    },
+    {
+      "file": "scheduling/inputs/S17/schedule.json",
+      "sha256": "b0c1f0d458bae85789498b887246112a85565b65487b957c0056d7f4da85d3e5"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"result\": \"D02-2026-12-04-0900\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 28526,
+    "completion_tokens": 292,
+    "total_tokens": 28818,
+    "cost": 0.01266285,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01266285,
+      "upstream_inference_prompt_cost": 0.01240881,
+      "upstream_inference_completions_cost": 0.00025404
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 266,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "Xiaomi",
+  "response_id": "gen-1795645550-DHVAGpTIpFLScddUI1ZS"
+}

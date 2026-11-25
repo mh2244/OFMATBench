@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "forms",
+  "case_id": "R02",
+  "split": "test",
+  "run": 1,
+  "started_utc": "2026-11-25T22:26:20+00:00",
+  "latency_s": 6.743,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R02/R02.txt",
+      "sha256": "4092a93b1dcf630ddc6fc7e49820a60dab4b9448112c0c562757b4cb16ded70b"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_last_name\":\"O'Brien\",\"patient_first_names\":\"Catherine\",\"health_number\":\"7691557527\",\"version_code\":\"QR\",\"date_of_birth\":\"1983-04-07\",\"sex\":\"F\",\"payer\":\"OHIP_INSURED\",\"tests\":[\"CBC\",\"Other: TSH\",\"Other: ferritin\"],\"vitamin_d\":\"NOT_ORDERED\",\"psa\":\"NOT_ORDERED\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 731,
+    "completion_tokens": 996,
+    "total_tokens": 1727,
+    "cost": 0.00500595,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00500595,
+      "upstream_inference_prompt_cost": 0.00077295,
+      "upstream_inference_completions_cost": 0.004233
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 904,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "Together",
+  "response_id": "gen-1795645580-85sSStd0PTKhBKxPSeus"
+}

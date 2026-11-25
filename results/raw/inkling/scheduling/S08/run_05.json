@@ -1,0 +1,64 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "scheduling",
+  "case_id": "S08",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:38:15+00:00",
+  "latency_s": 10.876,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "7cb7856b9893cb43b798bf66e7dde87b45ca7472bfc2203de23740ed6c38c195",
+  "inputs": [
+    {
+      "file": "scheduling/inputs/S08/S08_request.txt",
+      "sha256": "e2e5a45a218c31c0f849c8ec599ba3411cf05a9718f92afca52394a4bfabbe0c"
+    },
+    {
+      "file": "scheduling/inputs/S08/schedule.json",
+      "sha256": "b0c1f0d458bae85789498b887246112a85565b65487b957c0056d7f4da85d3e5"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"result\": \"NO_SLOT\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 23475,
+    "completion_tokens": 2284,
+    "total_tokens": 25759,
+    "cost": 0.01780568,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 23424,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01780568,
+      "upstream_inference_prompt_cost": 0.00638568,
+      "upstream_inference_completions_cost": 0.01142
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1822,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Modal",
+  "response_id": "gen-1795646295-D4mHUXIRs51bVO7YoUUm"
+}

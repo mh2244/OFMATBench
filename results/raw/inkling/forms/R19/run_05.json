@@ -1,0 +1,60 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "forms",
+  "case_id": "R19",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:38:08+00:00",
+  "latency_s": 4.827,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R19/R19.txt",
+      "sha256": "6eeb18ed735dcce6c1ee0c47de800f79e08afd39fb476fb6b0c8d5c63f5a9049"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_last_name\":\"Mehta\",\"patient_first_names\":\"Arjun\",\"health_number\":\"4038912775\",\"version_code\":\"TN\",\"date_of_birth\":\"1972-12-05\",\"sex\":\"M\",\"payer\":\"OHIP_INSURED\",\"tests\":[\"CBC\",\"Lipid Assessment\"],\"vitamin_d\":\"NOT_ORDERED\",\"psa\":\"NOT_ORDERED\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 674,
+    "total_tokens": 1290,
+    "cost": 0.004182125,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004182125,
+      "upstream_inference_prompt_cost": 0.00077,
+      "upstream_inference_completions_cost": 0.003412125
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 594,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Together",
+  "response_id": "gen-1795646288-kQoU82qh3slRSfRaEt6s"
+}

@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "documents",
+  "case_id": "D01",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:40:09+00:00",
+  "latency_s": 4.214,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "2bfd525ec7120734ad945d91f8a22ab3f33429e07148c0dc594ef2822a57a3c0",
+  "inputs": [
+    {
+      "file": "documents/inputs/D01/D01.png",
+      "sha256": "ee3bfbecdd6dd635cdb6c741b4257a9e2336ec0f14874ab0c2526ed1b7cca285"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_id\": \"P003\", \"document_type\": \"LAB_RESULT\", \"flags\": []}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2881,
+    "completion_tokens": 1107,
+    "total_tokens": 3988,
+    "cost": 0.006898,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.006898,
+      "upstream_inference_prompt_cost": 0.00219325,
+      "upstream_inference_completions_cost": 0.00470475
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1075,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "BaseTen",
+  "response_id": "gen-1795646409-qzCRXWQRjATtYsisKKBA"
+}

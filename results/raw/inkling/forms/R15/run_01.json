@@ -1,0 +1,60 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "forms",
+  "case_id": "R15",
+  "split": "test",
+  "run": 1,
+  "started_utc": "2026-11-25T22:24:03+00:00",
+  "latency_s": 5.066,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R15/R15.txt",
+      "sha256": "efb68a0ceeaa51d34d49300556b72ba1a436c27a473506c9a27f11465bbfcf16"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_last_name\":\"Ali\",\"patient_first_names\":\"Mohammed\",\"health_number\":\"8144255494\",\"version_code\":\"QS\",\"date_of_birth\":\"1980-08-19\",\"sex\":\"M\",\"payer\":\"OHIP_INSURED\",\"tests\":[\"HbA1C\",\"Glucose (Fasting)\",\"Albumin / Creatinine Ratio, Urine\",\"Lipid Assessment\",\"Creatinine (eGFR)\",\"Potassium\"],\"vitamin_d\":\"NOT_ORDERED\",\"psa\":\"NOT_ORDERED\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 604,
+    "completion_tokens": 522,
+    "total_tokens": 1126,
+    "cost": 0.00239938,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 384,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00239938,
+      "upstream_inference_prompt_cost": 0.00028528,
+      "upstream_inference_completions_cost": 0.0021141
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 412,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Together",
+  "response_id": "gen-1795645443-syzcAIGXdip519SvPNqc"
+}

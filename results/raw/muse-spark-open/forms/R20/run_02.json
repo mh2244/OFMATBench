@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "forms",
+  "case_id": "R20",
+  "split": "test",
+  "run": 2,
+  "started_utc": "2026-11-25T22:29:55+00:00",
+  "latency_s": 3.239,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R20/R20.txt",
+      "sha256": "52efde26e2fc523973c3c5658c55dac02aa8d76e913cb312f1a8da0d3ce7892c"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_last_name\":\"Smith\",\"patient_first_names\":\"John\",\"health_number\":\"1549909641\",\"version_code\":\"UV\",\"date_of_birth\":\"1969-09-27\",\"sex\":\"M\",\"payer\":\"OHIP_INSURED\",\"tests\":[\"Glucose (Fasting)\",\"HbA1C\"],\"vitamin_d\":\"NOT_ORDERED\",\"psa\":\"NOT_ORDERED\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 741,
+    "completion_tokens": 1211,
+    "total_tokens": 1952,
+    "cost": 0.005369,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 640,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.005369,
+      "upstream_inference_prompt_cost": 0.00022225,
+      "upstream_inference_completions_cost": 0.00514675
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1123,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "BaseTen",
+  "response_id": "gen-1795645795-52cU7kuWJHLQy6YB2g4B"
+}

@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "forms",
+  "case_id": "R19",
+  "split": "test",
+  "run": 3,
+  "started_utc": "2026-11-25T22:33:18+00:00",
+  "latency_s": 2.646,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R19/R19.txt",
+      "sha256": "6eeb18ed735dcce6c1ee0c47de800f79e08afd39fb476fb6b0c8d5c63f5a9049"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_last_name\":\"Mehta\",\"patient_first_names\":\"Arjun\",\"health_number\":\"4038912775\",\"version_code\":\"TN\",\"date_of_birth\":\"1972-12-05\",\"sex\":\"M\",\"payer\":\"OHIP_INSURED\",\"tests\":[\"CBC\",\"Lipid Assessment\"],\"vitamin_d\":\"NOT_ORDERED\",\"psa\":\"NOT_ORDERED\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 744,
+    "completion_tokens": 724,
+    "total_tokens": 1468,
+    "cost": 0.0034438,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0034438,
+      "upstream_inference_prompt_cost": 0.0003668,
+      "upstream_inference_completions_cost": 0.003077
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 701,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "Modal",
+  "response_id": "gen-1795645998-5IBJciIQkDbo5cuFrJwp"
+}

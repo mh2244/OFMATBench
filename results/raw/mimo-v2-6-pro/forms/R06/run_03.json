@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "forms",
+  "case_id": "R06",
+  "split": "test",
+  "run": 3,
+  "started_utc": "2026-11-25T22:32:17+00:00",
+  "latency_s": 5.066,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R06/R06.txt",
+      "sha256": "1cb004d3867ce86df25b65d064d3d39085ac3f7d2bd9092fd1fb79cf6d1e373e"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"patient_last_name\": \"Baptiste\",\n  \"patient_first_names\": \"Andre\",\n  \"health_number\": \"4471209836\",\n  \"version_code\": \"VB\",\n  \"date_of_birth\": \"1968-02-17\",\n  \"sex\": \"M\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"INSURED\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 614,
+    "completion_tokens": 221,
+    "total_tokens": 835,
+    "cost": 0.0002384832,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0002384832,
+      "upstream_inference_prompt_cost": 4.62132e-05,
+      "upstream_inference_completions_cost": 0.00019227
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 108,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "Xiaomi",
+  "response_id": "gen-1795645937-d74lDDEw8EeyEY9ru3g2"
+}

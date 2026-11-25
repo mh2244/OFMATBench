@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "forms",
+  "case_id": "R13",
+  "split": "test",
+  "run": 2,
+  "started_utc": "2026-11-25T22:28:57+00:00",
+  "latency_s": 10.313,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R13/R13.txt",
+      "sha256": "4d28e0da7cb184175f7f0fb545a160d8fb8bc2e73d7c0d92a63a0081d8309773"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\n  \"patient_last_name\": \"Ellis\",\n  \"patient_first_names\": \"Jordan\",\n  \"health_number\": \"8821004663\",\n  \"version_code\": \"PL\",\n  \"date_of_birth\": \"1995-01-30\",\n  \"sex\": \"MISSING\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"CBC\",\n    \"Other: Ferritin\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"NOT_ORDERED\"\n}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 606,
+    "completion_tokens": 602,
+    "total_tokens": 1208,
+    "cost": 0.0005664732,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0005664732,
+      "upstream_inference_prompt_cost": 4.27332e-05,
+      "upstream_inference_completions_cost": 0.00052374
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 479,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "Xiaomi",
+  "response_id": "gen-1795645737-MHIACFlvBI3gOiaYbHBB"
+}

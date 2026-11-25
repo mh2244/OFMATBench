@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "voicemail",
+  "case_id": "V07",
+  "split": "test",
+  "run": 1,
+  "started_utc": "2026-11-25T22:25:57+00:00",
+  "latency_s": 6.027,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V07/V07.mp3",
+      "sha256": "e304f7cc22e8da1fad65399e2ede1fb97425b2d9bcbeef894f80922229fb360a"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"CLINICAL_QUESTION\"], \"caller_name\": \"Janet\", \"patient_name\": \"Ernest Wallace\", \"patient_dob\": null, \"callback_number\": \"905-555-0127\", \"medications\": [], \"priority\": \"ESCALATE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 742,
+    "completion_tokens": 1114,
+    "total_tokens": 1856,
+    "cost": 0.0052396,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 384,
+      "cache_write_tokens": 0,
+      "audio_tokens": 330,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0052396,
+      "upstream_inference_prompt_cost": 0.0005051,
+      "upstream_inference_completions_cost": 0.0047345
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1140,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "Modal",
+  "response_id": "gen-1795645557-leav8ogKqiYoX61fSJV8"
+}

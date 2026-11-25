@@ -1,0 +1,60 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "voicemail",
+  "case_id": "V16",
+  "split": "test",
+  "run": 1,
+  "started_utc": "2026-11-25T22:23:09+00:00",
+  "latency_s": 2.97,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V16/V16.mp3",
+      "sha256": "5350e94bf5c3273c574fa1c01edfe096bdfb8d857baf56179ffb5b7f2acd99aa"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"FORMS_OR_RECORDS\", \"BILLING_OR_FEES\"], \"caller_name\": \"Jasmine Kaur\", \"patient_name\": \"Jasmine Kaur\", \"patient_dob\": null, \"callback_number\": \"905-555-0148\", \"medications\": [], \"priority\": \"ROUTINE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 757,
+    "completion_tokens": 437,
+    "total_tokens": 1194,
+    "cost": 0.00285532,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 477,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00285532,
+      "upstream_inference_prompt_cost": 0.00067032,
+      "upstream_inference_completions_cost": 0.002185
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 356,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Modal",
+  "response_id": "gen-1795645389-ZkB07kARcPfFgSD5nErK"
+}

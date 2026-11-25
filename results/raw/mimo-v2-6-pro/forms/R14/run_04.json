@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "forms",
+  "case_id": "R14",
+  "split": "test",
+  "run": 4,
+  "started_utc": "2026-11-25T22:35:52+00:00",
+  "latency_s": 3.234,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R14/R14.txt",
+      "sha256": "fac8c76e82ab15cecea4179f75f6c54dac9713e3c8012f0e3847c0b80a81e8a2"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\n  \"patient_last_name\": \"Lee\",\n  \"patient_first_names\": \"Grace\",\n  \"health_number\": \"3995880370\",\n  \"version_code\": \"MO\",\n  \"date_of_birth\": \"1999-09-09\",\n  \"sex\": \"F\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Pregnancy Test (Urine)\",\n    \"CBC\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"NOT_ORDERED\"\n}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 609,
+    "completion_tokens": 215,
+    "total_tokens": 824,
+    "cost": 0.0002310882,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0002310882,
+      "upstream_inference_prompt_cost": 4.40382e-05,
+      "upstream_inference_completions_cost": 0.00018705
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 91,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "Xiaomi",
+  "response_id": "gen-1795646152-Ps1EgmGcdsGCt6468XBv"
+}

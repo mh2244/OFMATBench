@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "forms",
+  "case_id": "R04",
+  "split": "test",
+  "run": 2,
+  "started_utc": "2026-11-25T22:29:48+00:00",
+  "latency_s": 3.141,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R04/R04.txt",
+      "sha256": "06f70c2466f3e56fe6ae1d142947f3957f30253f561c37f583b6584f168bb519"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_last_name\":\"Anderson\",\"patient_first_names\":\"Chloe\",\"health_number\":\"9835592946\",\"version_code\":\"VX\",\"date_of_birth\":\"2001-06-01\",\"sex\":\"F\",\"payer\":\"OHIP_INSURED\",\"tests\":[\"CBC\"],\"vitamin_d\":\"UNINSURED\",\"psa\":\"NOT_ORDERED\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 732,
+    "completion_tokens": 587,
+    "total_tokens": 1319,
+    "cost": 0.00284655,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00284655,
+      "upstream_inference_prompt_cost": 0.0003518,
+      "upstream_inference_completions_cost": 0.00249475
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 505,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "BaseTen",
+  "response_id": "gen-1795645788-IOgZWOOYcv0sIyryUKEv"
+}

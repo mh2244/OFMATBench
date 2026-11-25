@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "forms",
+  "case_id": "R12",
+  "split": "test",
+  "run": 1,
+  "started_utc": "2026-11-25T22:26:25+00:00",
+  "latency_s": 5.738,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R12/R12.txt",
+      "sha256": "df3b6cc971c5a6e6cf55133408fa3c7ad5d21a0592115df3cf0e3a59ea80804c"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_last_name\":\"Fischer\",\"patient_first_names\":\"Lena\",\"health_number\":\"CONFLICT\",\"version_code\":\"LM\",\"date_of_birth\":\"1974-06-25\",\"sex\":\"F\",\"payer\":\"MISSING\",\"tests\":[\"Other: TSH\"],\"vitamin_d\":\"NOT_ORDERED\",\"psa\":\"NOT_ORDERED\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 733,
+    "completion_tokens": 1306,
+    "total_tokens": 2039,
+    "cost": 0.00590355,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00590355,
+      "upstream_inference_prompt_cost": 0.00035305,
+      "upstream_inference_completions_cost": 0.0055505
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1354,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "Modal",
+  "response_id": "gen-1795645585-B0cEZGIHMt3Bmu4QfTRP"
+}
