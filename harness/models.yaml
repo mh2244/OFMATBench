@@ -19,6 +19,9 @@ providers:
     api_key_env: OPENROUTER_API_KEY
     extra_body:            # sent with every request to this provider
       usage: {include: true}   # ask OpenRouter to report the cost of each call
+      provider:
+        data_collection: deny  # never route to a host that stores or trains on prompts (protects the benchmark
+                               # and the voice recordings); a call fails rather than going to such a host
   opencode:
     base_url: https://opencode.ai/zen/go/v1
     api_key_env: OPENCODE_API_KEY
@@ -52,7 +55,7 @@ models:
     vision: true
   - name: inkling
     provider: openrouter
-    model_id: TODO   # Thinking Machines: Inkling
+    model_id: thinkingmachines/inkling   # Thinking Machines: Inkling (paid endpoint, not the free one)
     audio: true
     vision: true
 
