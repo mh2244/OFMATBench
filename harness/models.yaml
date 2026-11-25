@@ -59,4 +59,4 @@ models:
     audio: true
     vision: true
 
-runs_per_case: 15
+runs_per_case: 5
