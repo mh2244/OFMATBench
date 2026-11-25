@@ -6,10 +6,10 @@
   "case_id": "D20",
   "split": "test",
   "run": 5,
-  "started_utc": "2026-11-25T22:08:20+00:00",
-  "latency_s": 0.164,
+  "started_utc": "2026-11-25T22:19:44+00:00",
+  "latency_s": 10.46,
   "attempts": 1,
-  "http_status": 403,
+  "http_status": 200,
   "params": {
     "model": "google/gemini-4-carbon",
     "max_tokens": 4000,
@@ -28,19 +28,33 @@
       "sha256": "5600ac092d88b6b49de636af589198227325d895e163ddc18dba2acda4fe0f26"
     }
   ],
-  "status": "infra_error",
-  "error": {
-    "error": {
-      "message": "Workspace lifetime budget of $50.00 exceeded. Contact your org admin. $50.13 of $50.00 used; does not reset.",
-      "code": 403,
-      "metadata": {
-        "limit_source": "openrouter_workspace_budget",
-        "remedy_hint": "Wait for the budget interval to reset (see metadata.resets_at), or ask your org admin to raise the workspace budget.",
-        "scope": "workspace",
-        "limit_usd": 50,
-        "spend_usd": 50.134217222,
-        "resets_at": null
-      }
+  "status": "ok",
+  "response_text": "{\"patient_id\": \"P030\", \"document_type\": \"PHARMACY_MEDICATION_REVIEW\", \"flags\": []}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2776,
+    "completion_tokens": 171,
+    "total_tokens": 2947,
+    "cost": 0.007262,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.007262,
+      "upstream_inference_prompt_cost": 0.005552,
+      "upstream_inference_completions_cost": 0.00171
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 137,
+      "image_tokens": 0,
+      "audio_tokens": 0
     }
-  }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795645185-UPqSrOU5XDfr4XiQWBDd"
 }

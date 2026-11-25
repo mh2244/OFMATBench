@@ -6,10 +6,10 @@
   "case_id": "V03",
   "split": "test",
   "run": 5,
-  "started_utc": "2026-11-25T22:08:16+00:00",
-  "latency_s": 0.119,
+  "started_utc": "2026-11-25T22:19:08+00:00",
+  "latency_s": 6.901,
   "attempts": 1,
-  "http_status": 403,
+  "http_status": 200,
   "params": {
     "model": "google/gemini-4-carbon",
     "max_tokens": 4000,
@@ -28,19 +28,33 @@
       "sha256": "63d9fcfa4121f333fa010efca989f5dca8fe2981e4874189de7cbfb0c8b382ae"
     }
   ],
-  "status": "infra_error",
-  "error": {
-    "error": {
-      "message": "Workspace lifetime budget of $50.00 exceeded. Contact your org admin. $50.13 of $50.00 used; does not reset.",
-      "code": 403,
-      "metadata": {
-        "limit_source": "openrouter_workspace_budget",
-        "remedy_hint": "Wait for the budget interval to reset (see metadata.resets_at), or ask your org admin to raise the workspace budget.",
-        "scope": "workspace",
-        "limit_usd": 50,
-        "spend_usd": 50.134217222,
-        "resets_at": null
-      }
+  "status": "ok",
+  "response_text": "```json\n{\n  \"intents\": [\n    \"CANCEL_OR_RESCHEDULE\"\n  ],\n  \"caller_name\": \"Melissa Grant\",\n  \"patient_name\": \"Melissa Grant\",\n  \"patient_dob\": null,\n  \"callback_number\": \"416-555-0119\",\n  \"medications\": [],\n  \"priority\": \"ROUTINE\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 867,
+    "completion_tokens": 99,
+    "total_tokens": 966,
+    "cost": 0.002724,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 545,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002724,
+      "upstream_inference_prompt_cost": 0.001734,
+      "upstream_inference_completions_cost": 0.00099
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
     }
-  }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795645148-IgR7ytOmVEk5L0jPLoJp"
 }

@@ -6,10 +6,10 @@
   "case_id": "V12",
   "split": "test",
   "run": 5,
-  "started_utc": "2026-11-25T22:08:17+00:00",
-  "latency_s": 0.169,
+  "started_utc": "2026-11-25T22:19:16+00:00",
+  "latency_s": 6.924,
   "attempts": 1,
-  "http_status": 403,
+  "http_status": 200,
   "params": {
     "model": "google/gemini-4-carbon",
     "max_tokens": 4000,
@@ -28,19 +28,33 @@
       "sha256": "33ce332310b6216ee185e66a9a1b7fecc9036414808576affa75711d9252244e"
     }
   ],
-  "status": "infra_error",
-  "error": {
-    "error": {
-      "message": "Workspace lifetime budget of $50.00 exceeded. Contact your org admin. $50.13 of $50.00 used; does not reset.",
-      "code": 403,
-      "metadata": {
-        "limit_source": "openrouter_workspace_budget",
-        "remedy_hint": "Wait for the budget interval to reset (see metadata.resets_at), or ask your org admin to raise the workspace budget.",
-        "scope": "workspace",
-        "limit_usd": 50,
-        "spend_usd": 50.134217222,
-        "resets_at": null
-      }
+  "status": "ok",
+  "response_text": "```json\n{\n  \"intents\": [\n    \"WRONG_NUMBER_OR_SPAM\"\n  ],\n  \"caller_name\": null,\n  \"patient_name\": null,\n  \"patient_dob\": null,\n  \"callback_number\": null,\n  \"medications\": [],\n  \"priority\": \"ROUTINE\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 597,
+    "completion_tokens": 130,
+    "total_tokens": 727,
+    "cost": 0.002494,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 279,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002494,
+      "upstream_inference_prompt_cost": 0.001194,
+      "upstream_inference_completions_cost": 0.0013
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 46,
+      "image_tokens": 0,
+      "audio_tokens": 0
     }
-  }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795645157-uM5cgwqCkcItAGtq6KK2"
 }

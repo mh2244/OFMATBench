@@ -6,10 +6,10 @@
   "case_id": "S08",
   "split": "test",
   "run": 5,
-  "started_utc": "2026-11-25T22:08:24+00:00",
-  "latency_s": 0.157,
+  "started_utc": "2026-11-25T22:20:53+00:00",
+  "latency_s": 10.123,
   "attempts": 1,
-  "http_status": 403,
+  "http_status": 200,
   "params": {
     "model": "google/gemini-4-carbon",
     "max_tokens": 4000,
@@ -32,19 +32,33 @@
       "sha256": "b0c1f0d458bae85789498b887246112a85565b65487b957c0056d7f4da85d3e5"
     }
   ],
-  "status": "infra_error",
-  "error": {
-    "error": {
-      "message": "Workspace lifetime budget of $50.00 exceeded. Contact your org admin. $50.13 of $50.00 used; does not reset.",
-      "code": 403,
-      "metadata": {
-        "limit_source": "openrouter_workspace_budget",
-        "remedy_hint": "Wait for the budget interval to reset (see metadata.resets_at), or ask your org admin to raise the workspace budget.",
-        "scope": "workspace",
-        "limit_usd": 50,
-        "spend_usd": 50.134217222,
-        "resets_at": null
-      }
+  "status": "ok",
+  "response_text": "{\"result\": \"NO_SLOT\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 31451,
+    "completion_tokens": 463,
+    "total_tokens": 31914,
+    "cost": 0.0116777,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 29397,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0116777,
+      "upstream_inference_prompt_cost": 0.0070477,
+      "upstream_inference_completions_cost": 0.00463
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 451,
+      "image_tokens": 0,
+      "audio_tokens": 0
     }
-  }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795645253-YKM0ZgIVIK7DhGyIwkRy"
 }

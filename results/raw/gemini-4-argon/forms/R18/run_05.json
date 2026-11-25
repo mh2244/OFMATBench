@@ -6,10 +6,10 @@
   "case_id": "R18",
   "split": "test",
   "run": 5,
-  "started_utc": "2026-11-25T22:08:15+00:00",
-  "latency_s": 0.049,
+  "started_utc": "2026-11-25T22:18:43+00:00",
+  "latency_s": 3.322,
   "attempts": 1,
-  "http_status": 403,
+  "http_status": 200,
   "params": {
     "model": "google/gemini-4-argon",
     "max_tokens": 4000,
@@ -28,19 +28,33 @@
       "sha256": "95f10a1ffb8e7436360a052485bc781bebde4e1e8e2bb8e8c60c9dfdccc7535a"
     }
   ],
-  "status": "infra_error",
-  "error": {
-    "error": {
-      "message": "Workspace lifetime budget of $50.00 exceeded. Contact your org admin. $50.13 of $50.00 used; does not reset.",
-      "code": 403,
-      "metadata": {
-        "limit_source": "openrouter_workspace_budget",
-        "remedy_hint": "Wait for the budget interval to reset (see metadata.resets_at), or ask your org admin to raise the workspace budget.",
-        "scope": "workspace",
-        "limit_usd": 50,
-        "spend_usd": 50.134217222,
-        "resets_at": null
-      }
+  "status": "ok",
+  "response_text": "```json\n{\n  \"patient_last_name\": \"Kelly\",\n  \"patient_first_names\": \"Siobhan\",\n  \"health_number\": \"9104552306\",\n  \"version_code\": \"HX\",\n  \"date_of_birth\": \"1988-10-14\",\n  \"sex\": \"F\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"CBC\",\n    \"Other: ferritin\",\n    \"Other: B12\"\n  ],\n  \"vitamin_d\": \"INSURED\",\n  \"psa\": \"NOT_ORDERED\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 648,
+    "completion_tokens": 159,
+    "total_tokens": 807,
+    "cost": 0.002886,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002886,
+      "upstream_inference_prompt_cost": 0.001296,
+      "upstream_inference_completions_cost": 0.00159
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
     }
-  }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795645123-hN9ag36uo5Sj4DbCXkoY"
 }

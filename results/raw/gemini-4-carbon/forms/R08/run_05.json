@@ -6,10 +6,10 @@
   "case_id": "R08",
   "split": "test",
   "run": 5,
-  "started_utc": "2026-11-25T22:08:23+00:00",
-  "latency_s": 0.064,
+  "started_utc": "2026-11-25T22:20:20+00:00",
+  "latency_s": 8.614,
   "attempts": 1,
-  "http_status": 403,
+  "http_status": 200,
   "params": {
     "model": "google/gemini-4-carbon",
     "max_tokens": 4000,
@@ -28,19 +28,33 @@
       "sha256": "bc51b1aed5b231d530b5ca05e93ad369dc8e853788db44aef3af1ebc0bd67b3d"
     }
   ],
-  "status": "infra_error",
-  "error": {
-    "error": {
-      "message": "Workspace lifetime budget of $50.00 exceeded. Contact your org admin. $50.13 of $50.00 used; does not reset.",
-      "code": 403,
-      "metadata": {
-        "limit_source": "openrouter_workspace_budget",
-        "remedy_hint": "Wait for the budget interval to reset (see metadata.resets_at), or ask your org admin to raise the workspace budget.",
-        "scope": "workspace",
-        "limit_usd": 50,
-        "spend_usd": 50.134217222,
-        "resets_at": null
-      }
+  "status": "ok",
+  "response_text": "```json\n{\n  \"patient_last_name\": \"Ramirez\",\n  \"patient_first_names\": \"Gloria\",\n  \"health_number\": \"3106374494\",\n  \"version_code\": \"WX\",\n  \"date_of_birth\": \"1961-10-18\",\n  \"sex\": \"F\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Creatinine (eGFR)\",\n    \"ALT\"\n  ],\n  \"vitamin_d\": \"UNINSURED\",\n  \"psa\": \"NOT_ORDERED\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 674,
+    "completion_tokens": 319,
+    "total_tokens": 993,
+    "cost": 0.004538,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004538,
+      "upstream_inference_prompt_cost": 0.001348,
+      "upstream_inference_completions_cost": 0.00319
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 167,
+      "image_tokens": 0,
+      "audio_tokens": 0
     }
-  }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795645221-AcZUy9yzq3MO5NZjZQHe"
 }
