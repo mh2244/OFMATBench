@@ -23,7 +23,7 @@ Record each decision with a date so the group can see what is settled.
 
 - [ ] Benchmark name (repo says OFMATBench, paper says CAMBench)
 - [ ] Paper vs. website
-- [ ] Which models (runs per case: 15, see Nov 24)
+- [x] Which models: 5 via OpenRouter (see `harness/MODELS.md`); 15 runs per case
 - [x] Tests per suite: 20 (see Nov 24)
 - [x] Transcribe-then-reason condition: dropped (see Nov 24)
 - [ ] Owner for each suite
@@ -54,3 +54,6 @@ Record each decision with a date so the group can see what is settled.
   responses count as wrong; infrastructure errors are retried, not scored.
 - **Uncertainty:** pass@1 with 95% cluster-bootstrap CIs over case families; pass^k and pass@k; per-case
   success-fraction histograms; paired model differences with CIs.
+- **Models:** Gemini 4 Carbon, Gemini 4 Argon, Meta Muse Spark Open, Xiaomi MiMo-V2.6-Pro, Thinking Machines Inkling,
+  all through OpenRouter. All accept audio and images and support zero data retention. Every request refuses hosts that
+  collect prompt data. Selection criteria and exclusions: `harness/MODELS.md`.

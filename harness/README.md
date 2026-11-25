@@ -6,6 +6,7 @@ Run everything from the **repository root**.
 | File | What it does |
 |---|---|
 | `models.yaml` | Which models to run, through which provider, and how many runs per case |
+| `MODELS.md` | **Read first.** Why these five models, and the data rules everyone running the benchmark must follow |
 | `run.py` | Sends `suites/<suite>/prompt.txt` plus the files in `suites/<suite>/inputs/<case>/` to each model; saves every raw response to `results/raw/`. Never reads `answers/` or `reference/` |
 | `grade.py` | Compares saved responses with `suites/<suite>/answers/`; writes `results/scores.csv`. Rules: `GRADING.md` |
 | `summarize.py` | pass@1 with 95% cluster-bootstrap CIs, pass^k / pass@k, per-case distributions, paired model comparisons, cost → `results/summary/` |
