@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-carbon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-carbon",
+  "suite": "forms",
+  "case_id": "R05",
+  "split": "test",
+  "run": 4,
+  "started_utc": "2026-11-25T22:06:49+00:00",
+  "latency_s": 10.83,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-carbon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R05/R05.txt",
+      "sha256": "89b6b19b325342eb0b456d62a224b353d10542fbaa447d2a77874982787db184"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"patient_last_name\": \"Wilson\",\n  \"patient_first_names\": \"James\",\n  \"health_number\": \"7398998452\",\n  \"version_code\": \"SU\",\n  \"date_of_birth\": \"1963-05-05\",\n  \"sex\": \"M\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Lipid Assessment\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"UNINSURED\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 657,
+    "completion_tokens": 361,
+    "total_tokens": 1018,
+    "cost": 0.004924,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004924,
+      "upstream_inference_prompt_cost": 0.001314,
+      "upstream_inference_completions_cost": 0.00361
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 217,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795644409-G77UHLbQIzq9SjEIGC6q"
+}

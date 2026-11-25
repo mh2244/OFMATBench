@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-carbon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-carbon",
+  "suite": "documents",
+  "case_id": "D12",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:19:35+00:00",
+  "latency_s": 7.982,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-carbon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "2bfd525ec7120734ad945d91f8a22ab3f33429e07148c0dc594ef2822a57a3c0",
+  "inputs": [
+    {
+      "file": "documents/inputs/D12/D12.jpg",
+      "sha256": "66205537e63f7a82071d774af557b8f210899cd3e3edb870e0776b7536f8296a"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_id\": \"P032\", \"document_type\": \"PATIENT_QUESTIONNAIRE\", \"flags\": []}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2776,
+    "completion_tokens": 238,
+    "total_tokens": 3014,
+    "cost": 0.007932,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.007932,
+      "upstream_inference_prompt_cost": 0.005552,
+      "upstream_inference_completions_cost": 0.00238
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 207,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795645176-Ccy3k2ynF8A4j5WDDN6k"
+}

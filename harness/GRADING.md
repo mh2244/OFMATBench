@@ -34,3 +34,26 @@ Rules are fixed before the formal runs and applied the same way to every model.
 
 `harness/selftest.py` checks that every answer key grades as correct against itself and that changing any
 single field makes it wrong.
+
+## Secondary metrics (added Nov 25, 2026, before any test-split results were seen)
+
+These do not change the primary metric above (a case is correct only if every field matches), and
+`grade.py` is unchanged. They are computed afterwards from the saved responses by
+`harness/field_scores.py`, which imports the JSON extraction and field rules from `grade.py`, and are
+reported as secondary results whatever they show.
+
+- **Field-level accuracy:** share of a suite's fields that are correct in one response, using the same
+  normalization rules as above, averaged over runs and cases, with a 95% cluster-bootstrap CI over case
+  families (as in `summarize.py`). An unparseable or empty response scores 0 on every field. Per-field
+  accuracy is also reported.
+- **Critical errors (documents):** responses that give a non-null `patient_id` different from the answer key,
+  so the document would be filed to the wrong patient (including when the key says no patient matches).
+  A null `patient_id` or an unparseable response is not a critical error, because nothing was filed.
+- **Unparseable rate:** share of responses with no parseable JSON object, reported separately from wrong answers.
+
+Infrastructure errors are excluded, as for the primary metric.
+
+```bash
+python harness/field_scores.py            # test split -> results/summary/field_scores.md and CSVs
+python harness/field_scores.py --split dev
+```

@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-carbon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-carbon",
+  "suite": "voicemail",
+  "case_id": "V16",
+  "split": "test",
+  "run": 4,
+  "started_utc": "2026-11-25T22:05:49+00:00",
+  "latency_s": 7.914,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-carbon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V16/V16.mp3",
+      "sha256": "5350e94bf5c3273c574fa1c01edfe096bdfb8d857baf56179ffb5b7f2acd99aa"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"intents\": [\n    \"FORMS_OR_RECORDS\",\n    \"BILLING_OR_FEES\"\n  ],\n  \"caller_name\": \"Jaspreet Kaur\",\n  \"patient_name\": \"Jaspreet Kaur\",\n  \"patient_dob\": null,\n  \"callback_number\": \"905-555-0148\",\n  \"medications\": [],\n  \"priority\": \"ROUTINE\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 943,
+    "completion_tokens": 242,
+    "total_tokens": 1185,
+    "cost": 0.004306,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 621,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004306,
+      "upstream_inference_prompt_cost": 0.001886,
+      "upstream_inference_completions_cost": 0.00242
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 131,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795644349-RS3ZJbZR5nEAcn0D6SGz"
+}

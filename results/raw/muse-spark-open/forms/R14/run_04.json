@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "forms",
+  "case_id": "R14",
+  "split": "test",
+  "run": 4,
+  "started_utc": "2026-11-25T22:36:45+00:00",
+  "latency_s": 2.216,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R14/R14.txt",
+      "sha256": "fac8c76e82ab15cecea4179f75f6c54dac9713e3c8012f0e3847c0b80a81e8a2"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_last_name\":\"Lee\",\"patient_first_names\":\"Grace\",\"health_number\":\"3995880370\",\"version_code\":\"MO\",\"date_of_birth\":\"1999-09-09\",\"sex\":\"F\",\"payer\":\"OHIP_INSURED\",\"tests\":[\"CBC\",\"Pregnancy Test (Urine)\"],\"vitamin_d\":\"NOT_ORDERED\",\"psa\":\"NOT_ORDERED\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 718,
+    "completion_tokens": 765,
+    "total_tokens": 1483,
+    "cost": 0.00344475,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 640,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00344475,
+      "upstream_inference_prompt_cost": 0.0001935,
+      "upstream_inference_completions_cost": 0.00325125
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 680,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "Modal",
+  "response_id": "gen-1795646206-dKl1JB5nJvJHI6sG0sLn"
+}

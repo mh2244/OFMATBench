@@ -1,0 +1,64 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "authorization",
+  "case_id": "A08",
+  "split": "test",
+  "run": 1,
+  "started_utc": "2026-11-25T22:23:29+00:00",
+  "latency_s": 20.933,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "ff662afab182fe69b92db971e2eff83fde7592582b8996647e712c8c24b1da94",
+  "inputs": [
+    {
+      "file": "authorization/inputs/A08/A08_1.jpg",
+      "sha256": "4803f2d948051b7df1dccf3601135b318d581522713651acda9a0990bbe52039"
+    },
+    {
+      "file": "authorization/inputs/A08/A08_chart.txt",
+      "sha256": "27808c7c2a50ba3b054cfb53004050694a108a027724d6f2bf5112ed61f4ae2b"
+    }
+  ],
+  "status": "empty_response",
+  "response_text": "",
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 2651,
+    "completion_tokens": 4000,
+    "total_tokens": 6651,
+    "cost": 0.02270504,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.02270504,
+      "upstream_inference_prompt_cost": 0.00270504,
+      "upstream_inference_completions_cost": 0.02
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4697,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Modal",
+  "response_id": "gen-1795645409-O4XtRKLaJlyIe1civHj9"
+}

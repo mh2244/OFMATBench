@@ -1,0 +1,60 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "forms",
+  "case_id": "R08",
+  "split": "test",
+  "run": 4,
+  "started_utc": "2026-11-25T22:34:23+00:00",
+  "latency_s": 17.711,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R08/R08.txt",
+      "sha256": "bc51b1aed5b231d530b5ca05e93ad369dc8e853788db44aef3af1ebc0bd67b3d"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\n  \"patient_last_name\": \"Ramirez\",\n  \"patient_first_names\": \"Gloria\",\n  \"health_number\": \"3106374494\",\n  \"version_code\": \"WX\",\n  \"date_of_birth\": \"1961-10-18\",\n  \"sex\": \"F\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Creatinine (eGFR)\",\n    \"ALT\"\n  ],\n  \"vitamin_d\": \"UNINSURED\",\n  \"psa\": \"NOT_ORDERED\"\n}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 621,
+    "completion_tokens": 1693,
+    "total_tokens": 2314,
+    "cost": 0.0089486625,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 384,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0089486625,
+      "upstream_inference_prompt_cost": 0.00037785,
+      "upstream_inference_completions_cost": 0.0085708125
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1574,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Together",
+  "response_id": "gen-1795646063-oAumlEceVEu7mxSaJ3qZ"
+}

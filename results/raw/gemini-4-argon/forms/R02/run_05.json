@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "forms",
+  "case_id": "R02",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:18:34+00:00",
+  "latency_s": 4.528,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R02/R02.txt",
+      "sha256": "4092a93b1dcf630ddc6fc7e49820a60dab4b9448112c0c562757b4cb16ded70b"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\n  \"patient_last_name\": \"O'Brien\",\n  \"patient_first_names\": \"Catherine\",\n  \"health_number\": \"7691557527\",\n  \"version_code\": \"QR\",\n  \"date_of_birth\": \"1983-04-07\",\n  \"sex\": \"F\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"CBC\",\n    \"Other: TSH\",\n    \"Other: Ferritin\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"NOT_ORDERED\"\n}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 154,
+    "total_tokens": 806,
+    "cost": 0.002844,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002844,
+      "upstream_inference_prompt_cost": 0.001304,
+      "upstream_inference_completions_cost": 0.00154
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795645114-0VsjGl6T9xeY4XWqA21L"
+}

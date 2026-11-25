@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "voicemail",
+  "case_id": "V08",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:38:38+00:00",
+  "latency_s": 14.417,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V08/V08.mp3",
+      "sha256": "0f46e55d149498da6ef29f93666b0af1f95047b8079a720781201d00b2940a34"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"PRESCRIPTION_RENEWAL\"], \"caller_name\": \"Kevin Morales\", \"patient_name\": \"Kevin Morales\", \"patient_dob\": null, \"callback_number\": null, \"medications\": [\"salbutamol\"], \"priority\": \"ROUTINE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 365,
+    "completion_tokens": 453,
+    "total_tokens": 818,
+    "cost": 0.0004424466,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0004424466,
+      "upstream_inference_prompt_cost": 4.83366e-05,
+      "upstream_inference_completions_cost": 0.00039411
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 393,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "Xiaomi",
+  "response_id": "gen-1795646318-3mhzO7fLhrcfhT1zqVs7"
+}

@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "forms",
+  "case_id": "R03",
+  "split": "test",
+  "run": 3,
+  "started_utc": "2026-11-25T22:32:14+00:00",
+  "latency_s": 13.415,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R03/R03.txt",
+      "sha256": "359ed2778273d7b14935ff4a9ae8ee9956349b6ec6642ad96bc9544070ff8083"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"patient_last_name\": \"Murray\",\n  \"patient_first_names\": \"Helen\",\n  \"health_number\": \"1429211296\",\n  \"version_code\": \"CE\",\n  \"date_of_birth\": \"1949-11-30\",\n  \"sex\": \"F\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Other: Calcium\",\n    \"Alk. Phosphatase\"\n  ],\n  \"vitamin_d\": \"INSURED\",\n  \"psa\": \"NOT_ORDERED\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 629,
+    "completion_tokens": 870,
+    "total_tokens": 1499,
+    "cost": 0.0008096382,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0008096382,
+      "upstream_inference_prompt_cost": 5.27382e-05,
+      "upstream_inference_completions_cost": 0.0007569
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 739,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "Xiaomi",
+  "response_id": "gen-1795645934-NrQArl8tuM5uZRODR8g1"
+}

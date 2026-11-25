@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-carbon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-carbon",
+  "suite": "forms",
+  "case_id": "R01",
+  "split": "test",
+  "run": 4,
+  "started_utc": "2026-11-25T22:06:44+00:00",
+  "latency_s": 5.995,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-carbon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R01/R01.txt",
+      "sha256": "96baf29fe7fa919748089696de78637ef9b5b6cb6aca6b316e05ba883c3b53cb"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"patient_last_name\": \"Sharma\",\n  \"patient_first_names\": \"Ravi\",\n  \"health_number\": \"6623388807\",\n  \"version_code\": \"EF\",\n  \"date_of_birth\": \"1979-11-02\",\n  \"sex\": \"M\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"CBC\",\n    \"HbA1C\",\n    \"Glucose (Fasting)\",\n    \"Lipid Assessment\",\n    \"Creatinine (eGFR)\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"NOT_ORDERED\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 651,
+    "completion_tokens": 368,
+    "total_tokens": 1019,
+    "cost": 0.004982,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004982,
+      "upstream_inference_prompt_cost": 0.001302,
+      "upstream_inference_completions_cost": 0.00368
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 194,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795644404-vmjSXSHe1jXN1bJsjB8p"
+}

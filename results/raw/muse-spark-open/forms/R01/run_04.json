@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "forms",
+  "case_id": "R01",
+  "split": "test",
+  "run": 4,
+  "started_utc": "2026-11-25T22:36:40+00:00",
+  "latency_s": 2.566,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R01/R01.txt",
+      "sha256": "96baf29fe7fa919748089696de78637ef9b5b6cb6aca6b316e05ba883c3b53cb"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_last_name\": \"Sharma\", \"patient_first_names\": \"Ravi\", \"health_number\": \"6623388807\", \"version_code\": \"EF\", \"date_of_birth\": \"1979-11-02\", \"sex\": \"M\", \"payer\": \"OHIP_INSURED\", \"tests\": [\"CBC\", \"HbA1C\", \"Glucose (Fasting)\", \"Lipid Assessment\", \"Creatinine (eGFR)\"], \"vitamin_d\": \"NOT_ORDERED\", \"psa\": \"NOT_ORDERED\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 726,
+    "completion_tokens": 660,
+    "total_tokens": 1386,
+    "cost": 0.0030261,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 624,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0030261,
+      "upstream_inference_prompt_cost": 0.0002211,
+      "upstream_inference_completions_cost": 0.002805
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 530,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "Together",
+  "response_id": "gen-1795646200-uzz1vN7oDsVvDDbjsFHh"
+}

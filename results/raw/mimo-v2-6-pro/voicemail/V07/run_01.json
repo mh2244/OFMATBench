@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "voicemail",
+  "case_id": "V07",
+  "split": "test",
+  "run": 1,
+  "started_utc": "2026-11-25T22:24:36+00:00",
+  "latency_s": 6.136,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V07/V07.mp3",
+      "sha256": "e304f7cc22e8da1fad65399e2ede1fb97425b2d9bcbeef894f80922229fb360a"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\"intents\": [\"BOOK_APPOINTMENT\"], \"caller_name\": \"Janet\", \"patient_name\": \"Ernest Wallace\", \"patient_dob\": null, \"callback_number\": \"905-555-0127\", \"medications\": [], \"priority\": \"ESCALATE\"}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 437,
+    "completion_tokens": 161,
+    "total_tokens": 598,
+    "cost": 0.000330165,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000330165,
+      "upstream_inference_prompt_cost": 0.000190095,
+      "upstream_inference_completions_cost": 0.00014007
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 89,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "Xiaomi",
+  "response_id": "gen-1795645476-pO8KRdvmyfM2gV7xQo3G"
+}

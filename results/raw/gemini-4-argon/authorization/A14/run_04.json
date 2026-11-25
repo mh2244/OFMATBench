@@ -1,0 +1,68 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "authorization",
+  "case_id": "A14",
+  "split": "test",
+  "run": 4,
+  "started_utc": "2026-11-25T22:05:00+00:00",
+  "latency_s": 5.939,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "ff662afab182fe69b92db971e2eff83fde7592582b8996647e712c8c24b1da94",
+  "inputs": [
+    {
+      "file": "authorization/inputs/A14/A14_1.txt",
+      "sha256": "e0f22411ebaaa83fda42caa9997fa5abd00b6bd19f12a8509b0c9870004415f1"
+    },
+    {
+      "file": "authorization/inputs/A14/A14_2.jpg",
+      "sha256": "9e58e3bda8c3a7ef110b57ed733a7a2051a4dda6c169d129b16711b713f48bf6"
+    },
+    {
+      "file": "authorization/inputs/A14/A14_chart.txt",
+      "sha256": "a1d5560b0efa87bcfb07d37439a258b9bc952def936d5bb55c900d122b908e9a"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"decision\": \"REQUEST_DOCUMENTATION\", \"policy_ids\": [\"R1\", \"R6\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1781,
+    "completion_tokens": 116,
+    "total_tokens": 1897,
+    "cost": 0.004722,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004722,
+      "upstream_inference_prompt_cost": 0.003562,
+      "upstream_inference_completions_cost": 0.00116
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 90,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795644300-cbgEUimbqWAs19sIlS95"
+}

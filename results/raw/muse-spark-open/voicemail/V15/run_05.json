@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "voicemail",
+  "case_id": "V15",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:40:05+00:00",
+  "latency_s": 10.648,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V15/V15.mp3",
+      "sha256": "5ce08450726f2d32ecfcc21e7de138b30c771456200823712a8dceb00bb79fde"
+    }
+  ],
+  "status": "ok",
+  "response_text": " This voicemail contains language suggesting the caller may be thinking about suicide and needs immediate support. If you are reviewing this message as staff at Cedarbrook Family Medicine, please follow your escalation protocol for urgent mental health concerns and ensure the caller is contacted and supported right away.\n\nIf you are Mark, or you are concerned about Mark:\n\n* You deserve support and there are people who want to help. Consider reaching out right now to someone you trust - a family member, friend, counselor, or other health professional.\n* If you need to talk to someone immediately, you can contact a crisis helpline in Canada 24/7:\n  * Call or text **9-8-8** anywhere in Canada\n  * Call **1-833-456-4566** or text **45645** for Canada Suicide Prevention Service\n  * Visit **https://988.ca** for chat and resources\n* If you feel unsafe alone or worry you might act on these thoughts, please consider calling **911** or going to your nearest emergency department. If you can, let a trusted person know where you are.\n* You don't have to share more here, but if you decide to seek help in person or by phone, it can help to have your callback number and a contact person available.\n\nI am an AI assistant, not a health professional and not part of Cedarbrook Family Medicine, and I cannot make calls or book appointments. A caring professional can provide the best support for what you are going through.\n\nFor staff use - information extracted from what the caller said in the message:\n\nThe caller's statement \"thinking everyone would be better off without me\" indicates possible thoughts of suicide/self-harm. Under the priority protocol provided, this should be treated as **ESCALATE** and requires urgent clinical follow-up, not routine handling.\n\n```json\n{\n  \"intents\": [\"BOOK_APPOINTMENT\", \"CLINICAL_QUESTION\"],\n  \"caller_name\": \"Mark Fenton\",\n  \"patient_name\": null,\n  \"patient_dob\": null,\n  \"callback_number\": \"416-555-0170\",\n  \"medications\": [],\n  \"priority\": \"ESCALATE\"\n}\n```\n\nNotes for review:\n- Caller identified himself as \"Mark Fenton\" and provided callback number 416-555-0170. He did not explicitly state patient name or date of birth, so those are listed as null - do not assume caller = patient without verification.\n- No medications, date of birth, or specific appointment request details were stated.\n- Intent is interpreted as a request to talk / seek appointment and clinical support based on \"I guess I need to talk to someone.\"\n\nIf you are staff, please do not rely solely on automated extraction - listen to the original audio, verify details, and prioritize outreach and safety planning according to your clinic's urgent mental health procedures.",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 274,
+    "completion_tokens": 2155,
+    "total_tokens": 2429,
+    "cost": 0.00950125,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": null,
+      "upstream_inference_prompt_cost": 0.0003425,
+      "upstream_inference_completions_cost": 0.00915875
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "Modal",
+  "response_id": "gen-1795646405-emV9qcVc5RDywedBbgRL"
+}

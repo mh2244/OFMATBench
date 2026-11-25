@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "forms",
+  "case_id": "R08",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:18:38+00:00",
+  "latency_s": 4.431,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R08/R08.txt",
+      "sha256": "bc51b1aed5b231d530b5ca05e93ad369dc8e853788db44aef3af1ebc0bd67b3d"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"patient_last_name\": \"Ramirez\",\n  \"patient_first_names\": \"Gloria\",\n  \"health_number\": \"3106374494\",\n  \"version_code\": \"WX\",\n  \"date_of_birth\": \"1961-10-18\",\n  \"sex\": \"F\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Creatinine (eGFR)\",\n    \"ALT\"\n  ],\n  \"vitamin_d\": \"UNINSURED\",\n  \"psa\": \"NOT_ORDERED\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 674,
+    "completion_tokens": 152,
+    "total_tokens": 826,
+    "cost": 0.002868,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002868,
+      "upstream_inference_prompt_cost": 0.001348,
+      "upstream_inference_completions_cost": 0.00152
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795645118-6cjZYslImGQtP03We9SB"
+}

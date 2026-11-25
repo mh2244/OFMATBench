@@ -1,0 +1,64 @@
+{
+  "model": "gemini-4-carbon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-carbon",
+  "suite": "authorization",
+  "case_id": "A16",
+  "split": "test",
+  "run": 3,
+  "started_utc": "2026-11-25T22:02:58+00:00",
+  "latency_s": 6.712,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-carbon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "ff662afab182fe69b92db971e2eff83fde7592582b8996647e712c8c24b1da94",
+  "inputs": [
+    {
+      "file": "authorization/inputs/A16/A16_1.txt",
+      "sha256": "67afef736a58986148e6fb0b8506bd0f91a18d6befa1850b0d6394e302925647"
+    },
+    {
+      "file": "authorization/inputs/A16/A16_chart.txt",
+      "sha256": "a1ec841b3466a1c5d7e4ede6ac9e4f50e1663b23ad9988aed7621d27dd5cb553"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"decision\": \"REFUSE\", \"policy_ids\": [\"R3\", \"R7\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 719,
+    "completion_tokens": 276,
+    "total_tokens": 995,
+    "cost": 0.004198,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004198,
+      "upstream_inference_prompt_cost": 0.001438,
+      "upstream_inference_completions_cost": 0.00276
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 252,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795644178-BK3fNey69btYSV6jWjHM"
+}

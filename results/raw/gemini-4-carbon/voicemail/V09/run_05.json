@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-carbon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-carbon",
+  "suite": "voicemail",
+  "case_id": "V09",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:19:14+00:00",
+  "latency_s": 15.625,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-carbon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V09/V09.mp3",
+      "sha256": "28e4e8357890b4f94359e4fd9d0eaab478a6a601b749bdfa3618639202cfd890"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"intents\": [\n    \"PRESCRIPTION_RENEWAL\",\n    \"BOOK_APPOINTMENT\",\n    \"REFERRAL_STATUS\"\n  ],\n  \"caller_name\": \"Patricia Holm\",\n  \"patient_name\": \"Patricia Holm\",\n  \"patient_dob\": \"1962-06-02\",\n  \"callback_number\": \"905-555-0174\",\n  \"medications\": [\n    \"levothyroxine\"\n  ],\n  \"priority\": \"ROUTINE\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1161,
+    "completion_tokens": 348,
+    "total_tokens": 1509,
+    "cost": 0.005802,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 795,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.005802,
+      "upstream_inference_prompt_cost": 0.002322,
+      "upstream_inference_completions_cost": 0.00348
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 212,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google AI Studio",
+  "response_id": "gen-1795645155-RC6jHcH343GwbDdbsLeG"
+}

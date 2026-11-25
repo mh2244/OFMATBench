@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "forms",
+  "case_id": "R07",
+  "split": "test",
+  "run": 3,
+  "started_utc": "2026-11-25T22:01:41+00:00",
+  "latency_s": 5.796,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R07/R07.txt",
+      "sha256": "9210e505287edc222c81fff54d076a7023139fee37e3e1cde9873d443356cd9e"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\n  \"patient_last_name\": \"Cho\",\n  \"patient_first_names\": \"Leonard\",\n  \"health_number\": \"5209381774\",\n  \"version_code\": \"KJ\",\n  \"date_of_birth\": \"1951-09-03\",\n  \"sex\": \"M\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Creatinine (eGFR)\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"INSURED\"\n}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 653,
+    "completion_tokens": 140,
+    "total_tokens": 793,
+    "cost": 0.002706,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002706,
+      "upstream_inference_prompt_cost": 0.001306,
+      "upstream_inference_completions_cost": 0.0014
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795644101-saR4JOYbfsdwe6zfsB2H"
+}

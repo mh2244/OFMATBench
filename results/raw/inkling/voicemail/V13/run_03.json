@@ -1,0 +1,60 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "voicemail",
+  "case_id": "V13",
+  "split": "test",
+  "run": 3,
+  "started_utc": "2026-11-25T22:30:10+00:00",
+  "latency_s": 9.019,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V13/V13.mp3",
+      "sha256": "254489dbc39b74b3d18efd45e150c277fa8de155c48e42ba67e307c86879af58"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"BOOK_APPOINTMENT\"], \"caller_name\": \"Mrs. Agnes Bell\", \"patient_name\": \"Agnes Bell\", \"patient_dob\": \"1939-08-15\", \"callback_number\": \"905-555-0115\", \"medications\": [], \"priority\": \"ROUTINE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 274,
+    "completion_tokens": 1547,
+    "total_tokens": 1821,
+    "cost": 0.0080638,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": null,
+      "upstream_inference_prompt_cost": 0.0003288,
+      "upstream_inference_completions_cost": 0.007735
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Modal",
+  "response_id": "gen-1795645810-2ID7EUvUlcTnjyidUvS5"
+}

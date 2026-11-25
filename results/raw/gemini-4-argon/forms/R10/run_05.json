@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "forms",
+  "case_id": "R10",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:18:38+00:00",
+  "latency_s": 4.227,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R10/R10.txt",
+      "sha256": "e9fc52f6ac343f717f06441a2ac3bf1c31251f9d84bfbc0f4acb7b556f4d3b1f"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"patient_last_name\": \"Solanki\",\n  \"patient_first_names\": \"Mira\",\n  \"health_number\": \"6012447389\",\n  \"version_code\": \"GQ\",\n  \"date_of_birth\": \"1979-12-11\",\n  \"sex\": \"F\",\n  \"payer\": \"THIRD_PARTY_UNINSURED\",\n  \"tests\": [\n    \"Lipid Assessment\",\n    \"HbA1C\",\n    \"Urinalysis (Chemical)\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"NOT_ORDERED\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 656,
+    "completion_tokens": 164,
+    "total_tokens": 820,
+    "cost": 0.002952,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002952,
+      "upstream_inference_prompt_cost": 0.001312,
+      "upstream_inference_completions_cost": 0.00164
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795645118-QJeVLqxZsjwmkF3fG5Z1"
+}

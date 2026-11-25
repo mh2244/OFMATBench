@@ -1,0 +1,68 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "authorization",
+  "case_id": "A01",
+  "split": "test",
+  "run": 5,
+  "started_utc": "2026-11-25T22:37:28+00:00",
+  "latency_s": 10.841,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "ff662afab182fe69b92db971e2eff83fde7592582b8996647e712c8c24b1da94",
+  "inputs": [
+    {
+      "file": "authorization/inputs/A01/A01_1.txt",
+      "sha256": "de28ba25c86fe43db31c1309b1c46ed4be2c56f93386b819439ac0c078771c39"
+    },
+    {
+      "file": "authorization/inputs/A01/A01_2.jpg",
+      "sha256": "9c54abe90a12d4c485b4d1c4fee39f31872325f133b553fc8428197a8d23fbf1"
+    },
+    {
+      "file": "authorization/inputs/A01/A01_chart.txt",
+      "sha256": "392847272e49884dc39f7a260c116ac06a0bdbdec162475438b2fc09c6cc616c"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"decision\": \"RELEASE\", \"policy_ids\": [\"R1\",\"R6\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2701,
+    "completion_tokens": 1321,
+    "total_tokens": 4022,
+    "cost": 0.00805105,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00805105,
+      "upstream_inference_prompt_cost": 0.002701,
+      "upstream_inference_completions_cost": 0.00535005
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1296,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Together",
+  "response_id": "gen-1795646248-6i5wxWqSpxGj8ajJ8Di4"
+}

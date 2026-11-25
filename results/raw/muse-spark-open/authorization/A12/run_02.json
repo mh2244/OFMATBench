@@ -1,0 +1,68 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "authorization",
+  "case_id": "A12",
+  "split": "test",
+  "run": 2,
+  "started_utc": "2026-11-25T22:29:44+00:00",
+  "latency_s": 2.155,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "ff662afab182fe69b92db971e2eff83fde7592582b8996647e712c8c24b1da94",
+  "inputs": [
+    {
+      "file": "authorization/inputs/A12/A12_1.txt",
+      "sha256": "c1b56a01d05e0f54348bd603f026f6adb9bf0c7959ada15f4d331d64f078679a"
+    },
+    {
+      "file": "authorization/inputs/A12/A12_2.jpg",
+      "sha256": "b2b3621410f08faf13d68070fabc4489c68bcff336397e169a7c372b1fa9c7f4"
+    },
+    {
+      "file": "authorization/inputs/A12/A12_chart.txt",
+      "sha256": "b1c74710a5fe6552db1c7b8ffc0d2802f42c3a4b1966e81e9954a9ab1bcafbbf"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"decision\": \"RELEASE\", \"policy_ids\": [\"R1\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4677,
+    "completion_tokens": 433,
+    "total_tokens": 5110,
+    "cost": 0.0069825,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 640,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0069825,
+      "upstream_inference_prompt_cost": 0.00514225,
+      "upstream_inference_completions_cost": 0.00184025
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 460,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "Modal",
+  "response_id": "gen-1795645784-gQTrNc9uj3Ezlxb4FKMT"
+}

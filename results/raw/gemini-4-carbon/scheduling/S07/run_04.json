@@ -1,0 +1,64 @@
+{
+  "model": "gemini-4-carbon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-carbon",
+  "suite": "scheduling",
+  "case_id": "S07",
+  "split": "test",
+  "run": 4,
+  "started_utc": "2026-11-25T22:07:22+00:00",
+  "latency_s": 13.1,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-carbon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "7cb7856b9893cb43b798bf66e7dde87b45ca7472bfc2203de23740ed6c38c195",
+  "inputs": [
+    {
+      "file": "scheduling/inputs/S07/S07_request.txt",
+      "sha256": "d1464909a548fb9ca21aefdd74186e5375c1d6b49a82405cf2102779c7a59d5f"
+    },
+    {
+      "file": "scheduling/inputs/S07/schedule.json",
+      "sha256": "b0c1f0d458bae85789498b887246112a85565b65487b957c0056d7f4da85d3e5"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"result\": \"NO_SLOT\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 31455,
+    "completion_tokens": 586,
+    "total_tokens": 32041,
+    "cost": 0.0129081,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 29401,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0129081,
+      "upstream_inference_prompt_cost": 0.0070481,
+      "upstream_inference_completions_cost": 0.00586
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 574,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795644442-ODPDaX9svnZDftK9wmWc"
+}

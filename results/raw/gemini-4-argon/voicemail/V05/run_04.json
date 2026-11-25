@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "voicemail",
+  "case_id": "V05",
+  "split": "test",
+  "run": 4,
+  "started_utc": "2026-11-25T22:04:24+00:00",
+  "latency_s": 4.501,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V05/V05.mp3",
+      "sha256": "bd9664e388c7b1da9a6cf9d3ec93764f0c4e1f53dd605b6ffdd6813c64dc6b8a"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"FORMS_OR_RECORDS\", \"BILLING_OR_FEES\"], \"caller_name\": \"Linda Choi\", \"patient_name\": \"Linda Choi\", \"patient_dob\": null, \"callback_number\": \"905-555-0158\", \"medications\": [], \"priority\": \"ROUTINE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 867,
+    "completion_tokens": 79,
+    "total_tokens": 946,
+    "cost": 0.002524,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 545,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002524,
+      "upstream_inference_prompt_cost": 0.001734,
+      "upstream_inference_completions_cost": 0.00079
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795644264-VNVrt0fQAprktSu5hj1R"
+}

@@ -1,0 +1,60 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "documents",
+  "case_id": "D17",
+  "split": "test",
+  "run": 3,
+  "started_utc": "2026-11-25T22:30:25+00:00",
+  "latency_s": 1.921,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "2bfd525ec7120734ad945d91f8a22ab3f33429e07148c0dc594ef2822a57a3c0",
+  "inputs": [
+    {
+      "file": "documents/inputs/D17/D17.png",
+      "sha256": "330078b60faa7384b854dd034674d6a5d12d510fa609b710af32593872a3e3d7"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_id\": \"P034\", \"document_type\": \"IMAGING_REPORT\", \"flags\": []}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3343,
+    "completion_tokens": 289,
+    "total_tokens": 3632,
+    "cost": 0.00438524,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00438524,
+      "upstream_inference_prompt_cost": 0.00294024,
+      "upstream_inference_completions_cost": 0.001445
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 258,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Modal",
+  "response_id": "gen-1795645825-NWMNAaxVsfw80xCRaZcz"
+}

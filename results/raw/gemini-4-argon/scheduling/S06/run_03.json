@@ -1,0 +1,64 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "scheduling",
+  "case_id": "S06",
+  "split": "test",
+  "run": 3,
+  "started_utc": "2026-11-25T22:01:56+00:00",
+  "latency_s": 5.44,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "7cb7856b9893cb43b798bf66e7dde87b45ca7472bfc2203de23740ed6c38c195",
+  "inputs": [
+    {
+      "file": "scheduling/inputs/S06/S06_request.txt",
+      "sha256": "1e1b38dd06ce0944968dd76ba40ac7953615bf134844ebf408f7d8bb21861a14"
+    },
+    {
+      "file": "scheduling/inputs/S06/schedule.json",
+      "sha256": "b0c1f0d458bae85789498b887246112a85565b65487b957c0056d7f4da85d3e5"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"result\": \"D02-2026-12-03-0900\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 31455,
+    "completion_tokens": 269,
+    "total_tokens": 31724,
+    "cost": 0.0097381,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 29401,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0097381,
+      "upstream_inference_prompt_cost": 0.0070481,
+      "upstream_inference_completions_cost": 0.00269
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 241,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795644116-FhOUpUH6T3SbQyO3PYxK"
+}

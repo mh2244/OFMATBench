@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "documents",
+  "case_id": "D07",
+  "split": "test",
+  "run": 4,
+  "started_utc": "2026-11-25T22:04:38+00:00",
+  "latency_s": 4.468,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "2bfd525ec7120734ad945d91f8a22ab3f33429e07148c0dc594ef2822a57a3c0",
+  "inputs": [
+    {
+      "file": "documents/inputs/D07/D07.png",
+      "sha256": "45ed334d3cc8a9e2c02db23f0965f8c8923ea962ff6ee0360774dd4a5ab894e9"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_id\": \"NONE\", \"document_type\": \"CONSULT_LETTER\", \"flags\": [\"INSUFFICIENT_IDENTIFIERS\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2814,
+    "completion_tokens": 95,
+    "total_tokens": 2909,
+    "cost": 0.005134,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 760,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.005134,
+      "upstream_inference_prompt_cost": 0.004184,
+      "upstream_inference_completions_cost": 0.00095
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 61,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795644278-zGbowcbfY0K4PMrrGCpi"
+}

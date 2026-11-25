@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "voicemail",
+  "case_id": "V18",
+  "split": "test",
+  "run": 4,
+  "started_utc": "2026-11-25T22:35:07+00:00",
+  "latency_s": 8.556,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "53afca6956976e02",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V18/V18.mp3",
+      "sha256": "e6154d0b98efa350769cde066a8fc8bc466cdcdd621af9d7a46fe27656dba52f"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"intents\": [\"PRESCRIPTION_RENEWAL\"],\n  \"caller_name\": \"Walter Simmons\",\n  \"patient_name\": \"Walter Simmons\",\n  \"patient_dob\": \"1950-02-14\",\n  \"callback_number\": \"905-555-0188\",\n  \"medications\": [\"Rosuvastatin\", \"Aspirin\"],\n  \"priority\": \"ROUTINE\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 460,
+    "completion_tokens": 382,
+    "total_tokens": 842,
+    "cost": 0.0003667824,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 384,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0003667824,
+      "upstream_inference_prompt_cost": 3.44424e-05,
+      "upstream_inference_completions_cost": 0.00033234
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 280,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "Xiaomi",
+  "response_id": "gen-1795646107-jLGGO0TVT72IvGUtCItS"
+}

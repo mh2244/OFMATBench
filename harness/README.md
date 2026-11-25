@@ -10,6 +10,7 @@ Run everything from the **repository root**.
 | `run.py` | Sends `suites/<suite>/prompt.txt` plus the files in `suites/<suite>/inputs/<case>/` to each model; saves every raw response to `results/raw/`. Never reads `answers/` or `reference/` |
 | `grade.py` | Compares saved responses with `suites/<suite>/answers/`; writes `results/scores.csv`. Rules: `GRADING.md` |
 | `summarize.py` | pass@1 with 95% cluster-bootstrap CIs, pass^k / pass@k, per-case distributions, paired model comparisons, cost → `results/summary/` |
+| `field_scores.py` | Secondary metrics (field-level accuracy, critical patient-matching errors, unparseable rate) → `results/summary/field_scores.md`. Pre-registered in `GRADING.md`; does not change the primary grading |
 | `selftest.py` | Checks the whole pipeline against a fake local model. Costs nothing |
 | `render_chart.py` | Renders EHR-style chart images from the patient roster (used while building cases) |
 
