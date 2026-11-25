@@ -28,16 +28,32 @@ defaults:
   timeout_s: 180
 
 models:
-  # Fill these in. Examples of the format only; check each ID and its input types on the provider's site.
-  - name: model-a
+  # Chosen Nov 24, 2026 from OpenRouter (filters: audio + image input, zero data retention).
+  # Paste each exact model ID from its OpenRouter page in place of TODO.
+  - name: gemini-4-carbon
     provider: openrouter
-    model_id: TODO/model-id
+    model_id: TODO   # Google: Gemini 4 Carbon
     audio: true
     vision: true
-  - name: model-b
-    provider: opencode
-    model_id: TODO-model-id
-    audio: false
+  - name: gemini-4-argon
+    provider: openrouter
+    model_id: TODO   # Google: Gemini 4 Argon
+    audio: true
+    vision: true
+  - name: muse-spark-open
+    provider: openrouter
+    model_id: TODO   # Meta: Muse Spark Open
+    audio: true
+    vision: true
+  - name: mimo-v2-6-pro
+    provider: openrouter
+    model_id: TODO   # Xiaomi: MiMo-V2.6-Pro
+    audio: true
+    vision: true
+  - name: inkling
+    provider: openrouter
+    model_id: TODO   # Thinking Machines: Inkling
+    audio: true
     vision: true
 
 runs_per_case: 15
