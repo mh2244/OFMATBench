@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Mai Anderson   DOB: 1991-07-04   Sex: F
+Health number: 5561 092 384   Version code: TA
+Physician: Dr. Amara Okonkwo
+2026-02-10 Admin: copy of OHIP card on file reads TRAN, THI MAI. Patient uses her married surname (Anderson); OHIP record not yet updated.
+
+ORDER
+2026-12-01 Dr. Okonkwo: Mai needs a urine pregnancy test, CBC and ferritin.

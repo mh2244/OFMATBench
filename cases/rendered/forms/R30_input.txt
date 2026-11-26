@@ -1,0 +1,9 @@
+CHART EXTRACT
+Patient: Desmond Kearney   DOB: 1960-02-14   Sex: M
+Health number: 7730 285 614   Version code: DK
+Physician: Dr. Liam Chen
+Problems: hypertension (amlodipine); seasonal allergies
+2026-11-28 visit: 3 months of getting up at night to urinate and a weak urinary stream. Rectal exam: enlarged prostate with a firm nodule on the right lobe.
+
+ORDER
+2026-12-01 Dr. Chen: PSA, creatinine, urinalysis. He also asked for a vitamin D level - fine, add it.

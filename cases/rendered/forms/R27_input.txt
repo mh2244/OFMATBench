@@ -1,0 +1,10 @@
+CHART EXTRACT
+Patient: Gerald Whitfield   DOB: 1955-08-21   Sex: M
+Health number: 2847 106 539   Version code: RW
+Physician: Dr. Sophie Tremblay
+Problems: prostate cancer, radical prostatectomy 2023; osteopenia (bone density scan 2026-05-14); hypertension
+
+ORDER
+2026-12-01 09:10 Dr. Tremblay: CBC, creatinine, PSA.
+2026-12-01 09:40 Addendum (Dr. Tremblay): add vitamin D and ALT.
+2026-12-01 11:05 Addendum (Dr. Tremblay): cancel the ALT - done at the hospital last week. Keep everything else.
