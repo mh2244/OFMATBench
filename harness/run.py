@@ -154,7 +154,7 @@ def main():
     ap.add_argument("--models", default="all", help="comma-separated model names from models.yaml, or 'all'")
     ap.add_argument("--suites", default="all", help="comma-separated suites, or 'all'")
     ap.add_argument("--cases", default="", help="comma-separated case IDs (optional)")
-    ap.add_argument("--split", default="dev", choices=["dev", "test", "all"])
+    ap.add_argument("--split", default="dev", choices=["dev", "test", "hard", "all"])
     ap.add_argument("--runs", type=int, default=None, help="runs per case (default: runs_per_case in models.yaml)")
     ap.add_argument("--workers", type=int, default=4, help="parallel requests")
     ap.add_argument("--dry-run", action="store_true", help="build requests and report sizes; call nothing")

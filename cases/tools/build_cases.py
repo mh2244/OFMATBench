@@ -115,7 +115,7 @@ def main():
     # ---------- 1 voicemail
     vm = load("voicemail.json")
     VM_PROMPT = open(os.path.join("case_data", "prompts", "voicemail.txt")).read().replace("{INTENTS}", ", ".join(vm["intents"]))
-    md = "# Suite 1: Voicemail understanding - 20 cases\n\nRecordings are in `Voicemail/`. Each script was read verbatim, so the script is the transcript.\nModels receive the audio only.\n\n## Prompt\n\n" + block(VM_PROMPT) + "\n## Cases\n\n"
+    md = f"# Suite 1: Voicemail understanding - {len(vm['cases'])} cases\n\nRecordings are in `Voicemail/`. Each script was read verbatim, so the script is the transcript.\nModels receive the audio only.\n\n## Prompt\n\n" + block(VM_PROMPT) + "\n## Cases\n\n"
     for c in vm["cases"]:
         md += case_md(c, f"Script to record (~{len(c['script'].split())} words):\n\n> {c['script']}\n\n", c["answer"])
         manifest.append(dict(case_id=c["id"], suite="voicemail", title=c["title"], family_id=c["id"],
