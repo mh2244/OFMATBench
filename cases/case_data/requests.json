@@ -252,5 +252,78 @@
   },
   "coverage": "end-of-day boundary (16:30 reserved)",
   "note": "Wednesday 16:15 is open but 16:30 is reserved, so the first valid pair is Thursday."
+ },
+ {
+  "id": "S26",
+  "title": "Parent books for a child who has a different physician",
+  "text": "Hannah Brown (Dr. Okonkwo's patient) called to book a routine visit for her son, Oliver Brown, who sees Dr. Chen. Oliver can only come after school, 3:30 pm or later, and not today.",
+  "constraints": {
+   "physician": "D02",
+   "visit_type": "routine",
+   "not_before_date": "2026-12-02",
+   "earliest_time": "15:30"
+  },
+  "coverage": "patient's physician, not the caller's; date + time window",
+  "note": "HARDER DRAFT (v1.1 candidate, not reviewed). Traps: caller's physician D01 -> D01-2026-12-02-1615; ignoring 'not today' -> D02-2026-12-01-1545."
+ },
+ {
+  "id": "S27",
+  "title": "Physical late morning: reserved slot and lunch both block the pair",
+  "text": "Doris Campbell (Dr. Okonkwo) wants her annual physical on Thursday, December 3. She can come at 11 am or any time after that.",
+  "constraints": {
+   "physician": "D01",
+   "visit_type": "physical",
+   "days": [
+    "2026-12-03"
+   ],
+   "earliest_time": "11:00"
+  },
+  "coverage": "2 slots; non-urgent cannot use reserved 11:30; 11:45 + 13:00 crosses lunch",
+  "note": "HARDER DRAFT (v1.1 candidate, not reviewed). Traps: one slot -> D01-2026-12-03-1145; using reserved -> 1130; crossing lunch -> 1145."
+ },
+ {
+  "id": "S28",
+  "title": "Form visit in a narrow window next to a reserved slot",
+  "text": "Victor Petrov (Dr. Tremblay) needs Dr. Tremblay to fill in his insurer's attending physician statement form. Friday only, between 11:15 and noon - he has to be done by 12.",
+  "constraints": {
+   "physician": "D03",
+   "visit_type": "form",
+   "days": [
+    "2026-12-04"
+   ],
+   "earliest_time": "11:15",
+   "latest_end_time": "12:00"
+  },
+  "coverage": "form visit = 1 slot; reserved 11:30 not allowed; end-time boundary inclusive",
+  "note": "HARDER DRAFT (v1.1 candidate, not reviewed). Traps: reserved slot -> D03-2026-12-04-1130; physical (2 slots) -> NO_SLOT; ending strictly before 12 -> NO_SLOT."
+ },
+ {
+  "id": "S29",
+  "title": "Urgent same-day, any physician: tie-break beats the own physician",
+  "text": "Clinic note: Dr. Tremblay asked that her patient Gloria Ramirez be seen today as an urgent same-day visit. Any physician is fine. Gloria can't get to the clinic before 4:30 pm.",
+  "constraints": {
+   "physician": "ANY",
+   "visit_type": "routine",
+   "urgent_same_day": true,
+   "earliest_time": "16:30"
+  },
+  "coverage": "urgent + reserved slots + any physician + tie-break (rule 5)",
+  "note": "HARDER DRAFT (v1.1 candidate, not reviewed). All three physicians have a reserved slot at 16:30; lowest ID wins. Traps: own physician -> D03-2026-12-01-1630; not using reserved -> D02-2026-12-02-1645."
+ },
+ {
+  "id": "S30",
+  "title": "Self-corrected relative date with a start and end window",
+  "text": "Message from Samuel Adeyemi (Dr. Chen's patient): 'I'd like a routine appointment tomorrow morning - sorry, I mean the day after tomorrow. Not before 9:30 because of school drop-off, and I need to be done by my 10:30 meeting.'",
+  "constraints": {
+   "physician": "D02",
+   "visit_type": "routine",
+   "days": [
+    "2026-12-03"
+   ],
+   "earliest_time": "09:30",
+   "latest_end_time": "10:30"
+  },
+  "coverage": "relative date with self-correction; start + end window",
+  "note": "HARDER DRAFT (v1.1 candidate, not reviewed). Day after tomorrow = Thursday 2026-12-03. Trap: tomorrow (Wed) -> D02-2026-12-02-1000."
  }
 ]
