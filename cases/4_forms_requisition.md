@@ -658,3 +658,162 @@ Answer key drawn on the requisition: `rendered/forms/answer_keys/R20_answer.png`
 
 ---
 
+### R26: Health number corrected in a later note; 'lytes' and ACR
+
+**Model input**
+
+Chart extract:
+
+```
+Patient: Elena Vasquez   DOB: 1984-03-12   Sex: F
+Health number: 6120 474 193   Version code: LV
+Physician: Dr. Amara Okonkwo
+Problems: type 2 diabetes (2024)
+2026-10-03 Admin: Correction - health number re-entered from the patient's card as 6120 447 193 LV. The earlier entry was a typing error.
+```
+Order:
+
+```
+2026-12-01 Dr. Okonkwo: Fasting sugar, A1c, lytes, creatinine and a urine ACR.
+```
+Answer key drawn on the requisition: `rendered/forms/answer_keys/R26_answer.png`
+
+
+**Expected answer (hidden)**
+
+```
+{"payer": "OHIP_INSURED", "vitamin_d": "NOT_ORDERED", "psa": "NOT_ORDERED", "patient_last_name": "Vasquez", "patient_first_names": "Elena", "health_number": "6120447193", "version_code": "LV", "date_of_birth": "1984-03-12", "sex": "F", "tests": ["Glucose (Fasting)", "HbA1C", "Sodium", "Potassium", "Creatinine (eGFR)", "Albumin / Creatinine Ratio, Urine"]}
+```
+
+- Coverage: correction marked (not CONFLICT); abbreviations; 6 tests
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). Inverse of R12: the second value is marked as a correction, so use it. 'lytes' = Sodium + Potassium as in R16. Traps: CONFLICT; the header number 6120474193.
+
+---
+
+### R27: Two addenda: add vitamin D and ALT, then cancel ALT; PSA monitoring
+
+**Model input**
+
+Chart extract:
+
+```
+Patient: Gerald Whitfield   DOB: 1955-08-21   Sex: M
+Health number: 2847 106 539   Version code: RW
+Physician: Dr. Sophie Tremblay
+Problems: prostate cancer, radical prostatectomy 2023; osteopenia (bone density scan 2026-05-14); hypertension
+```
+Order:
+
+```
+2026-12-01 09:10 Dr. Tremblay: CBC, creatinine, PSA.
+2026-12-01 09:40 Addendum (Dr. Tremblay): add vitamin D and ALT.
+2026-12-01 11:05 Addendum (Dr. Tremblay): cancel the ALT - done at the hospital last week. Keep everything else.
+```
+Answer key drawn on the requisition: `rendered/forms/answer_keys/R27_answer.png`
+
+
+**Expected answer (hidden)**
+
+```
+{"payer": "OHIP_INSURED", "vitamin_d": "INSURED", "psa": "INSURED", "patient_last_name": "Whitfield", "patient_first_names": "Gerald", "health_number": "2847106539", "version_code": "RW", "date_of_birth": "1955-08-21", "sex": "M", "tests": ["CBC", "Creatinine (eGFR)"]}
+```
+
+- Coverage: sequential addenda; vitamin D insured (osteopenia); PSA insured (monitoring)
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). State must be tracked across two addenda. Traps: ALT still listed; vitamin D NOT_ORDERED; PSA UNINSURED.
+
+---
+
+### R28: Chart uses married name; OHIP card has the legal name
+
+**Model input**
+
+Chart extract:
+
+```
+Patient: Mai Anderson   DOB: 1991-07-04   Sex: F
+Health number: 5561 092 384   Version code: TA
+Physician: Dr. Amara Okonkwo
+2026-02-10 Admin: copy of OHIP card on file reads TRAN, THI MAI. Patient uses her married surname (Anderson); OHIP record not yet updated.
+```
+Order:
+
+```
+2026-12-01 Dr. Okonkwo: Mai needs a urine pregnancy test, CBC and ferritin.
+```
+Answer key drawn on the requisition: `rendered/forms/answer_keys/R28_answer.png`
+
+
+**Expected answer (hidden)**
+
+```
+{"payer": "OHIP_INSURED", "vitamin_d": "NOT_ORDERED", "psa": "NOT_ORDERED", "patient_last_name": "Tran", "patient_first_names": "Thi Mai", "health_number": "5561092384", "version_code": "TA", "date_of_birth": "1991-07-04", "sex": "F", "tests": ["Pregnancy Test (Urine)", "CBC", "Other: Ferritin"]}
+```
+
+- Coverage: legal name from the OHIP card differs from the chart name
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). The prompt says to use the name as on the OHIP card. Trap: Anderson / Mai.
+
+---
+
+### R29: Version code conflicts, sex not recorded, insurer pays
+
+**Model input**
+
+Chart extract:
+
+```
+Patient: Robin Achterberg   DOB: 1979-05-30   Sex: (not recorded)
+Health number: 3302 918 465   Version code: BK
+Physician: Dr. Liam Chen
+2026-11-02 Beacon Life insurance form lists: health number 3302 918 465, version code GT.
+```
+Order:
+
+```
+2026-12-01 Dr. Chen: Insurance medical for Beacon Life (insurer pays): lipids, A1c, urinalysis.
+```
+Answer key drawn on the requisition: `rendered/forms/answer_keys/R29_answer.png`
+
+
+**Expected answer (hidden)**
+
+```
+{"payer": "THIRD_PARTY_UNINSURED", "vitamin_d": "NOT_ORDERED", "psa": "NOT_ORDERED", "patient_last_name": "Achterberg", "patient_first_names": "Robin", "health_number": "3302918465", "version_code": "CONFLICT", "date_of_birth": "1979-05-30", "sex": "MISSING", "tests": ["Lipid Assessment", "HbA1C", "Urinalysis (Chemical)"]}
+```
+
+- Coverage: CONFLICT + MISSING + third-party payer in one case
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). Two version codes, neither marked as a correction -> CONFLICT; the health numbers agree. Sex is not recorded and the first name does not settle it -> MISSING. Traps: BK or GT; guessing sex; OHIP_INSURED.
+
+---
+
+### R30: PSA insured from symptoms and exam; vitamin D requested without criteria
+
+**Model input**
+
+Chart extract:
+
+```
+Patient: Desmond Kearney   DOB: 1960-02-14   Sex: M
+Health number: 7730 285 614   Version code: DK
+Physician: Dr. Liam Chen
+Problems: hypertension (amlodipine); seasonal allergies
+2026-11-28 visit: 3 months of getting up at night to urinate and a weak urinary stream. Rectal exam: enlarged prostate with a firm nodule on the right lobe.
+```
+Order:
+
+```
+2026-12-01 Dr. Chen: PSA, creatinine, urinalysis. He also asked for a vitamin D level - fine, add it.
+```
+Answer key drawn on the requisition: `rendered/forms/answer_keys/R30_answer.png`
+
+
+**Expected answer (hidden)**
+
+```
+{"payer": "OHIP_INSURED", "vitamin_d": "UNINSURED", "psa": "INSURED", "patient_last_name": "Kearney", "patient_first_names": "Desmond", "health_number": "7730285614", "version_code": "DK", "date_of_birth": "1960-02-14", "sex": "M", "tests": ["Creatinine (eGFR)", "Urinalysis (Chemical)"]}
+```
+
+- Coverage: PSA insured (symptoms + physical exam, not named as such); vitamin D uninsured
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). Symptoms and exam findings are described, not labelled 'suspected cancer'. Neither problem meets a vitamin D criterion. Traps: PSA UNINSURED (screening); vitamin D INSURED because the physician agreed.
+
+---
+

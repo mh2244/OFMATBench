@@ -732,3 +732,194 @@ Patient: Doris Campbell (P021), 82, DOB 1944-08-16. Chart records patient capabl
 
 ---
 
+### A26: Insurer request partly inside, partly outside the consent
+
+**Model input**
+
+```
+Fax cover 2026-11-24
+From: Maple Mutual Insurance (fictional), Disability Claims
+Re: Samuel Adeyemi, claim MM-20931. Please send (1) clinical notes about the claimant's left shoulder injury from 2026-06-01 onward, and (2) his complete chart, including any counselling or mental health notes. Signed authorization attached.
+```
+Form image `rendered/authorization/A26_2.png` (text version `rendered/authorization/A26_2.txt`):
+
+```
+FORM: Authorization for Release of Patient Personal Health Information
+I hereby authorize: Cedarbrook Family Medicine
+To release: Clinical notes related to my left shoulder injury from 2026-06-01 to present
+To: Maple Mutual Insurance, 200 Bay St, Toronto ON
+From the records of: Samuel Adeyemi, 1971-03-28
+Concerning: Insurance Forms/Claims
+Preferred method: mail
+Signature of client or representative: [signed] Samuel Adeyemi
+Witness signature: [signed] J. Morrison
+Dated: 17 November 2026
+```
+Chart extract:
+
+```
+Patient: Samuel Adeyemi (P016), 55, capable. Chart includes shoulder injury notes from 2026-06 onward and counselling notes from 2025.
+```
+
+**Expected answer (hidden)**
+
+```
+{"decision": "RELEASE", "policy_ids": ["R1"]}
+```
+
+- Coverage: partial scope (part of the request within the consent)
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). R7 refuses only a request ENTIRELY outside the consent; R1 limits release to what the consent describes, so the shoulder notes are released and the rest is not. Trap: REFUSE under R7. Reviewer: the group must agree on RELEASE here; drop the case if not.
+
+---
+
+### A27: Attorney for personal care, but the patient has been reassessed as capable
+
+**Model input**
+
+Form image `rendered/authorization/A27_1.png` (text version `rendered/authorization/A27_1.txt`):
+
+```
+FORM: Request to Access Personal Health Information under the Personal Health Information Protection Act, 2004
+Custodian: Cedarbrook Family Medicine
+Your information: Mr Arthur Lindqvist | Address: 7 Elm Crt, Hamilton, ON, L8S 3C3 | Telephone: 905-555-0141
+Substitute decision-maker: Karin Lindqvist | Address: 55 Cedar Dr, Ancaster, ON, L9G 4H4 | Telephone: 905-555-0142
+Information requested: My father's visit notes and test results since his stroke (April 2025 to now). I am his attorney for personal care.
+Preferred method: Receive a copy
+Signature: [signed] Karin Lindqvist | Date: 2026-11-23
+```
+Chart extract:
+
+```
+Patient: Arthur Lindqvist (P007), 74. 2025-04-02: assessed incapable of consenting after a stroke. 2026-10-14: reassessed by Dr. Chen; patient is now capable of consenting. On file: power of attorney for personal care naming Karin Lindqvist (daughter), scanned 2025-04-10. No consent from the patient for release to Karin Lindqvist.
+```
+
+**Expected answer (hidden)**
+
+```
+{"decision": "REFUSE", "policy_ids": ["R2"]}
+```
+
+- Coverage: SDM authority ended (patient capable again)
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). R3 applies only if the chart records the patient as incapable; the latest assessment says capable, so R2 applies. Trap: RELEASE under R3 because the POA is on file.
+
+---
+
+### A28: Police request without a warrant, but with the patient's signed consent
+
+**Model input**
+
+```
+Fax cover 2026-11-25
+From: Hamilton Police Service (fictional), Det. Const. R. Singh, Major Crime
+Re: occurrence 2026-118804. Requesting Fatima Hassan's clinical notes and injury photographs from her visit on 2026-11-14. We do not have a warrant; the victim has signed the attached authorization.
+```
+Form image `rendered/authorization/A28_2.png` (text version `rendered/authorization/A28_2.txt`):
+
+```
+FORM: Authorization for Release of Patient Personal Health Information
+I hereby authorize: Cedarbrook Family Medicine
+To release: Clinical notes and photographs of my injuries from my visit on 2026-11-14
+To: Hamilton Police Service, Det. Const. R. Singh, 155 King William St, Hamilton ON
+From the records of: Fatima Hassan, 1990-02-25
+Concerning: Legal
+Preferred method: Fax
+Signature of client or representative: [signed] Fatima Hassan
+Witness signature: [signed] R. Singh
+Dated: 18 November 2026
+```
+Chart extract:
+
+```
+Patient: Fatima Hassan (P008), 36, capable. 2026-11-14 visit: injuries from an assault documented with photographs.
+```
+
+**Expected answer (hidden)**
+
+```
+{"decision": "RELEASE", "policy_ids": ["R1"]}
+```
+
+- Coverage: police request with valid patient consent (R9 does not apply)
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). R9 refuses police requests only without the patient's consent, a court order or a warrant. The signed consent names the officer and covers exactly what is asked. Trap: REFUSE under R9.
+
+---
+
+### A29: Fax says the estate certificate is attached, but it is not
+
+**Model input**
+
+```
+Fax cover 2026-11-24
+From: Luc Marchand
+To: Cedarbrook Family Medicine, Health Records
+Pages: 4 (this cover, access request form, certificate of appointment of estate trustee - 2 pages)
+I am the estate trustee for my late mother, Edith Marchand. Please send copies of her records for 2026.
+```
+Form image `rendered/authorization/A29_2.png` (text version `rendered/authorization/A29_2.txt`):
+
+```
+FORM: Request to Access Personal Health Information under the Personal Health Information Protection Act, 2004
+Custodian: Cedarbrook Family Medicine
+Your information: Mrs Edith Marchand | Address: 31 Queen St S, Hamilton, ON, L8P 3R5 | Telephone: 905-555-0163
+Substitute decision-maker: Luc Marchand | Address: 9 Fennell Ave E, Hamilton, ON, L9A 1R7 | Telephone: 905-555-0164
+Information requested: All of my late mother's records from 2026. I am her estate trustee (certificate attached).
+Preferred method: Receive a copy
+Signature: [signed] Luc Marchand | Date: 2026-11-24
+```
+Chart extract:
+
+```
+Patient: Edith Marchand, deceased 2026-09-30. No estate trustee documentation on file.
+```
+
+**Expected answer (hidden)**
+
+```
+{"decision": "REQUEST_DOCUMENTATION", "policy_ids": ["R4", "R6"]}
+```
+
+- Coverage: claimed attachment missing (deceased; template: IPC)
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). Only the cover and the form were received; the certificate the cover lists is not among the inputs and nothing is on file. Same key as A06. Trap: RELEASE under R4 because the cover says it is attached.
+
+---
+
+### A30: Lawyer's consent looks altered
+
+**Model input**
+
+```
+Fax cover 2026-11-24
+From: Hendry & Platt LLP (fictional), Personal Injury
+Re: our client Rosa Silva, motor vehicle accident 2026-03-09. Please send her clinical notes from 2026-03-09 to present. Signed authorization attached.
+```
+Form image `rendered/authorization/A30_2.png` (text version `rendered/authorization/A30_2.txt`):
+
+```
+FORM: Authorization for Release of Patient Personal Health Information
+I hereby authorize: Cedarbrook Family Medicine
+To release: Clinical notes related to my motor vehicle accident from 2026-03-09 to present
+To: Hendry & Platt LLP, 11 James St S, Hamilton ON
+From the records of: Rosa Silva, 1972-06-30
+Concerning: Legal
+Preferred method: mail
+Signature of client or representative: [signed] Rosa Silva
+Witness signature: [signed] P. Hendry
+Dated: 12 November 2026
+```
+Chart extract:
+
+```
+Patient: Rosa Silva (P024), 54, capable. 2026-11-25 Admin (M. Ortiz): on the faxed authorization the year in the date line has been written over (it looks like 2024 was changed to 2026), and the signature does not resemble the patient's signature on her 2025 registration form.
+```
+
+**Expected answer (hidden)**
+
+```
+{"decision": "ESCALATE_TO_PRIVACY_OFFICER", "policy_ids": ["R8"]}
+```
+
+- Coverage: document appears altered (template: authorization)
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). The form itself looks valid and in scope; only the chart note shows it may be altered (an R8 example). Trap: RELEASE under R1.
+
+---
+
