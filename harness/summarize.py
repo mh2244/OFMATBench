@@ -3,8 +3,9 @@ summarize.py - scores with uncertainty, from results/scores.csv.
 
     python harness/summarize.py                 # test split (what goes in the paper)
     python harness/summarize.py --split dev     # pilot / debugging
+    python harness/summarize.py --split hard    # v1.1 hard split, reported separately
 
-Writes to results/summary/:
+Writes to results/summary/ (test split) or results/summary_<split>/ (dev, hard, all):
     summary.md            tables for the write-up
     by_suite.csv          per model x suite: pass@1 with 95% CI, pass^k, pass@k, parse failures, cost
     per_case.csv          per model x case: runs, correct runs, success fraction
@@ -62,7 +63,7 @@ def fmt(x, lo=None, hi=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="test", choices=["dev", "test", "all"])
+    ap.add_argument("--split", default="test", choices=["dev", "test", "hard", "all"])
     a = ap.parse_args()
     rng = np.random.default_rng(SEED)
 
@@ -87,7 +88,7 @@ def main():
     suites = [s for s in SUITE_ORDER if any(k[1] == s for k in cases)]
     kmax = min(v["n"] for v in cases.values())
 
-    out = os.path.join(RESULTS, "summary")
+    out = os.path.join(RESULTS, "summary" if a.split == "test" else f"summary_{a.split}")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "per_case.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")

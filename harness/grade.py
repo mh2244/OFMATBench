@@ -162,7 +162,7 @@ def main():
     meta = {r["case_id"]: r for r in load_manifest()}
     answers = {}
     rows = []
-    for path in sorted(glob.glob(os.path.join(RAW, "*", "*", "*", "run_*.json"))):
+    for path in sorted(glob.glob(os.path.join(RAW, "*", "*", "*", "run_[0-9][0-9].json"))):
         with open(path, encoding="utf-8") as fh:
             rec = json.load(fh)
         suite, cid = rec["suite"], rec["case_id"]

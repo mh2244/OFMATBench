@@ -4,11 +4,12 @@ or the primary metric (a case is correct only if every field matches).
 
     python harness/field_scores.py                 # test split (what goes in the paper)
     python harness/field_scores.py --split dev     # pilot / debugging
+    python harness/field_scores.py --split hard    # v1.1 hard split, reported separately
 
 Reads results/raw/**/run_NN.json and suites/<suite>/answers/<case>.json, using the same JSON
 extraction and field normalization as grade.py (imported from it, so the rules cannot drift apart).
 
-Writes to results/summary/:
+Writes to results/summary/ (test split) or results/summary_<split>/ (dev, hard, all):
     field_scores.md            tables for the write-up
     field_accuracy.csv         per model x suite: field-level accuracy with 95% CI, unparseable rate
     field_accuracy_by_field.csv  per model x suite x field: share of responses with that field correct
@@ -79,7 +80,7 @@ def pct(x):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="test", choices=["dev", "test", "all"])
+    ap.add_argument("--split", default="test", choices=["dev", "test", "hard", "all"])
     args = ap.parse_args()
 
     meta = {r["case_id"]: r for r in load_manifest()}
@@ -93,7 +94,7 @@ def main():
     critical = defaultdict(lambda: [0, 0])                    # model -> [critical, documents responses]
     critical_rows = []
 
-    for path in sorted(glob.glob(os.path.join(RAW, "*", "*", "*", "run_*.json"))):
+    for path in sorted(glob.glob(os.path.join(RAW, "*", "*", "*", "run_[0-9][0-9].json"))):
         with open(path, encoding="utf-8") as fh:
             rec = json.load(fh)
         suite, cid, model = rec["suite"], rec["case_id"], rec["model"]
@@ -125,7 +126,7 @@ def main():
         raise SystemExit(f"no graded responses for split '{args.split}'. Run run.py first.")
 
     rng = np.random.default_rng(SEED)
-    out_dir = os.path.join(RESULTS, "summary")
+    out_dir = os.path.join(RESULTS, "summary" if args.split == "test" else f"summary_{args.split}")
     os.makedirs(out_dir, exist_ok=True)
     order = lambda k: (k[0], SUITE_ORDER.index(k[1]) if k[1] in SUITE_ORDER else 99)  # noqa: E731
 

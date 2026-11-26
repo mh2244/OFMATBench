@@ -1,0 +1,80 @@
+{
+  "V21": {
+    "source": "V21.mp3",
+    "clean_seconds": 46.5,
+    "output": "V21.wav"
+  },
+  "V22": {
+    "source": "V22.mp3",
+    "clean_seconds": 40.04,
+    "output": "V22.wav"
+  },
+  "V23": {
+    "source": "V23.mp3",
+    "clean_seconds": 48.46,
+    "phone_line": "300-3400 Hz band-pass, 8 kHz",
+    "output": "V23.wav"
+  },
+  "V24": {
+    "source": "V24.mp3",
+    "clean_seconds": 41.25,
+    "phone_line": "300-3400 Hz band-pass, 8 kHz",
+    "output": "V24.wav"
+  },
+  "V25": {
+    "source": "V25.mp3",
+    "clean_seconds": 31.4,
+    "noise": {
+      "file": "tv.mp3",
+      "start_seconds": 6.48
+    },
+    "snr_db": 15,
+    "output": "V25.wav"
+  },
+  "V26": {
+    "source": "V26.mp3",
+    "clean_seconds": 30.38,
+    "noise": {
+      "file": "street.mp3",
+      "start_seconds": 78.93
+    },
+    "snr_db": 5,
+    "output": "V26.wav"
+  },
+  "V27": {
+    "source": "V27.mp3",
+    "clean_seconds": 42.5,
+    "noise": {
+      "file": "restaurant.mp3",
+      "start_seconds": 16.63
+    },
+    "snr_db": 5,
+    "output": "V27.wav"
+  },
+  "V28": {
+    "source": "V28.mp3",
+    "clean_seconds": 26.45,
+    "noise": {
+      "file": "street.mp3",
+      "start_seconds": 2.12
+    },
+    "snr_db": 3,
+    "output": "V28.wav"
+  },
+  "V29": {
+    "source": "V29.mp3",
+    "clean_seconds": 24.83,
+    "noise": {
+      "file": "tv.mp3",
+      "start_seconds": 86.68
+    },
+    "snr_db": 10,
+    "phone_line": "300-3400 Hz band-pass, 8 kHz",
+    "output": "V29.wav"
+  },
+  "V30": {
+    "source": "V30.mp3",
+    "clean_seconds": 19.11,
+    "output": "V30.wav"
+  }
+}
