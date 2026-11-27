@@ -1,5 +1,7 @@
 # OFMATBench
 
+[![checks](https://github.com/mh2244/OFMATBench/actions/workflows/checks.yml/badge.svg)](https://github.com/mh2244/OFMATBench/actions/workflows/checks.yml)
+
 **Ontario Family Medicine Administrative Tasks Benchmark**
 
 OFMATBench tests whether AI models can handle front-desk and administrative work in an Ontario
@@ -70,7 +72,8 @@ python harness/reproduce.py              # add --website to also render the site
 `reproduce.py` regenerates every result table and figure from the saved responses in `results/raw/`:
 grading, summaries with uncertainty, secondary metrics, and the analyses added after the results
 (`harness/POSTHOC.md`). It makes no model calls and needs no API key. All steps use fixed seeds; at the end it
-reports whether any data file differs from the saved version.
+reports whether any data file differs from the saved version. The same check runs on GitHub for every push
+and pull request (`.github/workflows/checks.yml`), together with the self-test and the code-style check.
 
 ## Code style
 

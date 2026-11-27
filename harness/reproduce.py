@@ -3,6 +3,7 @@ reproduce.py - regenerate every result table and figure from the saved model res
 
     python harness/reproduce.py              # grading, summaries, secondary metrics, added analyses
     python harness/reproduce.py --website    # the same, then render the website (needs Quarto and R)
+    python harness/reproduce.py --check      # fail (exit 1) if any data file differs; used by CI
 
 Makes no model calls and needs no API key: everything is computed from results/raw/ and the answer keys
 in suites/. All steps use fixed seeds, so a rerun gives the same numbers. At the end the script lists
@@ -65,6 +66,7 @@ def run(cmd):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--website", action="store_true", help="also render the website with Quarto")
+    ap.add_argument("--check", action="store_true", help="exit with status 1 if any data file changed")
     a = ap.parse_args()
 
     if not os.path.isdir(RAW):
@@ -100,6 +102,8 @@ def main():
             f"{len(figures)} figures were redrawn with different bytes; this is expected when the "
             "matplotlib version differs, and the numbers behind them are in the data files above."
         )
+    if a.check and (data or removed):
+        sys.exit("reproduce check failed: data files differ from the saved versions")
 
 
 if __name__ == "__main__":
