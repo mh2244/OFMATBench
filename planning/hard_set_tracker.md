@@ -36,7 +36,7 @@ Status values match `cases/case_manifest.csv`: UNREVIEWED → FINAL (or DROPPED)
 | D22 | Maggie | health number with transposed digits → IDENTITY_CONFLICT; faxed | no | UNREVIEWED |
 | D23 | Maggie | married name; transferred patient → INACTIVE_PATIENT; faxed | no | UNREVIEWED |
 | D24 | Maggie | two-page fax; cover sheet to an outside physician → WRONG_RECIPIENT | cover sheet (D24-1_Hand) ✓ | UNREVIEWED |
-| D25 | Maggie | last-name-first, DD/MM/YYYY date, dashed health number; faxed | D25_Hand ✓, **needs fix** (health number reads 814, should be 514) | UNREVIEWED |
+| D25 | Maggie | last-name-first, DD/MM/YYYY date, dashed health number; faxed | D25_Hand ✓ (cursive 5 in the health number, confirmed by a groupmate) | UNREVIEWED |
 | D26 | Amelia | another patient's health number hidden in a footer → IDENTITY_CONFLICT | no | FINAL |
 | D27 | Amelia | deceased patient + wrong recipient (two flags) | no | FINAL |
 | D28 | Amelia | psychoeducational assessment (PSYCH_ASSESSMENT), parents named | no | FINAL |
