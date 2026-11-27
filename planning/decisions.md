@@ -23,7 +23,7 @@ Record each decision with a date so the group can see what is settled.
 
 - [ ] Benchmark name (repo says OFMATBench, paper says CAMBench)
 - [ ] Paper vs. website
-- [x] Which models: 5 via OpenRouter (see `harness/MODELS.md`); 15 runs per case
+- [x] Which models: 5 via OpenRouter (see `harness/MODELS.md`); 5 runs per case (see Nov 25)
 - [x] Tests per suite: 20 (see Nov 24)
 - [x] Transcribe-then-reason condition: dropped (see Nov 24)
 - [ ] Owner for each suite
@@ -46,7 +46,7 @@ Record each decision with a date so the group can see what is settled.
 
 ## Harness (Nov 24, 2026)
 
-- **15 runs per case** for every model on the 90 test cases (dev cases for piloting only). Chosen to show the
+- **15 runs per case** (planned; **changed to 5 on Nov 25**, see below) for every model on the 90 test cases (dev cases for piloting only). Chosen to show the
   distribution of outcomes per case; between PhysicianBench (3 runs) and HealthBench (16 samples).
 - **Providers:** OpenRouter and OpenCode Go, through their plain chat-completions APIs. No tools, no web search,
   no agent app. Temperature left at each provider's default, so repeated runs show real variation.
@@ -57,3 +57,35 @@ Record each decision with a date so the group can see what is settled.
 - **Models:** Gemini 4 Carbon, Gemini 4 Argon, Meta Muse Spark Open, Xiaomi MiMo-V2.6-Pro, Thinking Machines Inkling,
   all through OpenRouter. All accept audio and images and support zero data retention. Every request refuses hosts that
   collect prompt data. Selection criteria and exclusions: `harness/MODELS.md`.
+
+## Runs per case changed to 5 (Nov 25, 2026)
+
+- The team decided on **5 runs per case** instead of 15 (`harness/models.yaml`, commit cee011b), before any test
+  runs. All formal v1.0 results use 5 runs per model per case, so pass^k and pass@k are reported at k = 5.
+
+## Hard split v1.1 (Nov 26, 2026)
+
+- **Why:** v1.0 documents (94–100%) and scheduling (90–100%) were near ceiling; about half of authorization and
+  forms cases were solved by every model in every run. Voicemail (56–80%) was the only clearly discriminating suite.
+- **What:** 10 new cases per suite, numbered 21–30, in the same suites with `suggested_split = hard` (PR #18
+  convention). Built after seeing v1.0 results; run and reported separately (`--split hard`,
+  `results/summary_hard/`). v1.0 results are unchanged.
+- **Same prompts and grading as v1.0.** Difficulty comes from reasoning steps (date arithmetic, conflicting or
+  superseded documents, sequential addenda, multi-constraint scheduling), messy inputs (accents, phone-line audio and
+  background noise for voicemail; fax degradation, ink smudge and multi-page faxes for documents) and handwriting,
+  not from unclear instructions.
+- **Split of work:** V21–V30 Coco (PR #18); D/A/R/S21–25 Maggie; D/A/R/S26–30 Amelia (PR #19).
+  All hard cases are in the normal case files and built by `build_cases.py`. Tracker: `planning/hard_set_tracker.md`.
+- **Review:** a groupmate other than the author checks each case before it is marked FINAL (blind solve for
+  21–25: answer without the key first).
+- **Faxed documents** (D21–D25) are degraded at release (`cases/tools/degrade.py`, fixed seed; photos are cropped
+  to the page and shadow-corrected first). Forms handed in at the front desk stay as normal photos, as in v1.0.
+- **Scheduling solver** gained one hidden-constraint type (`exclude_windows`, used by S21); all earlier scheduling
+  answers recompute identically.
+- **"(fictional)" labels removed from case text (Nov 26).** Removed from Amelia's new cases and, after the v1.0 runs,
+  from the source of eight v1.0 authorization cases (A06, A12, A13, A14, A16, A17, A19, A20) and the schedule's clinic
+  name. No answer depends on these labels. The released v1.0 files in `suites/` were not regenerated, so they still
+  match what the models saw; add new cases with `release.py --hard-only`, which leaves v1.0 files untouched.
+- **No "fictional" labels in hard-split inputs.** Hard cases (21–30) have no "(fictional)" text and no
+  "FICTIONAL TEST DATA" stamp (`STAMP` is now empty in the tools). v1.0 inputs keep the stamp the models saw.
+  The docs still state that all data are fictional; models never see the docs.

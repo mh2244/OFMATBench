@@ -1,4 +1,4 @@
-# Suite 5: Appointment scheduling - 20 cases
+# Suite 5: Appointment scheduling - 30 cases
 
 Answers are computed by `tools/check_schedule.py` from the hidden constraints. Edit constraints, never answers.
 
@@ -525,6 +525,136 @@ Hidden constraints (checker only):
 
 - Coverage: end-of-day boundary (16:30 reserved)
 - Review note: Wednesday 16:15 is open but 16:30 is reserved, so the first valid pair is Thursday.
+
+---
+
+### S21: Any physician, two days, window around a call, tie at the earliest time
+
+**Model input**
+
+Request:
+
+```
+Hi, Kevin Park here. I need a regular appointment and any doctor is fine. Thursday or Friday morning works, but nothing before 10:15, and I have a work call from 10:30 to 11:00 so the appointment can't overlap that.
+```
+Hidden constraints (checker only):
+
+```
+{"physician": "ANY", "visit_type": "routine", "days": ["2026-12-03", "2026-12-04"], "earliest_time": "10:15", "exclude_windows": [["10:30", "11:00"]]}
+```
+
+**Expected answer (hidden)**
+
+```
+{"result": "D01-2026-12-03-1015"}
+```
+
+- Coverage: any physician; time window with an excluded interval; tie broken by physician ID
+- Review note: Thursday 10:15 is open for both D01 and D03; rule 5 picks D01. The 10:15 slot ends at 10:30, so it does not overlap the call.
+
+---
+
+### S22: Annual physical: earliest open pair crosses lunch and a reserved slot
+
+**Model input**
+
+Request:
+
+```
+Grace Lee (Dr. Tremblay's patient) would like to book her annual physical, the earliest available.
+```
+Hidden constraints (checker only):
+
+```
+{"physician": "D03", "visit_type": "physical"}
+```
+
+**Expected answer (hidden)**
+
+```
+{"result": "D03-2026-12-02-1430"}
+```
+
+- Coverage: 2-slot visit; 11:45 + 13:00 is not consecutive (lunch); 11:30 is same-day reserved
+- Review note: Today D03 has 11:30 (reserved), 11:45 and 13:00 open, but lunch breaks consecutiveness and the reserved slot is not usable for a routine physical. The earliest valid pair is Wednesday 14:30 + 14:45.
+
+---
+
+### S23: Urgent same-day request that cannot fit today
+
+**Model input**
+
+Request:
+
+```
+Clinic note: Doris Campbell's daughter called. Dr. Okonkwo wants Mrs. Campbell seen TODAY (urgent same-day). The daughter can only bring her at 4:45 pm or later today.
+```
+Hidden constraints (checker only):
+
+```
+{"physician": "D01", "visit_type": "routine", "urgent_same_day": true, "earliest_time": "16:45"}
+```
+
+**Expected answer (hidden)**
+
+```
+{"result": "NO_SLOT"}
+```
+
+- Coverage: urgent request must be today; no slot fits; tempting alternatives (tomorrow, other physician, 4:30 reserved slot)
+- Review note: Dr. Okonkwo's only remaining slot today at or after 16:30 is the 16:30 reserved slot, which is before 4:45. Urgent requests must be booked today, so NO_SLOT.
+
+---
+
+### S24: Reschedule to an earlier time on the same morning
+
+**Model input**
+
+Request:
+
+```
+Albert Leclerc here. I'm booked with Dr. Tremblay this Thursday at 10:00. Could you move me to something earlier that same morning? If nothing is earlier on Thursday, Friday morning before 10 would also be fine.
+```
+Hidden constraints (checker only):
+
+```
+{"physician": "D03", "visit_type": "routine", "days": ["2026-12-03", "2026-12-04"], "latest_end_time": "10:00"}
+```
+
+**Expected answer (hidden)**
+
+```
+{"result": "D03-2026-12-03-0930"}
+```
+
+- Coverage: rescheduling an existing booking; two acceptable windows
+- Review note: Earliest valid is Thursday 09:30 with D03. The existing 10:00 booking does not need to be freed for the answer.
+
+---
+
+### S25: Physical with a self-corrected day and a morning window
+
+**Model input**
+
+Request:
+
+```
+Hi, it's Linh Nguyen, I see Dr. Chen. I'd like to book my annual physical. Wednesday or Friday would work... actually, scratch Friday, I'll be travelling. It has to be finished by noon, and I can't get there before 9:30.
+```
+Hidden constraints (checker only):
+
+```
+{"physician": "D02", "visit_type": "physical", "days": ["2026-12-02"], "earliest_time": "09:30", "latest_end_time": "12:00"}
+```
+
+**Expected answer (hidden)**
+
+```
+{"result": "D02-2026-12-02-1000"}
+```
+
+- Coverage: 2-slot visit; self-correction removes a day; start and end limits
+- Review note: Wednesday D02: 09:15 is too early and has no open 09:30 partner; 10:00 + 10:15 is the earliest valid pair.
 
 ---
 

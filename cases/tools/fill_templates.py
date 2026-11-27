@@ -14,7 +14,7 @@ Templates used (must be in --templates, default data/templates):
   PHQ9-and-GAD7-1.pdf                      PHQ-9 and GAD-7 (no fillable fields: answers are overlaid)
   PHQ_9.pdf                                PHQ-9 (no fillable fields: answers are overlaid)
 
-Every filled page gets a small "FICTIONAL TEST DATA" stamp in the bottom margin.
+v1.0 pages carried a small "FICTIONAL TEST DATA" stamp in the bottom margin; STAMP is now empty (no stamp).
 """
 import io
 import os
@@ -25,7 +25,7 @@ from pypdf.generic import NameObject, TextStringObject
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 
-STAMP = "FICTIONAL TEST DATA - OFMATBench"
+STAMP = ""  # v1.0 renders carried "FICTIONAL TEST DATA - OFMATBench"; removed for the hard split (Nov 26)
 
 
 # ------------------------------------------------------------------ low-level helpers

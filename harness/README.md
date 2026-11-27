@@ -36,7 +36,7 @@ python harness/run.py --dry-run --split all            # how many calls, request
 python harness/run.py --split dev --runs 1             # pilot: the 10 dev cases, once per model
 python harness/grade.py && python harness/summarize.py --split dev
 python harness/run.py --split all --runs 1             # one run of every case (100 cases) per model
-python harness/run.py --split test                     # formal runs: runs_per_case (15) from models.yaml
+python harness/run.py --split test                     # formal runs: runs_per_case (5) from models.yaml
 python harness/grade.py && python harness/summarize.py # results on the 90 test cases
 python harness/run.py --split hard                     # v1.1 hard split only (v1.0 results are kept)
 python harness/grade.py && python harness/summarize.py --split hard && python harness/field_scores.py --split hard

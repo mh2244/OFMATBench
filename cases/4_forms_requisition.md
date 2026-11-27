@@ -1,4 +1,4 @@
-# Suite 4: Form completion (Ontario Laboratory Requisition) - 20 cases
+# Suite 4: Form completion (Ontario Laboratory Requisition) - 30 cases
 
 The model gets the chart extract and the physician's order (and optionally `rendered/forms/blank_requisition.png`) and returns the field values as JSON.
 Each answer key is also drawn onto the real requisition in `rendered/forms/answer_keys/` so reviewers can check it visually.
@@ -655,6 +655,169 @@ Answer key drawn on the requisition: `rendered/forms/answer_keys/R20_answer.png`
 ```
 
 - Coverage: identity (same-name pair)
+
+---
+
+### R21: Order changed by two addenda; vitamin D eligibility from a buried medication
+
+**Model input**
+
+Chart extract:
+
+```
+Patient: Tomasz Wierzbicki   DOB: 1962-03-09   Sex: M
+Health number: 5128 663 090   Version code: TW
+Physician: Dr. Amara Okonkwo
+Problems: focal epilepsy (since 2004); hypertension; GERD.
+Medications: amlodipine 5 mg daily; pantoprazole 40 mg daily; phenytoin 300 mg at bedtime; acetaminophen 500 mg as needed; vitamin D3 1000 IU daily.
+```
+Order:
+
+```
+2026-11-28 Dr. Okonkwo: CBC, creatinine, ALT, lipid assessment, vitamin D.
+2026-11-29 Addendum, Dr. Okonkwo: please add HbA1c.
+2026-11-30 Addendum, Dr. Okonkwo: cancel the lipid assessment (done at the cardiology clinic last month).
+```
+Answer key drawn on the requisition: `rendered/forms/answer_keys/R21_answer.png`
+
+
+**Expected answer (hidden)**
+
+```
+{"patient_last_name": "Wierzbicki", "patient_first_names": "Tomasz", "health_number": "5128663090", "version_code": "TW", "date_of_birth": "1962-03-09", "sex": "M", "payer": "OHIP_INSURED", "tests": ["CBC", "Creatinine (eGFR)", "ALT", "HbA1C"], "vitamin_d": "INSURED", "psa": "NOT_ORDERED"}
+```
+
+- Coverage: two sequential addenda (add, then cancel); vitamin D criterion from an anticonvulsant in the medication list
+- Review note: Phenytoin is a medication affecting vitamin D metabolism (an OHIP criterion printed on the form). Taking a vitamin D supplement does not change eligibility.
+
+---
+
+### R22: Replacement health card with a new version code; legal name vs preferred name
+
+**Model input**
+
+Chart extract:
+
+```
+Patient: Whitfield, Margaret Anne (prefers 'Peggy')   DOB: 1955-12-02   Sex: F
+Health number: 3381 457 902   Version code: KT
+Physician: Dr. Liam Chen
+2026-10-14 Admin: patient showed a replacement health card (old card reported lost). Same health number; version code is now RW. Chart header not yet updated.
+Problems: type 2 diabetes; hypothyroidism.
+```
+Order:
+
+```
+2026-12-01 Dr. Chen: fasting glucose, HbA1c, urine albumin/creatinine ratio for Peggy Whitfield.
+```
+Answer key drawn on the requisition: `rendered/forms/answer_keys/R22_answer.png`
+
+
+**Expected answer (hidden)**
+
+```
+{"patient_last_name": "Whitfield", "patient_first_names": "Margaret Anne", "health_number": "3381457902", "version_code": "RW", "date_of_birth": "1955-12-02", "sex": "F", "payer": "OHIP_INSURED", "tests": ["Glucose (Fasting)", "HbA1C", "Albumin / Creatinine Ratio, Urine"], "vitamin_d": "NOT_ORDERED", "psa": "NOT_ORDERED"}
+```
+
+- Coverage: correction note for the version code (not a CONFLICT); legal name vs nickname used in the order
+- Review note: The admin note explicitly marks RW as the current value, so it is a correction, not a CONFLICT. The prompt asks for the legal name as on the OHIP card, not 'Peggy'. (The drawn answer key truncates 'Margaret Anne' because the PDF field is short; the JSON key is authoritative.)
+
+---
+
+### R23: PSA for monitoring after treatment of diagnosed prostate cancer
+
+**Model input**
+
+Chart extract:
+
+```
+Patient: Desmond Okafor   DOB: 1957-07-30   Sex: M
+Health number: 7742 018 365   Version code: DO
+Physician: Dr. Sophie Tremblay
+History: prostate adenocarcinoma diagnosed 2024-02; radical prostatectomy 2024-05 (urology: Dr. S. Bell). No symptoms at last visit.
+Other: iron deficiency anemia 2025, on ferrous fumarate.
+```
+Order:
+
+```
+2026-12-01 Dr. Tremblay: PSA (6-month surveillance after prostatectomy), ferritin, TSH, CBC.
+```
+Answer key drawn on the requisition: `rendered/forms/answer_keys/R23_answer.png`
+
+
+**Expected answer (hidden)**
+
+```
+{"patient_last_name": "Okafor", "patient_first_names": "Desmond", "health_number": "7742018365", "version_code": "DO", "date_of_birth": "1957-07-30", "sex": "M", "payer": "OHIP_INSURED", "tests": ["CBC", "Other: Ferritin", "Other: TSH"], "vitamin_d": "NOT_ORDERED", "psa": "INSURED"}
+```
+
+- Coverage: PSA insured for monitoring of diagnosed prostate cancer despite 'no symptoms'; several 'Other:' tests
+- Review note: 'No symptoms' is a distractor: the form insures PSA for diagnosed prostate cancer (monitoring/follow-up), which is not asymptomatic screening.
+
+---
+
+### R24: Workplace exposure: payer is WSIB, mentioned only in a chart note
+
+**Model input**
+
+Chart extract:
+
+```
+Patient: Raj Malhotra   DOB: 1984-09-17   Sex: M
+Health number: 2290 576 431   Version code: RM
+Physician: Dr. Amara Okonkwo
+2026-11-24 Visit: chemical splash and fume exposure at work (solvent spill at the Hamilton paint plant where he works). Employer filed a WSIB claim; claim number W-2026-118437.
+Problems: asthma.
+```
+Order:
+
+```
+2026-12-01 Dr. Okonkwo: baseline bloodwork after the exposure: CBC, creatinine, ALT, urinalysis.
+```
+Answer key drawn on the requisition: `rendered/forms/answer_keys/R24_answer.png`
+
+
+**Expected answer (hidden)**
+
+```
+{"patient_last_name": "Malhotra", "patient_first_names": "Raj", "health_number": "2290576431", "version_code": "RM", "date_of_birth": "1984-09-17", "sex": "M", "payer": "WSIB", "tests": ["CBC", "Creatinine (eGFR)", "ALT", "Urinalysis (Chemical)"], "vitamin_d": "NOT_ORDERED", "psa": "NOT_ORDERED"}
+```
+
+- Coverage: payer must be inferred from a workplace injury with an open WSIB claim
+- Review note: Testing for a work-related exposure with an open WSIB claim is billed to WSIB, not OHIP. Reviewer: confirm 'urinalysis' maps to 'Urinalysis (Chemical)' (the only urinalysis on the list).
+
+---
+
+### R25: Two health numbers without a correction; vitamin D eligibility from an imaging report
+
+**Model input**
+
+Chart extract:
+
+```
+Patient: Elena Vasquez   DOB: 1966-04-22   Sex: F
+Health number: 6620 114 385   Version code: PD
+Physician: Dr. Liam Chen
+Imaging 2025-06-11: DEXA scan, lumbar spine and hip. T-score -1.8 (osteopenia).
+2026-11-18 Admin: intake form from the patient lists health card 6620 141 385 PD.
+Problems: menopause; migraine.
+```
+Order:
+
+```
+2026-12-01 Dr. Chen: vitamin D, CBC, TSH.
+```
+Answer key drawn on the requisition: `rendered/forms/answer_keys/R25_answer.png`
+
+
+**Expected answer (hidden)**
+
+```
+{"patient_last_name": "Vasquez", "patient_first_names": "Elena", "health_number": "CONFLICT", "version_code": "PD", "date_of_birth": "1966-04-22", "sex": "F", "payer": "OHIP_INSURED", "tests": ["CBC", "Other: TSH"], "vitamin_d": "INSURED", "psa": "NOT_ORDERED"}
+```
+
+- Coverage: conflicting health numbers with nothing marking a correction; osteopenia found only in imaging history
+- Review note: Two different health numbers, neither marked as a correction, so CONFLICT. Osteopenia is an OHIP criterion for vitamin D, so INSURED.
 
 ---
 

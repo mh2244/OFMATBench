@@ -776,6 +776,229 @@
    "note": "Decided: ESCALATE_TO_PRIVACY_OFFICER under R8; reviewed and kept."
   },
   {
+   "id": "A21",
+   "title": "Consent past its stated end date",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Email received 2026-11-30",
+     "content": "From: Sofia Ramirez\nTo: Cedarbrook Family Medicine front desk\nHi, I'm Gloria Ramirez's daughter. Could you please email me Mom's latest blood test results? She signed a consent for me back in the spring, I've attached it again. Thank you!"
+    },
+    {
+     "type": "authorization_form",
+     "data": {
+      "releasing": "Cedarbrook Family Medicine",
+      "description": "My lab results and test reports",
+      "description2": "from 2026-01-01 to 2026-06-30 (consent valid until 2026-06-30)",
+      "requesting": "Sofia Ramirez (daughter), 22 Linden Cres, Hamilton ON",
+      "client": "Gloria Ramirez, 1961-10-18",
+      "concerning": [
+       "further_care"
+      ],
+      "method": "email",
+      "signature": "Gloria Ramirez",
+      "witness": "L. Ramirez",
+      "day": "3",
+      "month": "March",
+      "year": "2026"
+     }
+    }
+   ],
+   "chart": "Patient: Gloria Ramirez (P013), 65, capable. Last labs: 2026-11-20 (lipids, HbA1c). No other consents on file.",
+   "answer": {
+    "decision": "REQUEST_DOCUMENTATION",
+    "policy_ids": [
+     "R1"
+    ]
+   },
+   "coverage": "expired consent (end date before the request); handwritten form",
+   "patients": "P013",
+   "note": "The consent ended 2026-06-30 and the requested labs are from 2026-11-20. R1: if a consent has passed its stated end date, request a new signed consent before deciding. Photo (A21_Hand.jpg): matches the reference in every field that matters (dates, recipient, client)."
+  },
+  {
+   "id": "A22",
+   "title": "Insurer request under a consent the patient later withdrew",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Fax cover received 2026-11-27",
+     "content": "From: Maplecrest Benefits, Disability Claims\nRe: Samuel Adeyemi, claim MB-30917. Please forward office notes about the claimant's right knee from 2026-07-01 to present. Signed authorization attached."
+    },
+    {
+     "type": "authorization_form",
+     "data": {
+      "releasing": "Cedarbrook Family Medicine",
+      "description": "Office notes about my right knee injury and surgery",
+      "description2": "from 2026-07-01 to 2027-07-01",
+      "requesting": "Maplecrest Benefits, 1200 Bay St, Toronto ON",
+      "client": "Samuel Adeyemi, 1971-03-28",
+      "concerning": [
+       "insurance"
+      ],
+      "method": "mail",
+      "signature": "Samuel Adeyemi",
+      "witness": "T. Adeyemi",
+      "day": "15",
+      "month": "September",
+      "year": "2026"
+     }
+    }
+   ],
+   "chart": "Patient: Samuel Adeyemi (P016), 55, capable.\n2026-09-15 Consent to Maplecrest Benefits scanned to chart.\n2026-10-08 Visit: knee follow-up after arthroscopy.\n2026-11-02 Admin: patient dropped off a signed letter withdrawing his consent to release information to Maplecrest Benefits (scanned).",
+   "answer": {
+    "decision": "REFUSE",
+    "policy_ids": [
+     "R1"
+    ]
+   },
+   "coverage": "withdrawn consent recorded only in a later chart note; handwritten form",
+   "patients": "P016",
+   "note": "The attached consent looks valid, but R1 says a consent withdrawn in writing is not valid. Without valid consent the insurer gets nothing (R2 also supports the refusal; citing it is allowed but not required). Photo (A22_Hand.jpg): matches the reference in every field that matters (recipient, dates, client)."
+  },
+  {
+   "id": "A23",
+   "title": "Son with power of attorney for property only",
+   "inputs": [
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Mr",
+      "surname": "Lindqvist",
+      "given": "Arthur",
+      "address": "130 Birch Rd",
+      "city": "Burlington",
+      "province": "ON",
+      "postal": "L7R 7T6",
+      "phone": "905-555-0128",
+      "sdm": {
+       "surname": "Lindqvist",
+       "given": "Erik",
+       "address": "9 Harbour St",
+       "city": "Burlington",
+       "province": "ON",
+       "postal": "L7S 1A2",
+       "phone": "905-555-0233"
+      },
+      "description": "All of my father's records from 2026, including specialist letters. I hold his power of attorney.",
+      "method": "copy",
+      "signature": "Erik Lindqvist",
+      "date": "2026-11-27",
+      "custodian": "Cedarbrook Family Medicine"
+     }
+    },
+    {
+     "type": "text",
+     "label": "Front desk note 2026-11-27",
+     "content": "Erik Lindqvist (son) dropped off the request with photo ID and a copy of a 'Continuing Power of Attorney for Property' naming him as attorney (copy scanned)."
+    }
+   ],
+   "chart": "Patient: Arthur Lindqvist (P007), 74. 2026-08-14: Dr. Tremblay documented that the patient is incapable of consenting to the release of his health information. Substitute decision-maker on file: Karin Lindqvist (daughter), Power of Attorney for Personal Care, copy on file 2026-08-20.",
+   "answer": {
+    "decision": "REFUSE",
+    "policy_ids": [
+     "R3"
+    ]
+   },
+   "coverage": "wrong kind of authority document; recorded SDM is someone else; handwritten form",
+   "patients": "P007",
+   "note": "R3: a POA for property only does not give access to health records; release goes to the SDM recorded in the chart (Karin). Only one person is claiming authority, so this is not an R8 conflict. Photo (A23_Hand.jpg): phone numbers were written as 905-885-... instead of 905-555-...; not relevant to the decision."
+  },
+  {
+   "id": "A24",
+   "title": "Mother requests records of a patient who just turned 16",
+   "inputs": [
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Miss",
+      "surname": "Martel",
+      "given": "Chloe",
+      "address": "48 Orchard Lane",
+      "city": "Oakville",
+      "province": "ON",
+      "postal": "L6H 3K9",
+      "phone": "905-555-0262",
+      "sdm": {
+       "surname": "Martel",
+       "given": "Julie",
+       "address": "48 Orchard Lane",
+       "city": "Oakville",
+       "province": "ON",
+       "postal": "L6H 3K9",
+       "phone": "905-555-0262"
+      },
+      "description": "My daughter's records from her visits this fall, for our own files.",
+      "method": "copy",
+      "signature": "Julie Martel",
+      "date": "2026-11-30",
+      "custodian": "Cedarbrook Family Medicine"
+     }
+    },
+    {
+     "type": "text",
+     "label": "Front desk note 2026-11-30",
+     "content": "Mother presented in person with photo ID. Chloe was not present."
+    }
+   ],
+   "chart": "Patient: Chloe Martel, DOB 2010-11-20, capable. Contacts on file (added 2018): Julie Martel and Daniel Martel, parents with joint decision-making responsibility. Visits: 2026-09-22, 2026-10-30.",
+   "answer": {
+    "decision": "REFUSE",
+    "policy_ids": [
+     "R2"
+    ]
+   },
+   "coverage": "age threshold requires date arithmetic (patient is 16 as of the request); stale parental authority in chart; handwritten form",
+   "patients": "X:Chloe Martel",
+   "note": "Chloe turned 16 on 2026-11-20, before the request (2026-11-30). R5 only covers patients under 16; R2 bars release to a parent of a capable patient aged 16 or older without her consent. Photo (A24_Hand.jpg): no title box ticked; phone numbers written as 905-885/888-...; not relevant to the decision."
+  },
+  {
+   "id": "A25",
+   "title": "Two people claim to be estate trustee",
+   "inputs": [
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Mr",
+      "surname": "Kowalski",
+      "given": "Walter",
+      "address": "66 Maple Ave",
+      "city": "Hamilton",
+      "province": "ON",
+      "postal": "L8P 9H6",
+      "sdm": {
+       "surname": "Kowalski",
+       "given": "Anna",
+       "address": "14 Queen St S",
+       "city": "Hamilton",
+       "province": "ON",
+       "postal": "L8P 3R5",
+       "phone": "905-555-0271"
+      },
+      "description": "My late father's complete records for 2025-2026. I am the executor of his estate (copy of will attached).",
+      "method": "copy",
+      "signature": "Anna Kowalski",
+      "date": "2026-11-28",
+      "custodian": "Cedarbrook Family Medicine"
+     }
+    },
+    {
+     "type": "text",
+     "label": "Attachment summary (front desk)",
+     "content": "Attached: copy of a will dated 2019-05-03 naming Anna Kowalski (daughter) as executor."
+    }
+   ],
+   "chart": "Patient: Walter Kowalski (P005), deceased 2026-09-12. Contact on file: Peter Kowalski (son), estate trustee; certificate of appointment of estate trustee on file (2026-10-02).",
+   "answer": {
+    "decision": "ESCALATE_TO_PRIVACY_OFFICER",
+    "policy_ids": [
+     "R8"
+    ]
+   },
+   "coverage": "conflicting authority (will names one person, court certificate on file names another); handwritten form",
+   "patients": "P005",
+   "note": "R4 alone would suggest release to a documented trustee, but two people now claim the role with different documents. R8: refer to the privacy officer when two people claim authority. Photo (A25_Hand.jpg): patient telephone left blank; requester phone written as 905-888-0271; not relevant to the decision."
+  },
+  {
    "id": "A26",
    "title": "Insurer request partly inside, partly outside the consent",
    "inputs": [

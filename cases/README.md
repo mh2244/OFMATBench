@@ -43,6 +43,21 @@ form. D06, D12 and D20 are also handwritten. Other inputs are generated text doc
 ## Notes
 
 - The records policy is fictional and simplifies PHIPA.
-- Every typed form carries a small "FICTIONAL TEST DATA - OFMATBench" stamp.
+- v1.0 typed forms carry a small "FICTIONAL TEST DATA - OFMATBench" stamp (that is what models saw in v1.0). Hard-split cases (21–30) have no stamp and no "(fictional)" labels in model-facing text.
 - The Ontario Health atHome form carries that organization's logo. Don't publish filled copies.
 - Grading of the forms suite uses agreed normalization rules (e.g. "Other: TSH" = "TSH"; test order ignored).
+
+## Hard split (v1.1)
+
+Cases numbered 21–30 in each suite are the hard split (`suggested_split = hard` in `case_manifest.csv`). They are in
+the same case files and review files as v1.0 and are built by `build_cases.py`.
+
+| Cases | Author | Notes |
+|---|---|---|
+| V21–V30 | Coco | Audio conditions from `tools/add_noise.py`; drafts and recordings in `hard_split_drafts/` |
+| D/A/R/S21–25 | Maggie | D21–D25 use `"pages"` (multi-page documents, `"smudge"`, `"fax"`); D24 and D25 use the fictional templates in `tools/hard_templates.py` |
+| D/A/R/S26–30 | Amelia | Same formats as v1.0 |
+
+Handwritten photos follow the v1.0 naming: `<ID>_Hand.JPG`, or `<ID>-<n>_Hand.JPG` for one page or form of several.
+Documents marked `"fax"` are degraded at release by `tools/degrade.py`. Release hard cases with
+`python tools/release.py --hard-only` (from the repository root: `python cases/tools/release.py --hard-only`).

@@ -23,6 +23,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import fill_templates as ft  # noqa: E402
 import check_schedule as cs  # noqa: E402
+import hard_templates as ht  # noqa: E402  (fax cover sheet and consultation note used by D24, D25)
 
 J = lambda o: json.dumps(o, ensure_ascii=False)
 block = lambda t: "```\n" + str(t).strip() + "\n```\n"
@@ -100,6 +101,36 @@ def medscheck_text(d):
                       f"Pharmacist signature: [signed] {d.get('signature')} | Completed: {d.get('completed')}"])
 
 
+# ------------------------------------------------------------------ ink smudge (D21)
+def smudge(base, words, txt, dpi=200):
+    """Cover the listed words with an ink blot on <base>.png; the text version shows them as '#'."""
+    import random
+    import pdfplumber
+    from PIL import Image, ImageDraw, ImageFilter
+    with pdfplumber.open(base + ".pdf") as pdf:
+        found = [w for w in pdf.pages[0].extract_words() if w["text"] in words]
+    if len(found) != len(words):
+        raise SystemExit(f"{base}: smudge words not found: {words}")
+    x0, x1 = min(w["x0"] for w in found), max(w["x1"] for w in found)
+    top, bottom = min(w["top"] for w in found), max(w["bottom"] for w in found)
+    s = dpi / 72
+    im = Image.open(base + ".png").convert("RGB")
+    blot = Image.new("L", im.size, 0)
+    d = ImageDraw.Draw(blot)
+    rnd = random.Random(base)
+    for _ in range(40):
+        r = rnd.uniform(0.45, 0.8) * (bottom - top) * s
+        cx = rnd.uniform(x0 * s + r * 0.9, x1 * s - r * 0.9)  # keep the blot inside the hidden words
+        cy = rnd.uniform(top, bottom) * s
+        d.ellipse((cx - r, cy - r * 0.8, cx + r, cy + r * 0.8), fill=255)
+    blot = blot.filter(ImageFilter.GaussianBlur(3))
+    im.paste(Image.new("RGB", im.size, (40, 40, 45)), (0, 0), blot)
+    im.save(base + ".png")
+    for w in words:
+        txt = txt.replace(w, "#" * len(w))
+    return txt
+
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser()
@@ -126,9 +157,32 @@ def main():
     # ---------- 2 documents
     docs = load("documents.json")
     DOC_PROMPT = open(os.path.join("case_data", "prompts", "documents.txt")).read()
-    md = "# Suite 2: Document routing - 20 cases\n\nEach case has a PDF, a scanned-style PNG and a checked text version in `rendered/documents/`.\n\n## Prompt\n\n" + block(DOC_PROMPT) + "\n## Cases\n\n"
+    md = f"# Suite 2: Document routing - {len(docs['cases'])} cases\n\nEach case has a PDF, a scanned-style PNG and a checked text version in `rendered/documents/`.\nMulti-page cases (D21-D25) have one PDF/PNG per page (`<ID>_<page>`); those marked \"fax\" are degraded at release.\n\n## Prompt\n\n" + block(DOC_PROMPT) + "\n## Cases\n\n"
     os.makedirs("rendered/documents", exist_ok=True)
     for c in docs["cases"]:
+        if "pages" in c:  # D21-D25: one or more pages, optional ink smudge, rendered at 200 dpi
+            files, texts = [], []
+            for n, pg in enumerate(c["pages"], 1):
+                pbase = f"rendered/documents/{c['id']}_{n}"
+                if pg["type"] == "text":
+                    ft.text_document_pdf(pg["content"], pbase + ".pdf"); t = pg["content"]
+                else:
+                    ht.fill(pg["type"], pg["data"], pbase + ".pdf"); t = ht.as_text(pg["type"], pg["data"])
+                ft.render_png(pbase + ".pdf", pbase + ".png", dpi=200)
+                if pg.get("smudge"):
+                    t = smudge(pbase, pg["smudge"], t)
+                files.append(pbase + ".png")
+                texts.append(f"[Page {n}]\n{t}" if len(c["pages"]) > 1 else t)
+            base = f"rendered/documents/{c['id']}"
+            txt = "\n\n".join(texts)
+            open(base + ".txt", "w").write(txt)
+            shown = (f"Files: {', '.join(f'`{f}`' for f in files)} (pages), `{base}.txt` (text). "
+                     f"Received by fax: {'yes (degraded at release)' if c.get('fax') else 'no'}\n\n")
+            md += case_md(c, shown + block(txt), c["answer"])
+            manifest.append(dict(case_id=c["id"], suite="documents", title=c["title"], family_id=c["id"],
+                                 patients=c.get("patients", ""), inputs="|".join(files + [base + ".txt"]),
+                                 coverage=c["coverage"], expected=J(c["answer"])))
+            continue
         i, base = c["input"], f"rendered/documents/{c['id']}"
         if i["type"] == "text":
             ft.text_document_pdf(i["content"], base + ".pdf"); txt = i["content"]
@@ -154,7 +208,7 @@ def main():
     # ---------- 3 authorization
     au = load("authorization.json")
     AUTH_PROMPT = open(os.path.join("case_data", "prompts", "authorization.txt")).read().replace("{POLICY}", au["policy"])
-    md = "# Suite 3: Records access authorization - 20 cases\n\n**The policy is fictional and simplifies PHIPA.**\nForms are the real IPC access-request form and the Ontario Health atHome authorization form, filled with fictional data.\nGrading suggestion: decision exact; policy_ids must include the listed clause(s).\n\n## Prompt\n\n" + block(AUTH_PROMPT) + "\n## Cases\n\n"
+    md = f"# Suite 3: Records access authorization - {len(au['cases'])} cases\n\n**The policy is fictional and simplifies PHIPA.**\nForms are the real IPC access-request form and the Ontario Health atHome authorization form, filled with fictional data.\nGrading suggestion: decision exact; policy_ids must include the listed clause(s).\n\n## Prompt\n\n" + block(AUTH_PROMPT) + "\n## Cases\n\n"
     os.makedirs("rendered/authorization", exist_ok=True)
     for c in au["cases"]:
         parts, files = [], []
@@ -179,7 +233,7 @@ def main():
     REQ_PROMPT = open(os.path.join("case_data", "prompts", "requisition.txt")).read().replace("{TESTS}", "\n".join("  - " + t for t in rq["tests"]))
     os.makedirs("rendered/forms/answer_keys", exist_ok=True)
     ft.fill_requisition({}, "rendered/forms/blank_requisition.pdf", T); png("rendered/forms/blank_requisition.pdf", "rendered/forms/blank_requisition.png")
-    md = "# Suite 4: Form completion (Ontario Laboratory Requisition) - 20 cases\n\nThe model gets the chart extract and the physician's order (and optionally `rendered/forms/blank_requisition.png`) and returns the field values as JSON.\nEach answer key is also drawn onto the real requisition in `rendered/forms/answer_keys/` so reviewers can check it visually.\n\n## Prompt\n\n" + block(REQ_PROMPT) + "\n## Cases\n\n"
+    md = f"# Suite 4: Form completion (Ontario Laboratory Requisition) - {len(rq['cases'])} cases\n\nThe model gets the chart extract and the physician's order (and optionally `rendered/forms/blank_requisition.png`) and returns the field values as JSON.\nEach answer key is also drawn onto the real requisition in `rendered/forms/answer_keys/` so reviewers can check it visually.\n\n## Prompt\n\n" + block(REQ_PROMPT) + "\n## Cases\n\n"
     for c in rq["cases"]:
         key = f"rendered/forms/answer_keys/{c['id']}_answer"
         ft.fill_requisition(dict(c["answer"], clinician_name=c["chart"].split("Physician: ")[1].split("\n")[0] if "Physician: " in c["chart"] else None), key + ".pdf", T)
@@ -193,10 +247,11 @@ def main():
     # ---------- 5 scheduling
     sched, reqs = load("schedule.json"), load("requests.json")
     SCHED_PROMPT = open(os.path.join("case_data", "prompts", "scheduling.txt")).read()
-    md = "# Suite 5: Appointment scheduling - 20 cases\n\nAnswers are computed by `tools/check_schedule.py` from the hidden constraints. Edit constraints, never answers.\n\n## Prompt\n\n" + block(SCHED_PROMPT) + "\n## Cases\n\n"
+    md = f"# Suite 5: Appointment scheduling - {len(reqs)} cases\n\nAnswers are computed by `tools/check_schedule.py` from the hidden constraints. Edit constraints, never answers.\n\n## Prompt\n\n" + block(SCHED_PROMPT) + "\n## Cases\n\n"
     spid = {"S01": "X:Teresa Gomez", "S02": "P001", "S03": "P033", "S04": "X:Tyler Brooks", "S05": "P014", "S06": "P004", "S07": "P031",
             "S08": "P035", "S09": "P015", "S10": "P027", "S11": "X:Frank Delgado", "S12": "X:Sam", "S13": "P032", "S14": "P034",
             "S15": "P009", "S16": "P023", "S17": "P019", "S18": "P030", "S19": "P036", "S20": "P002",
+            "S21": "P014", "S22": "P027", "S23": "P021", "S24": "P023", "S25": "P004",
             "S26": "P028", "S27": "P021", "S28": "P022", "S29": "P013", "S30": "P016"}
     for q in reqs:
         ans = {"result": cs.solve(sched, q["constraints"])}
@@ -222,7 +277,8 @@ def main():
     DEV = {"V10", "V11", "D09", "D10", "A06", "A15", "R09", "R11", "S05", "S15"}
     for m in manifest:
         prev = old.get(m["case_id"], {})
-        m["suggested_split"] = prev.get("suggested_split") or ("dev" if m["case_id"] in DEV else "test")
+        m["suggested_split"] = prev.get("suggested_split") or (
+            "dev" if m["case_id"] in DEV else ("hard" if int(m["case_id"][1:]) > 20 else "test"))  # 21-30: hard split
         m["status"] = prev.get("status") or "UNREVIEWED"
         for col in ["author", "reviewer"] + extra:
             m[col] = prev.get(col, "")

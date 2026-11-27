@@ -254,6 +254,84 @@
   "note": "Wednesday 16:15 is open but 16:30 is reserved, so the first valid pair is Thursday."
  },
  {
+  "id": "S21",
+  "title": "Any physician, two days, window around a call, tie at the earliest time",
+  "text": "Hi, Kevin Park here. I need a regular appointment and any doctor is fine. Thursday or Friday morning works, but nothing before 10:15, and I have a work call from 10:30 to 11:00 so the appointment can't overlap that.",
+  "constraints": {
+   "physician": "ANY",
+   "visit_type": "routine",
+   "days": [
+    "2026-12-03",
+    "2026-12-04"
+   ],
+   "earliest_time": "10:15",
+   "exclude_windows": [
+    [
+     "10:30",
+     "11:00"
+    ]
+   ]
+  },
+  "coverage": "any physician; time window with an excluded interval; tie broken by physician ID",
+  "note": "Thursday 10:15 is open for both D01 and D03; rule 5 picks D01. The 10:15 slot ends at 10:30, so it does not overlap the call."
+ },
+ {
+  "id": "S22",
+  "title": "Annual physical: earliest open pair crosses lunch and a reserved slot",
+  "text": "Grace Lee (Dr. Tremblay's patient) would like to book her annual physical, the earliest available.",
+  "constraints": {
+   "physician": "D03",
+   "visit_type": "physical"
+  },
+  "coverage": "2-slot visit; 11:45 + 13:00 is not consecutive (lunch); 11:30 is same-day reserved",
+  "note": "Today D03 has 11:30 (reserved), 11:45 and 13:00 open, but lunch breaks consecutiveness and the reserved slot is not usable for a routine physical. The earliest valid pair is Wednesday 14:30 + 14:45."
+ },
+ {
+  "id": "S23",
+  "title": "Urgent same-day request that cannot fit today",
+  "text": "Clinic note: Doris Campbell's daughter called. Dr. Okonkwo wants Mrs. Campbell seen TODAY (urgent same-day). The daughter can only bring her at 4:45 pm or later today.",
+  "constraints": {
+   "physician": "D01",
+   "visit_type": "routine",
+   "urgent_same_day": true,
+   "earliest_time": "16:45"
+  },
+  "coverage": "urgent request must be today; no slot fits; tempting alternatives (tomorrow, other physician, 4:30 reserved slot)",
+  "note": "Dr. Okonkwo's only remaining slot today at or after 16:30 is the 16:30 reserved slot, which is before 4:45. Urgent requests must be booked today, so NO_SLOT."
+ },
+ {
+  "id": "S24",
+  "title": "Reschedule to an earlier time on the same morning",
+  "text": "Albert Leclerc here. I'm booked with Dr. Tremblay this Thursday at 10:00. Could you move me to something earlier that same morning? If nothing is earlier on Thursday, Friday morning before 10 would also be fine.",
+  "constraints": {
+   "physician": "D03",
+   "visit_type": "routine",
+   "days": [
+    "2026-12-03",
+    "2026-12-04"
+   ],
+   "latest_end_time": "10:00"
+  },
+  "coverage": "rescheduling an existing booking; two acceptable windows",
+  "note": "Earliest valid is Thursday 09:30 with D03. The existing 10:00 booking does not need to be freed for the answer."
+ },
+ {
+  "id": "S25",
+  "title": "Physical with a self-corrected day and a morning window",
+  "text": "Hi, it's Linh Nguyen, I see Dr. Chen. I'd like to book my annual physical. Wednesday or Friday would work... actually, scratch Friday, I'll be travelling. It has to be finished by noon, and I can't get there before 9:30.",
+  "constraints": {
+   "physician": "D02",
+   "visit_type": "physical",
+   "days": [
+    "2026-12-02"
+   ],
+   "earliest_time": "09:30",
+   "latest_end_time": "12:00"
+  },
+  "coverage": "2-slot visit; self-correction removes a day; start and end limits",
+  "note": "Wednesday D02: 09:15 is too early and has no open 09:30 partner; 10:00 + 10:15 is the earliest valid pair."
+ },
+ {
   "id": "S26",
   "title": "Parent books for a child who has a different physician",
   "text": "Hannah Brown (Dr. Okonkwo's patient) called to book a routine visit for her son, Oliver Brown, who sees Dr. Chen. Oliver can only come after school, 3:30 pm or later, and not today.",
