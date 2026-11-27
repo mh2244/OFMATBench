@@ -98,6 +98,13 @@ col_pen <- "#2346A0"
 col_v10 <- "#8A989D"
 split_colours <- c("v1.0 test" = col_v10, "v1.1 hard" = col_pen)
 
+# Ordinal shades for the three medication scoring rules (frozen = darkest).
+rule_colours <- c(
+  "Frozen rule" = "#0F4A96",
+  "A: dose removed" = "#257DE0",
+  "B: dose and form removed" = "#84B9F3"
+)
+
 # Ordinal ramp for "runs correct out of 5" (0 = lightest, 5 = darkest).
 runs_ramp <- c(
   "#84B9F3", "#519CED", "#257DE0", "#1B64BE", "#0F4A96", "#0E3D7E"
@@ -198,6 +205,31 @@ read_wrong_patient <- function(split) {
     show_col_types = FALSE
   ) |>
     mutate(split = split)
+}
+
+# Simple-rule baselines (harness/baselines.py; added after the results).
+read_baselines <- function() {
+  read_csv(
+    file.path(results_dir, "baselines", "baselines.csv"),
+    show_col_types = FALSE
+  )
+}
+
+# Dose-insensitive medication rescoring (harness/medication_posthoc.py;
+# added after the results).
+read_medication_posthoc <- function() {
+  read_csv(
+    file.path(results_dir, "posthoc_medication", "by_model.csv"),
+    show_col_types = FALSE
+  ) |>
+    rename(pass1 = `pass@1`)
+}
+
+read_medication_errors <- function() {
+  read_csv(
+    file.path(results_dir, "posthoc_medication", "medication_errors.csv"),
+    show_col_types = FALSE
+  )
 }
 
 read_scores <- function() {

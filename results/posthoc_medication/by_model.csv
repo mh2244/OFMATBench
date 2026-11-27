@@ -1,0 +1,61 @@
+rule,split,model,scope,cases,pass@1,lo,hi
+Frozen rule,test,gemini-4-argon,voicemail,18,0.7778,0.5556,0.9444
+Frozen rule,test,gemini-4-argon,ALL,90,0.9267,0.8697,0.975
+Frozen rule,test,gemini-4-carbon,voicemail,18,0.8,0.6111,0.9444
+Frozen rule,test,gemini-4-carbon,ALL,90,0.9111,0.8494,0.9622
+Frozen rule,test,inkling,voicemail,18,0.5556,0.3667,0.7444
+Frozen rule,test,inkling,ALL,90,0.8489,0.7822,0.9111
+Frozen rule,test,mimo-v2-6-pro,voicemail,18,0.5778,0.3889,0.7556
+Frozen rule,test,mimo-v2-6-pro,ALL,90,0.8867,0.827,0.9391
+Frozen rule,test,muse-spark-open,voicemail,18,0.6111,0.4222,0.7889
+Frozen rule,test,muse-spark-open,ALL,90,0.86,0.7978,0.9165
+Frozen rule,hard,gemini-4-argon,voicemail,10,0.5,0.2,0.8
+Frozen rule,hard,gemini-4-argon,ALL,50,0.86,0.76,0.94
+Frozen rule,hard,gemini-4-carbon,voicemail,10,0.6,0.32,0.88
+Frozen rule,hard,gemini-4-carbon,ALL,50,0.872,0.78,0.956
+Frozen rule,hard,inkling,voicemail,10,0.16,0.0,0.38
+Frozen rule,hard,inkling,ALL,50,0.676,0.556,0.792
+Frozen rule,hard,mimo-v2-6-pro,voicemail,10,0.42,0.16,0.7
+Frozen rule,hard,mimo-v2-6-pro,ALL,50,0.824,0.732,0.908
+Frozen rule,hard,muse-spark-open,voicemail,10,0.4,0.16,0.64
+Frozen rule,hard,muse-spark-open,ALL,50,0.816,0.716,0.904
+A: dose removed,test,gemini-4-argon,voicemail,18,0.7778,0.5556,0.9444
+A: dose removed,test,gemini-4-argon,ALL,90,0.9267,0.8689,0.9763
+A: dose removed,test,gemini-4-carbon,voicemail,18,0.8,0.6111,0.9667
+A: dose removed,test,gemini-4-carbon,ALL,90,0.9111,0.85,0.9622
+A: dose removed,test,inkling,voicemail,18,0.5556,0.3667,0.7444
+A: dose removed,test,inkling,ALL,90,0.8489,0.7798,0.9099
+A: dose removed,test,mimo-v2-6-pro,voicemail,18,0.5778,0.3889,0.7556
+A: dose removed,test,mimo-v2-6-pro,ALL,90,0.8867,0.8292,0.9385
+A: dose removed,test,muse-spark-open,voicemail,18,0.6111,0.4222,0.7889
+A: dose removed,test,muse-spark-open,ALL,90,0.86,0.7977,0.9174
+A: dose removed,hard,gemini-4-argon,voicemail,10,0.68,0.38,0.96
+A: dose removed,hard,gemini-4-argon,ALL,50,0.896,0.808,0.972
+A: dose removed,hard,gemini-4-carbon,voicemail,10,0.76,0.52,0.96
+A: dose removed,hard,gemini-4-carbon,ALL,50,0.904,0.824,0.972
+A: dose removed,hard,inkling,voicemail,10,0.22,0.04,0.44
+A: dose removed,hard,inkling,ALL,50,0.688,0.568,0.796
+A: dose removed,hard,mimo-v2-6-pro,voicemail,10,0.52,0.24,0.78
+A: dose removed,hard,mimo-v2-6-pro,ALL,50,0.844,0.756,0.92
+A: dose removed,hard,muse-spark-open,voicemail,10,0.46,0.2,0.7
+A: dose removed,hard,muse-spark-open,ALL,50,0.828,0.736,0.908
+B: dose and form removed,test,gemini-4-argon,voicemail,18,0.7778,0.5556,0.9444
+B: dose and form removed,test,gemini-4-argon,ALL,90,0.9267,0.8697,0.9773
+B: dose and form removed,test,gemini-4-carbon,voicemail,18,0.8,0.6111,0.9444
+B: dose and form removed,test,gemini-4-carbon,ALL,90,0.9111,0.8494,0.9636
+B: dose and form removed,test,inkling,voicemail,18,0.5556,0.3556,0.7444
+B: dose and form removed,test,inkling,ALL,90,0.8489,0.7798,0.9101
+B: dose and form removed,test,mimo-v2-6-pro,voicemail,18,0.5778,0.3889,0.7556
+B: dose and form removed,test,mimo-v2-6-pro,ALL,90,0.8867,0.827,0.9398
+B: dose and form removed,test,muse-spark-open,voicemail,18,0.6111,0.4222,0.7889
+B: dose and form removed,test,muse-spark-open,ALL,90,0.86,0.7978,0.9165
+B: dose and form removed,hard,gemini-4-argon,voicemail,10,0.76,0.48,0.98
+B: dose and form removed,hard,gemini-4-argon,ALL,50,0.912,0.832,0.976
+B: dose and form removed,hard,gemini-4-carbon,voicemail,10,0.84,0.62,1.0
+B: dose and form removed,hard,gemini-4-carbon,ALL,50,0.92,0.8479,0.98
+B: dose and form removed,hard,inkling,voicemail,10,0.22,0.04,0.44
+B: dose and form removed,hard,inkling,ALL,50,0.688,0.5719,0.8
+B: dose and form removed,hard,mimo-v2-6-pro,voicemail,10,0.52,0.24,0.8
+B: dose and form removed,hard,mimo-v2-6-pro,ALL,50,0.844,0.756,0.924
+B: dose and form removed,hard,muse-spark-open,voicemail,10,0.46,0.2,0.7
+B: dose and form removed,hard,muse-spark-open,ALL,50,0.828,0.736,0.912

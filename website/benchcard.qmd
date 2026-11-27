@@ -215,7 +215,13 @@ Limitations
 - 18 test and 10 hard cases per suite, so per-suite intervals are wide.
 - Lab requisition is still near the ceiling on the hard split.
 - One prompt per suite; we did not test reworded prompts.
-- Medication answers that include a spoken dose are scored as wrong.
+- The prompt does not say whether doses belong in the medication field, and
+  answers that include a spoken dose or dosage form are scored as wrong. A
+  dose-insensitive rescoring is reported as an added analysis, but it cannot
+  check whether a stated dose is right. A future version should fix the prompt
+  or add doses to the keys.
+- The grader accepts extra policy clauses, so listing every clause always
+  passes that field of a records-release answer.
 - The 4,000-token limit causes some empty responses.
 - Ontario only, English only.
 :::
@@ -249,9 +255,9 @@ tibble::tribble(
   "Design", "Domain literature used", "Partly", "Benchmark",
   "Design", "How to read scores", "Met", "Overview",
   "Design", "Metric choice explained", "Met", "Benchmark",
-  "Design", "Floors and ceilings", "Partly", "Results",
+  "Design", "Floors and ceilings", "Met", "Results (baselines)",
   "Design", "Human performance", "Not met", "",
-  "Design", "Random performance", "Not met", "",
+  "Design", "Random performance", "Met", "Results (baselines)",
   "Design", "Input sensitivity", "Partly", "Results (hard voicemail)",
   "Design", "Validated automatic grading", "Met", "Benchmark",
   "Design", "Differences from related benchmarks", "Met", "This card",

@@ -1,0 +1,53 @@
+split,suite,baseline,field,accuracy
+test,voicemail,Most common answer,intents,0.3333
+test,voicemail,Most common answer,caller_name,0.1111
+test,voicemail,Most common answer,patient_name,0.1111
+test,voicemail,Most common answer,patient_dob,0.6111
+test,voicemail,Most common answer,callback_number,0.1667
+test,voicemail,Most common answer,medications,0.7222
+test,voicemail,Most common answer,priority,0.8333
+test,documents,Most common answer,patient_id,0.2222
+test,documents,Most common answer,document_type,0.3333
+test,documents,Most common answer,flags,0.6667
+test,authorization,Most common answer,decision,0.3333
+test,authorization,Most common answer,policy_ids,0.1667
+test,authorization,"Most common decision, every clause",decision,0.3333
+test,authorization,"Most common decision, every clause",policy_ids,1.0
+test,forms,Most common answer,patient_last_name,0.0556
+test,forms,Most common answer,patient_first_names,0.0556
+test,forms,Most common answer,health_number,0.0556
+test,forms,Most common answer,version_code,0.0556
+test,forms,Most common answer,date_of_birth,0.0556
+test,forms,Most common answer,sex,0.5
+test,forms,Most common answer,payer,0.9444
+test,forms,Most common answer,tests,0.0556
+test,forms,Most common answer,vitamin_d,0.7222
+test,forms,Most common answer,psa,0.8333
+test,scheduling,Most common answer,result,0.1667
+test,scheduling,First open slot,result,0.1111
+hard,voicemail,Most common answer,intents,0.3
+hard,voicemail,Most common answer,caller_name,0.1
+hard,voicemail,Most common answer,patient_name,0.1
+hard,voicemail,Most common answer,patient_dob,0.1
+hard,voicemail,Most common answer,callback_number,0.2
+hard,voicemail,Most common answer,medications,0.7
+hard,voicemail,Most common answer,priority,0.9
+hard,documents,Most common answer,patient_id,0.2
+hard,documents,Most common answer,document_type,0.3
+hard,documents,Most common answer,flags,0.4
+hard,authorization,Most common answer,decision,0.4
+hard,authorization,Most common answer,policy_ids,0.4
+hard,authorization,"Most common decision, every clause",decision,0.4
+hard,authorization,"Most common decision, every clause",policy_ids,1.0
+hard,forms,Most common answer,patient_last_name,0.2
+hard,forms,Most common answer,patient_first_names,0.2
+hard,forms,Most common answer,health_number,0.1
+hard,forms,Most common answer,version_code,0.2
+hard,forms,Most common answer,date_of_birth,0.1
+hard,forms,Most common answer,sex,0.5
+hard,forms,Most common answer,payer,0.8
+hard,forms,Most common answer,tests,0.1
+hard,forms,Most common answer,vitamin_d,0.6
+hard,forms,Most common answer,psa,0.7
+hard,scheduling,Most common answer,result,0.1
+hard,scheduling,First open slot,result,0.0

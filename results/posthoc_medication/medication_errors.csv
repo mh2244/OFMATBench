@@ -1,0 +1,7 @@
+rule,split,parsed_voicemail_responses,medication_errors
+Frozen rule,test,450,42
+Frozen rule,hard,247,63
+A: dose removed,test,450,42
+A: dose removed,hard,247,32
+B: dose and form removed,test,450,42
+B: dose and form removed,hard,247,18

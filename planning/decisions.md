@@ -89,3 +89,17 @@ Record each decision with a date so the group can see what is settled.
 - **No "fictional" labels in hard-split inputs.** Hard cases (21–30) have no "(fictional)" text and no
   "FICTIONAL TEST DATA" stamp (`STAMP` is now empty in the tools). v1.0 inputs keep the stamp the models saw.
   The docs still state that all data are fictional; models never see the docs.
+
+## Analyses added after the results (Nov 27, 2026)
+
+- Two analyses were specified in `harness/POSTHOC.md` before they were run. Neither makes model calls or changes
+  `suites/`, `grade.py` or the primary results; both are reported separately and labelled as added after the results.
+- **Simple-rule baselines** (`harness/baselines.py`, output `results/baselines/`): most common answer for every
+  suite, most common decision with every clause for authorization, first open slot and random choice for
+  scheduling. They show that the grader's acceptance of extra policy clauses lets "cite every clause" pass that
+  field; reported as a limitation, the frozen grader is unchanged.
+- **Dose-insensitive medication scoring** (`harness/medication_posthoc.py`, output `results/posthoc_medication/`):
+  rescores voicemail medications with doses (rule A) or doses and dosage forms (rule B) removed. v1.0 scores do not
+  change; hard-split voicemail scores rise for every model. After seeing the rescoring, the team decided that
+  dosage forms name the same medication ("Ventolin inhaler" = "Ventolin"), so rule B is the dose-insensitive
+  score reported on the website; rule A stays in the output files. The frozen rule is still primary.
