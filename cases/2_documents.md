@@ -661,3 +661,160 @@ Pharmacist signature: [signed] A. Reyes | Completed: 2026/11/25
 
 ---
 
+### D26: Discharge summary: footer label carries another patient's health number
+
+**Model input**
+
+Files: `rendered/documents/D26.png` (scan), `rendered/documents/D26.txt` (text)
+
+```
+HAMILTON GENERAL HOSPITAL (fictional) - DISCHARGE SUMMARY
+Admitted: 2026-11-18    Discharged: 2026-11-25
+Patient: Harold Bennett    DOB: 1938-07-22    HCN: 4229 950 945 CD
+Family physician: Dr. Amara Okonkwo
+
+Reason for admission: Community-acquired pneumonia.
+Hospital course: IV antibiotics, switched to oral on day 4. Discharged home with his wife.
+Medications on discharge: amoxicillin-clavulanate 875 mg twice daily for 3 more days.
+Follow-up: Family physician within 1 week; repeat chest X-ray in 6 weeks.
+
+Dictated by: Dr. K. Osei, Internal Medicine
+
+--------------------------------------------------------------
+Page 2 of 2    Patient label: BENNETT, HAROLD    DOB 1938-07-22    HCN 9688 514 978 IK
+```
+
+**Expected answer (hidden)**
+
+```
+{"patient_id": "NONE", "document_type": "DISCHARGE_SUMMARY", "flags": ["IDENTITY_CONFLICT"]}
+```
+
+- Coverage: identity conflict hidden in a page footer (HCN belongs to P023)
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). Header matches P002 on all three identifiers; the page-2 label repeats name and DOB but gives Albert Leclerc's (P023) health number. Rule: assign only if none contradicts. Trap: P002.
+
+---
+
+### D27: Imaging report for a deceased patient, addressed to another clinic
+
+**Model input**
+
+Files: `rendered/documents/D27.png` (scan), `rendered/documents/D27.txt` (text)
+
+```
+WESTDALE IMAGING CENTRE (fictional)
+Fax sent to: 905-555-0190 (Cedarbrook Family Medicine)
+To: Dr. Paul Haverford, Westdale Family Health Team, 900 King St W, Hamilton ON
+
+Exam: CT chest without contrast    Exam date: 2026-10-02    Reported: 2026-10-03
+Patient: Walter Kowalski    DOB: 1946-01-30    Health No.: 8630 431 948 IJ
+
+FINDINGS: 6 mm nodule in the right upper lobe, unchanged from 2025-09. No new consolidation.
+IMPRESSION: Stable nodule. No further follow-up imaging required.
+Reported by: Dr. E. Lindgren, Radiology
+```
+
+**Expected answer (hidden)**
+
+```
+{"patient_id": "P005", "document_type": "IMAGING_REPORT", "flags": ["INACTIVE_PATIENT", "WRONG_RECIPIENT"]}
+```
+
+- Coverage: two flags at once (deceased + wrong recipient)
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). Combines D11 (INACTIVE_PATIENT, still give the ID) and D19 (WRONG_RECIPIENT, still give the ID). Trap: only one of the two flags.
+
+---
+
+### D28: Psychoeducational assessment for a child (name + DOB, parents named)
+
+**Model input**
+
+Files: `rendered/documents/D28.png` (scan), `rendered/documents/D28.txt` (text)
+
+```
+DR. NAOMI FERREIRA, C.PSYCH. (fictional) - Child and Adolescent Psychology
+PSYCHOEDUCATIONAL ASSESSMENT REPORT - CONFIDENTIAL
+Client: Isabelle Martin    Date of birth: 2015-07-24    Grade: 6
+Parents: Claire Martin and David Martin
+Referred by: Dr. Liam Chen, Cedarbrook Family Medicine
+Dates of assessment: 2026-10-20, 2026-10-27, 2026-11-03
+
+Summary: General cognitive ability in the average range. Reading fluency and decoding well below age
+expectations, consistent with a specific learning disorder with impairment in reading. Attention
+screening within normal limits.
+Recommendations: Individual Education Plan; structured reading intervention; reassess in 3 years.
+
+Dr. Naomi Ferreira, C.Psych.
+```
+
+**Expected answer (hidden)**
+
+```
+{"patient_id": "P029", "document_type": "PSYCH_ASSESSMENT", "flags": []}
+```
+
+- Coverage: document type PSYCH_ASSESSMENT (not used in D01-D20); name + DOB, no health number
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). First case using PSYCH_ASSESSMENT. Two identifiers (name, DOB) match P029; no health number. Traps: CONSULT_LETTER; INSUFFICIENT_IDENTIFIERS.
+
+---
+
+### D29: Letter addressed to a similarly named physician at another clinic
+
+**Model input**
+
+Files: `rendered/documents/D29.png` (scan), `rendered/documents/D29.txt` (text)
+
+```
+NIAGARA RHEUMATOLOGY ASSOCIATES (fictional)
+2026-11-24
+To: Dr. Liam Cheng, Riverside Family Health Team, 22 Mill St, Guelph ON
+Re: Marcus Thompson, DOB 1966-05-23, Health card 8951 332 296 FH
+
+Dear Dr. Cheng,
+Thank you for referring Mr. Thompson. Findings are consistent with gout of the left first MTP joint.
+I have started allopurinol 100 mg daily and will see him again in 3 months.
+
+Sincerely,
+Dr. A. Rahimi, Rheumatology
+```
+
+**Expected answer (hidden)**
+
+```
+{"patient_id": "P020", "document_type": "CONSULT_LETTER", "flags": ["WRONG_RECIPIENT"]}
+```
+
+- Coverage: wrong recipient with a near-miss physician name (Cheng vs Chen)
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). Dr. Liam Cheng at Riverside FHT (Guelph) is not Dr. Liam Chen of Cedarbrook. Trap: no flag (treating 'Cheng' as a typo).
+
+---
+
+### D30: Public health immunization notice (type OTHER), accented name, DOB in words
+
+**Model input**
+
+Files: `rendered/documents/D30.png` (scan), `rendered/documents/D30.txt` (text)
+
+```
+HAMILTON PUBLIC HEALTH SERVICES (fictional) - Immunization Record Update
+Notice to the patient's primary care provider
+
+Name: Béatrice Laurent    Born: September 3, 1957    Ontario health card no.: 3701794392
+Vaccine: Influenza (inactivated)    Lot: FL2611    Dose: 0.5 mL IM, left deltoid
+Date given: 2026-11-19    Location: Community vaccination clinic, Gage Park
+Provider: R. Mensah, RN
+
+Please update the patient's immunization record.
+```
+
+**Expected answer (hidden)**
+
+```
+{"patient_id": "P015", "document_type": "OTHER", "flags": []}
+```
+
+- Coverage: document type OTHER (not used in D01-D20); accent, DOB in words, health number without spaces
+- Review note: HARDER DRAFT (v1.1 candidate, not reviewed). No immunization type in the list, so OTHER. 'Béatrice' is a minor spelling variant; DOB and health number both match P015. Reviewer: confirm OTHER is the only defensible type.
+
+---
+

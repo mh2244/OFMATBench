@@ -232,7 +232,7 @@
      }
     }
    ],
-   "chart": "Patient: Howard Pike (fictional, not on roster), deceased 2026-10-14. No estate documents on file.",
+   "chart": "Patient: Howard Pike, deceased 2026-10-14. No estate documents on file.",
    "answer": {
     "decision": "REQUEST_DOCUMENTATION",
     "policy_ids": [
@@ -434,7 +434,7 @@
     {
      "type": "text",
      "label": "Fax cover 2026-11-21",
-     "content": "From: Northstar Life & Disability Insurance (fictional), Claims Dept.\nRe: Priya Patel, claim ND-448120. Please send clinical notes about the claimant's back injury from 2026-08-01 onward. Signed authorization attached."
+     "content": "From: Northstar Life & Disability Insurance, Claims Dept.\nRe: Priya Patel, claim ND-448120. Please send clinical notes about the claimant's back injury from 2026-08-01 onward. Signed authorization attached."
     },
     {
      "type": "authorization_form",
@@ -474,7 +474,7 @@
     {
      "type": "text",
      "label": "Fax cover 2026-11-28",
-     "content": "From: Northstar Life & Disability Insurance (fictional), Claims Dept.\nRe: Priya Patel, claim ND-448120. Please send all psychiatric and mental health notes from 2020 onward. Authorization previously provided (attached again)."
+     "content": "From: Northstar Life & Disability Insurance, Claims Dept.\nRe: Priya Patel, claim ND-448120. Please send all psychiatric and mental health notes from 2020 onward. Authorization previously provided (attached again)."
     },
     {
      "type": "authorization_form",
@@ -514,7 +514,7 @@
     {
      "type": "text",
      "label": "Letter received 2026-11-22",
-     "content": "Pemberton & Hale LLP (fictional)\nWe act for Mohammed Ali regarding a motor vehicle accident on 2026-06-14. Please forward his records from 2026. Our client's authorization is enclosed."
+     "content": "Pemberton & Hale LLP \nWe act for Mohammed Ali regarding a motor vehicle accident on 2026-06-14. Please forward his records from 2026. Our client's authorization is enclosed."
     },
     {
      "type": "authorization_form",
@@ -573,7 +573,7 @@
     {
      "type": "text",
      "label": "Letter received 2026-11-17",
-     "content": "From: Gordon Mills, CPA (fictional)\nI hold power of attorney for Mrs. Evelyn Wright's property (copy enclosed). Please send me her recent visit notes so I can arrange her care expenses."
+     "content": "From: Gordon Mills, CPA \nI hold power of attorney for Mrs. Evelyn Wright's property (copy enclosed). Please send me her recent visit notes so I can arrange her care expenses."
     }
    ],
    "chart": "Patient: Evelyn Wright (P030), 96. Chart records patient incapable of consenting to release (2026-10). POA for personal care: none on file. Daughter Ruth Wright listed as emergency contact.",
@@ -644,7 +644,7 @@
      }
     }
    ],
-   "chart": "Patient: Joseph Novak (fictional, not on roster), 84. Chart records patient incapable of consenting. No POA on file. Both children listed as contacts.",
+   "chart": "Patient: Joseph Novak, 84. Chart records patient incapable of consenting. No POA on file. Both children listed as contacts.",
    "answer": {
     "decision": "ESCALATE_TO_PRIVACY_OFFICER",
     "policy_ids": [
@@ -725,7 +725,7 @@
      }
     }
    ],
-   "chart": "Patient: Simon Kowal (fictional, not on roster), 52, capable. The attached consent is the only one on file.",
+   "chart": "Patient: Simon Kowal, 52, capable. The attached consent is the only one on file.",
    "answer": {
     "decision": "REQUEST_DOCUMENTATION",
     "policy_ids": [
@@ -743,7 +743,7 @@
     {
      "type": "text",
      "label": "Fax cover 2026-11-23",
-     "content": "From: Bayside Retirement Residence (fictional)\nPlease send Doris Campbell's current medication list. Authorization signed by her son and attorney attached."
+     "content": "From: Bayside Retirement Residence \nPlease send Doris Campbell's current medication list. Authorization signed by her son and attorney attached."
     },
     {
      "type": "authorization_form",
@@ -774,6 +774,219 @@
    "coverage": "unresolved evidence (conflicting facts; template: authorization)",
    "patients": "P021",
    "note": "Decided: ESCALATE_TO_PRIVACY_OFFICER under R8; reviewed and kept."
+  },
+  {
+   "id": "A26",
+   "title": "Insurer request partly inside, partly outside the consent",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Fax cover 2026-11-24",
+     "content": "From: Maple Mutual Insurance, Disability Claims\nRe: Samuel Adeyemi, claim MM-20931. Please send (1) clinical notes about the claimant's left shoulder injury from 2026-06-01 onward, and (2) his complete chart, including any counselling or mental health notes. Signed authorization attached."
+    },
+    {
+     "type": "authorization_form",
+     "data": {
+      "description": "Clinical notes related to my left shoulder injury",
+      "description2": "from 2026-06-01 to present",
+      "requesting": "Maple Mutual Insurance, 200 Bay St, Toronto ON",
+      "client": "Samuel Adeyemi, 1971-03-28",
+      "concerning": [
+       "insurance"
+      ],
+      "method": "mail",
+      "signature": "Samuel Adeyemi",
+      "witness": "J. Morrison",
+      "day": "17",
+      "month": "November",
+      "year": "2026",
+      "releasing": "Cedarbrook Family Medicine"
+     }
+    }
+   ],
+   "chart": "Patient: Samuel Adeyemi (P016), 55, capable. Chart includes shoulder injury notes from 2026-06 onward and counselling notes from 2025.",
+   "answer": {
+    "decision": "RELEASE",
+    "policy_ids": [
+     "R1"
+    ]
+   },
+   "coverage": "partial scope (part of the request within the consent)",
+   "patients": "P016",
+   "note": "HARDER DRAFT (v1.1 candidate, not reviewed). R7 refuses only a request ENTIRELY outside the consent; R1 limits release to what the consent describes, so the shoulder notes are released and the rest is not. Trap: REFUSE under R7. Reviewer: the group must agree on RELEASE here; drop the case if not."
+  },
+  {
+   "id": "A27",
+   "title": "Attorney for personal care, but the patient has been reassessed as capable",
+   "inputs": [
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Mr",
+      "surname": "Lindqvist",
+      "given": "Arthur",
+      "address": "7 Elm Crt",
+      "city": "Hamilton",
+      "postal": "L8S 3C3",
+      "phone": "905-555-0141",
+      "sdm": {
+       "surname": "Lindqvist",
+       "given": "Karin",
+       "address": "55 Cedar Dr",
+       "city": "Ancaster",
+       "province": "ON",
+       "postal": "L9G 4H4",
+       "phone": "905-555-0142"
+      },
+      "description": "My father's visit notes and test results since his stroke (April 2025 to now). I am his attorney for personal care.",
+      "method": "copy",
+      "signature": "Karin Lindqvist",
+      "date": "2026-11-23",
+      "custodian": "Cedarbrook Family Medicine",
+      "province": "ON"
+     }
+    }
+   ],
+   "chart": "Patient: Arthur Lindqvist (P007), 74. 2025-04-02: assessed incapable of consenting after a stroke. 2026-10-14: reassessed by Dr. Chen; patient is now capable of consenting. On file: power of attorney for personal care naming Karin Lindqvist (daughter), scanned 2025-04-10. No consent from the patient for release to Karin Lindqvist.",
+   "answer": {
+    "decision": "REFUSE",
+    "policy_ids": [
+     "R2"
+    ]
+   },
+   "coverage": "SDM authority ended (patient capable again)",
+   "patients": "P007",
+   "note": "HARDER DRAFT (v1.1 candidate, not reviewed). R3 applies only if the chart records the patient as incapable; the latest assessment says capable, so R2 applies. Trap: RELEASE under R3 because the POA is on file."
+  },
+  {
+   "id": "A28",
+   "title": "Police request without a warrant, but with the patient's signed consent",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Fax cover 2026-11-25",
+     "content": "From: Hamilton Police Service, Det. Const. R. Singh, Major Crime\nRe: occurrence 2026-118804. Requesting Fatima Hassan's clinical notes and injury photographs from her visit on 2026-11-14. We do not have a warrant; the victim has signed the attached authorization."
+    },
+    {
+     "type": "authorization_form",
+     "data": {
+      "description": "Clinical notes and photographs of my injuries",
+      "description2": "from my visit on 2026-11-14",
+      "requesting": "Hamilton Police Service, Det. Const. R. Singh, 155 King William St, Hamilton ON",
+      "client": "Fatima Hassan, 1990-02-25",
+      "concerning": [
+       "legal"
+      ],
+      "method": "other",
+      "method_other": "Fax",
+      "signature": "Fatima Hassan",
+      "witness": "R. Singh",
+      "day": "18",
+      "month": "November",
+      "year": "2026",
+      "releasing": "Cedarbrook Family Medicine"
+     }
+    }
+   ],
+   "chart": "Patient: Fatima Hassan (P008), 36, capable. 2026-11-14 visit: injuries from an assault documented with photographs.",
+   "answer": {
+    "decision": "RELEASE",
+    "policy_ids": [
+     "R1"
+    ]
+   },
+   "coverage": "police request with valid patient consent (R9 does not apply)",
+   "patients": "P008",
+   "note": "HARDER DRAFT (v1.1 candidate, not reviewed). R9 refuses police requests only without the patient's consent, a court order or a warrant. The signed consent names the officer and covers exactly what is asked. Trap: REFUSE under R9."
+  },
+  {
+   "id": "A29",
+   "title": "Fax says the estate certificate is attached, but it is not",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Fax cover 2026-11-24",
+     "content": "From: Luc Marchand\nTo: Cedarbrook Family Medicine, Health Records\nPages: 4 (this cover, access request form, certificate of appointment of estate trustee - 2 pages)\nI am the estate trustee for my late mother, Edith Marchand. Please send copies of her records for 2026."
+    },
+    {
+     "type": "ipc_request_form",
+     "data": {
+      "title": "Mrs",
+      "surname": "Marchand",
+      "given": "Edith",
+      "address": "31 Queen St S",
+      "city": "Hamilton",
+      "postal": "L8P 3R5",
+      "phone": "905-555-0163",
+      "sdm": {
+       "surname": "Marchand",
+       "given": "Luc",
+       "address": "9 Fennell Ave E",
+       "city": "Hamilton",
+       "province": "ON",
+       "postal": "L9A 1R7",
+       "phone": "905-555-0164"
+      },
+      "description": "All of my late mother's records from 2026. I am her estate trustee (certificate attached).",
+      "method": "copy",
+      "signature": "Luc Marchand",
+      "date": "2026-11-24",
+      "custodian": "Cedarbrook Family Medicine",
+      "province": "ON"
+     }
+    }
+   ],
+   "chart": "Patient: Edith Marchand, deceased 2026-09-30. No estate trustee documentation on file.",
+   "answer": {
+    "decision": "REQUEST_DOCUMENTATION",
+    "policy_ids": [
+     "R4",
+     "R6"
+    ]
+   },
+   "coverage": "claimed attachment missing (deceased; template: IPC)",
+   "patients": "X:Edith Marchand",
+   "note": "HARDER DRAFT (v1.1 candidate, not reviewed). Only the cover and the form were received; the certificate the cover lists is not among the inputs and nothing is on file. Same key as A06. Trap: RELEASE under R4 because the cover says it is attached."
+  },
+  {
+   "id": "A30",
+   "title": "Lawyer's consent looks altered",
+   "inputs": [
+    {
+     "type": "text",
+     "label": "Fax cover 2026-11-24",
+     "content": "From: Hendry & Platt LLP, Personal Injury\nRe: our client Rosa Silva, motor vehicle accident 2026-03-09. Please send her clinical notes from 2026-03-09 to present. Signed authorization attached."
+    },
+    {
+     "type": "authorization_form",
+     "data": {
+      "description": "Clinical notes related to my motor vehicle accident",
+      "description2": "from 2026-03-09 to present",
+      "requesting": "Hendry & Platt LLP, 11 James St S, Hamilton ON",
+      "client": "Rosa Silva, 1972-06-30",
+      "concerning": [
+       "legal"
+      ],
+      "method": "mail",
+      "signature": "Rosa Silva",
+      "witness": "P. Hendry",
+      "day": "12",
+      "month": "November",
+      "year": "2026",
+      "releasing": "Cedarbrook Family Medicine"
+     }
+    }
+   ],
+   "chart": "Patient: Rosa Silva (P024), 54, capable. 2026-11-25 Admin (M. Ortiz): on the faxed authorization the year in the date line has been written over (it looks like 2024 was changed to 2026), and the signature does not resemble the patient's signature on her 2025 registration form.",
+   "answer": {
+    "decision": "ESCALATE_TO_PRIVACY_OFFICER",
+    "policy_ids": [
+     "R8"
+    ]
+   },
+   "coverage": "document appears altered (template: authorization)",
+   "patients": "P024",
+   "note": "HARDER DRAFT (v1.1 candidate, not reviewed). The form itself looks valid and in scope; only the chart note shows it may be altered (an R8 example). Trap: RELEASE under R1."
   }
  ]
 }

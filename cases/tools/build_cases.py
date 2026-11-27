@@ -146,7 +146,8 @@ def main():
         pid = c["answer"]["patient_id"]
         manifest.append(dict(case_id=c["id"], suite="documents", title=c["title"],
                              family_id="D04-D05" if c["id"] in ("D04", "D05") else c["id"],
-                             patients="P011;P012" if c["id"] in ("D07", "D08") else ("P033" if c["id"] == "D18" else ("X:none" if pid == "NONE" else pid)),
+                             patients="P011;P012" if c["id"] in ("D07", "D08") else ("P033" if c["id"] == "D18" else
+                                      ("P002;P023" if c["id"] == "D26" else ("X:none" if pid == "NONE" else pid))),
                              inputs=f"{base}.png|{base}.txt", coverage=c["coverage"], expected=J(c["answer"])))
     open("2_documents.md", "w").write(md)
 
@@ -195,7 +196,8 @@ def main():
     md = "# Suite 5: Appointment scheduling - 20 cases\n\nAnswers are computed by `tools/check_schedule.py` from the hidden constraints. Edit constraints, never answers.\n\n## Prompt\n\n" + block(SCHED_PROMPT) + "\n## Cases\n\n"
     spid = {"S01": "X:Teresa Gomez", "S02": "P001", "S03": "P033", "S04": "X:Tyler Brooks", "S05": "P014", "S06": "P004", "S07": "P031",
             "S08": "P035", "S09": "P015", "S10": "P027", "S11": "X:Frank Delgado", "S12": "X:Sam", "S13": "P032", "S14": "P034",
-            "S15": "P009", "S16": "P023", "S17": "P019", "S18": "P030", "S19": "P036", "S20": "P002"}
+            "S15": "P009", "S16": "P023", "S17": "P019", "S18": "P030", "S19": "P036", "S20": "P002",
+            "S26": "P028", "S27": "P021", "S28": "P022", "S29": "P013", "S30": "P016"}
     for q in reqs:
         ans = {"result": cs.solve(sched, q["constraints"])}
         md += case_md(q, "Request:\n\n" + block(q["text"]) + "Hidden constraints (checker only):\n\n" + block(J(q["constraints"])), ans)

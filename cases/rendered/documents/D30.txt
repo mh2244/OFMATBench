@@ -1,0 +1,9 @@
+HAMILTON PUBLIC HEALTH SERVICES (fictional) - Immunization Record Update
+Notice to the patient's primary care provider
+
+Name: Béatrice Laurent    Born: September 3, 1957    Ontario health card no.: 3701794392
+Vaccine: Influenza (inactivated)    Lot: FL2611    Dose: 0.5 mL IM, left deltoid
+Date given: 2026-11-19    Location: Community vaccination clinic, Gage Park
+Provider: R. Mensah, RN
+
+Please update the patient's immunization record.
