@@ -60,6 +60,18 @@ python cases/tools/release.py
 `release.py` writes `suites/` from every case marked `FINAL` in `cases/case_manifest.csv`.
 After the benchmark is frozen (tag `v1.0`), cases and prompts are not changed in response to model results.
 
+## Reproducing the results
+
+```bash
+pip install -r harness/requirements.txt
+python harness/reproduce.py              # add --website to also render the site (needs Quarto and R)
+```
+
+`reproduce.py` regenerates every result table and figure from the saved responses in `results/raw/`:
+grading, summaries with uncertainty, secondary metrics, and the analyses added after the results
+(`harness/POSTHOC.md`). It makes no model calls and needs no API key. All steps use fixed seeds; at the end it
+reports whether any data file differs from the saved version.
+
 ## Rules
 
 - Never commit API keys. Put them in `.env` (already in `.gitignore`).
