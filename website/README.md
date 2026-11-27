@@ -50,6 +50,5 @@ Search for `TODO(team)` in this folder. Main ones:
 
 - Rewrite all prose in the team's own words.
 - Contact person; full author names in the footer.
-- Check the hard voicemail condition labels.
 - Verify the GardenBench and Ontario form references.
 - Decide how the site is published and whether the repository becomes public.

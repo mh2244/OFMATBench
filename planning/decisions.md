@@ -90,6 +90,27 @@ Record each decision with a date so the group can see what is settled.
   "FICTIONAL TEST DATA" stamp (`STAMP` is now empty in the tools). v1.0 inputs keep the stamp the models saw.
   The docs still state that all data are fictional; models never see the docs.
 
+## Formal runs
+
+All runs used the settings frozen in `harness/models.yaml` (five models through OpenRouter with
+`data_collection: deny`, no tools, provider default temperature, `max_tokens` 4000, 5 runs per case). Counts and
+costs below are from `results/scores.csv`; times are Toronto time.
+
+- **Dev pilot (Nov 25, 4:38-4:39 pm):** 50 calls (10 dev cases, one run per model), $0.57. Used only to check the
+  harness; not reported.
+- **v1.0 test run (Nov 25, 4:54-5:40 pm):** 2,250 calls (90 cases x 5 models x 5 runs), $19.13, benchmark version
+  `53afca6956976e02`. 146 Gemini calls first failed with HTTP 403 because of a lifetime budget left on the
+  OpenRouter workspace from an earlier project; they were re-run after the limit was raised, and no infrastructure
+  errors remain. 23 responses came back empty after hitting the 4,000-token limit (`finish_reason = length`):
+  gemini-4-carbon 10, inkling 11, mimo-v2-6-pro 2. They are scored as wrong. Results: `results/summary/`.
+- **v1.1 hard-split run (Nov 26, 9:12-9:36 pm):** 1,250 calls (50 cases x 5 models x 5 runs), $11.72, benchmark
+  version `1a904a10f51a0b1c`. No infrastructure errors. 29 empty responses at the token limit: inkling 25,
+  gemini-4-carbon 2, mimo-v2-6-pro 2. Results: `results/summary_hard/`.
+- **Noted when reviewing the hard-split results:** several hard voicemails say a dose aloud and the prompt does not
+  say whether doses belong in the medication field, so answers that repeat the dose are graded wrong. The frozen
+  grade stands; a dose-insensitive rescoring is reported separately (see below).
+- Total reported cost of all runs: $31.42.
+
 ## Analyses added after the results (Nov 27, 2026)
 
 - Two analyses were specified in `harness/POSTHOC.md` before they were run. Neither makes model calls or changes

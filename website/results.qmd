@@ -264,22 +264,26 @@ paired |>
 #| fig-cap: >
 #|   **Noise and a cut-off number cause more errors than accented speech.**
 #|   Share of correct runs on each hard voicemail, averaged over the five models
-#|   (dot); small marks are individual models. Recordings marked with an
-#|   asterisk are affected by the medication-format issue described below.
+#|   (dot); small marks are individual models. Strong accent: Chinese-English
+#|   speakers; mild accent: a slow speaker with a light accent. Noise levels are
+#|   signal-to-noise ratios. Recordings marked with an asterisk are affected by
+#|   the medication-format issue described below.
+# Speaker accent and audio condition for each hard voicemail, from
+# suites/manifest.csv and cases/hard_split_drafts/recordings/processed/
+# conditions.json. An asterisk marks the medication-format issue.
 vm_conditions <- tibble::tribble(
   ~case_id, ~condition,
-  "V21", "Accented speech, quiet room",
-  "V22", "Quiet room, sound-alike drug <U+2020>",
-  "V23", "Accented speech, phone line",
-  "V24", "Accented speech, phone line",
-  "V25", "TV noise, 15 dB <U+2020>",
-  "V26", "Street noise, 5 dB",
-  "V27", "Restaurant noise, 5 dB <U+2020>",
+  "V21", "Strong accent, quiet room",
+  "V22", "Strong accent, quiet room, sound-alike drug *",
+  "V23", "Strong accent, phone line",
+  "V24", "Strong accent, phone line",
+  "V25", "TV noise, 15 dB *",
+  "V26", "Mild accent, street noise, 5 dB",
+  "V27", "Mild accent, restaurant noise, 5 dB *",
   "V28", "Street noise, 3 dB",
-  "V29", "TV noise 10 dB and phone line",
+  "V29", "TV noise 10 dB, then phone line",
   "V30", "Fast speech, number cut off"
 )
-# TODO(team): check these descriptions against conditions.json and the scripts.
 
 vm <- per_case |>
   filter(split == "hard", suite == "voicemail") |>
