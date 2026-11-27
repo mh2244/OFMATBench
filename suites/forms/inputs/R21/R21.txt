@@ -1,0 +1,11 @@
+CHART EXTRACT
+Patient: Tomasz Wierzbicki   DOB: 1962-03-09   Sex: M
+Health number: 5128 663 090   Version code: TW
+Physician: Dr. Amara Okonkwo
+Problems: focal epilepsy (since 2004); hypertension; GERD.
+Medications: amlodipine 5 mg daily; pantoprazole 40 mg daily; phenytoin 300 mg at bedtime; acetaminophen 500 mg as needed; vitamin D3 1000 IU daily.
+
+ORDER
+2026-11-28 Dr. Okonkwo: CBC, creatinine, ALT, lipid assessment, vitamin D.
+2026-11-29 Addendum, Dr. Okonkwo: please add HbA1c.
+2026-11-30 Addendum, Dr. Okonkwo: cancel the lipid assessment (done at the cardiology clinic last month).

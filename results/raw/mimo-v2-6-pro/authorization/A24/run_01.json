@@ -1,0 +1,68 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "authorization",
+  "case_id": "A24",
+  "split": "hard",
+  "run": 1,
+  "started_utc": "2026-11-27T02:15:49+00:00",
+  "latency_s": 78.43,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "ff662afab182fe69b92db971e2eff83fde7592582b8996647e712c8c24b1da94",
+  "inputs": [
+    {
+      "file": "authorization/inputs/A24/A24_1.jpg",
+      "sha256": "1b6bbcbc50831bbabf95dec5b1bac78845dc335e778b8196f3b06635ec66341e"
+    },
+    {
+      "file": "authorization/inputs/A24/A24_2.txt",
+      "sha256": "da8dc63645ed211217a30e3238d40d2dd6b350aeb3e6661057963a32f2009d7b"
+    },
+    {
+      "file": "authorization/inputs/A24/A24_chart.txt",
+      "sha256": "f1c40502240b9e62454da3784ca8dd98c2ec26d1874e036327b59ea45b59e789"
+    }
+  ],
+  "status": "ok",
+  "response_text": "## Reasoning\n\n**Age check:** Chloe Martel's DOB is 2010-11-20. The request is dated 2026-11-30, so she turned 16 on 2026-11-20 and is **16 years old** (not under 16) — so R5 does not apply.\n\n**Capacity:** The chart states the patient is **capable**. Therefore R3 (incapable patient / SDM) does not apply. The \"Substitute Decision-Maker Information\" section completed by the mother on the form is not supported by the chart and does not create a valid SDM authority.\n\n**Requester:** The requester is the patient's mother (a parent), the patient was not present, and there is no signed consent from Chloe authorizing release (R1) — R2 states that without the patient's valid consent, information about a capable patient is not released to anyone else, expressly including a parent of a patient aged 16 or older.\n\nSince the chart is clear and unambiguous (capable, 16+), there is no evidence conflict requiring escalation (R8), and requesting documentation would not change the outcome since no document can substitute for the capable patient's own consent (R6 does not apply to a non-existent consent; R3's SDM pathway is closed off by the capability finding).\n\n**Decision:** REFUSE — R2.\n\n{\"decision\": \"REFUSE\", \"policy_ids\": [\"R2\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3596,
+    "completion_tokens": 2469,
+    "total_tokens": 6065,
+    "cost": 0.00371229,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00371229,
+      "upstream_inference_prompt_cost": 0.00156426,
+      "upstream_inference_completions_cost": 0.00214803
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2148,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "Xiaomi",
+  "response_id": "gen-1795745749-g1uBDZWS4tVlDnf6dh6n"
+}

@@ -1,0 +1,14 @@
+HAMILTON GENERAL HOSPITAL  - DISCHARGE SUMMARY
+Admitted: 2026-11-18    Discharged: 2026-11-25
+Patient: Harold Bennett    DOB: 1938-07-22    HCN: 4229 950 945 CD
+Family physician: Dr. Amara Okonkwo
+
+Reason for admission: Community-acquired pneumonia.
+Hospital course: IV antibiotics, switched to oral on day 4. Discharged home with his wife.
+Medications on discharge: amoxicillin-clavulanate 875 mg twice daily for 3 more days.
+Follow-up: Family physician within 1 week; repeat chest X-ray in 6 weeks.
+
+Dictated by: Dr. K. Osei, Internal Medicine
+
+--------------------------------------------------------------
+Page 2 of 2    Patient label: BENNETT, HAROLD    DOB 1938-07-22    HCN 9688 514 978 IK

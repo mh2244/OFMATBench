@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "voicemail",
+  "case_id": "V28",
+  "split": "hard",
+  "run": 1,
+  "started_utc": "2026-11-27T02:15:33+00:00",
+  "latency_s": 6.151,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V28/V28.mp3",
+      "sha256": "ac80ea8569774e0ae575cbc2a364b10c3a6116ff3a63e1b587570587ed180d1c"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"FORMS_OR_RECORDS\"], \"caller_name\": \"Sarah Linqvist\", \"patient_name\": \"Sarah Linqvist\", \"patient_dob\": \"2000-05-11\", \"callback_number\": null, \"medications\": [], \"priority\": \"ROUTINE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 437,
+    "completion_tokens": 420,
+    "total_tokens": 857,
+    "cost": 0.0004058766,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 240,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0004058766,
+      "upstream_inference_prompt_cost": 7.70166e-05,
+      "upstream_inference_completions_cost": 0.00032886
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 348,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "DeepInfra",
+  "response_id": "gen-1795745733-Ugz318Amx7u52RBfxIDl"
+}

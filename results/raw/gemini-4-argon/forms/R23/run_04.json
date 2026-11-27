@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "forms",
+  "case_id": "R23",
+  "split": "hard",
+  "run": 4,
+  "started_utc": "2026-11-27T02:26:48+00:00",
+  "latency_s": 5.425,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R23/R23.txt",
+      "sha256": "4dd11b1b60c3f25736d8bbf005727ac247947a0cf0054f4ed723efc44b0bc7de"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"patient_last_name\": \"Okafor\",\n  \"patient_first_names\": \"Desmond\",\n  \"health_number\": \"7742018365\",\n  \"version_code\": \"DO\",\n  \"date_of_birth\": \"1957-07-30\",\n  \"sex\": \"M\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"CBC\",\n    \"Other: Ferritin\",\n    \"Other: TSH\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"INSURED\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 707,
+    "completion_tokens": 159,
+    "total_tokens": 866,
+    "cost": 0.003004,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.003004,
+      "upstream_inference_prompt_cost": 0.001414,
+      "upstream_inference_completions_cost": 0.00159
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795746408-5G94ypmYteP1hjZm07Tk"
+}

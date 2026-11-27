@@ -1,0 +1,64 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "scheduling",
+  "case_id": "S24",
+  "split": "hard",
+  "run": 3,
+  "started_utc": "2026-11-27T02:22:27+00:00",
+  "latency_s": 11.107,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "7cb7856b9893cb43b798bf66e7dde87b45ca7472bfc2203de23740ed6c38c195",
+  "inputs": [
+    {
+      "file": "scheduling/inputs/S24/S24_request.txt",
+      "sha256": "df29ae9f3be3a7101b4ce0206422d04c0331c9752b9a4c20a8045717346958eb"
+    },
+    {
+      "file": "scheduling/inputs/S24/schedule.json",
+      "sha256": "5ed89f493c4c1a5d68d51dcd5a95eec869689160d2c0077d1089d86033eb8352"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"result\": \"INSUFFICIENT_INFO\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 31479,
+    "completion_tokens": 399,
+    "total_tokens": 31878,
+    "cost": 0.0110405,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 29425,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0110405,
+      "upstream_inference_prompt_cost": 0.0070505,
+      "upstream_inference_completions_cost": 0.00399
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 385,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795746147-DtwYoT4SreXDNKOqaTkT"
+}

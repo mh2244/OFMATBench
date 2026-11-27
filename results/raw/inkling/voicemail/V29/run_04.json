@@ -1,0 +1,60 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "voicemail",
+  "case_id": "V29",
+  "split": "hard",
+  "run": 4,
+  "started_utc": "2026-11-27T02:28:26+00:00",
+  "latency_s": 2.855,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V29/V29.mp3",
+      "sha256": "d380a956496973924176582e73d1d7443636c15c318d8f921657f071969a1749"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"BOOK_APPOINTMENT\"], \"caller_name\": \"Emma Clark\", \"patient_name\": \"Emma Clark\", \"patient_dob\": \"1987-02-02\", \"callback_number\": \"416-555-2185\", \"medications\": [], \"priority\": \"ROUTINE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 274,
+    "completion_tokens": 451,
+    "total_tokens": 725,
+    "cost": 0.0025838,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": null,
+      "upstream_inference_prompt_cost": 0.0003288,
+      "upstream_inference_completions_cost": 0.002255
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Modal",
+  "response_id": "gen-1795746506-1PD4nuVpKSjnNa61QUE7"
+}

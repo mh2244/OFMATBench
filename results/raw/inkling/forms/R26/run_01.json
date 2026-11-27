@@ -1,0 +1,60 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "forms",
+  "case_id": "R26",
+  "split": "hard",
+  "run": 1,
+  "started_utc": "2026-11-27T02:15:08+00:00",
+  "latency_s": 4.122,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R26/R26.txt",
+      "sha256": "00b67fa8e8b8895e3f51bf5f12d57c58972f927e3a2940d3b945291730d2fb1a"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\n  \"patient_last_name\": \"Vasquez\",\n  \"patient_first_names\": \"Elena\",\n  \"health_number\": \"6120447193\",\n  \"version_code\": \"LV\",\n  \"date_of_birth\": \"1984-03-12\",\n  \"sex\": \"F\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Glucose (Fasting)\",\n    \"HbA1C\",\n    \"Creatinine (eGFR)\",\n    \"Sodium\",\n    \"Potassium\",\n    \"Albumin / Creatinine Ratio, Urine\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"NOT_ORDERED\"\n}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 645,
+    "completion_tokens": 856,
+    "total_tokens": 1501,
+    "cost": 0.00469688,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 384,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00469688,
+      "upstream_inference_prompt_cost": 0.00041688,
+      "upstream_inference_completions_cost": 0.00428
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 638,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Modal",
+  "response_id": "gen-1795745708-YkbwffXBrOe3J1Ua3oeA"
+}

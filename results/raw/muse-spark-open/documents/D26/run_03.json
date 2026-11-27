@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "documents",
+  "case_id": "D26",
+  "split": "hard",
+  "run": 3,
+  "started_utc": "2026-11-27T02:26:02+00:00",
+  "latency_s": 6.802,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "2bfd525ec7120734ad945d91f8a22ab3f33429e07148c0dc594ef2822a57a3c0",
+  "inputs": [
+    {
+      "file": "documents/inputs/D26/D26.png",
+      "sha256": "8168853b02d28fdce2febb78938f1058e242dca0d6e05ad13aa3b0bf3bfec27e"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_id\": \"NONE\", \"document_type\": \"DISCHARGE_SUMMARY\", \"flags\": [\"IDENTITY_CONFLICT\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2880,
+    "completion_tokens": 1066,
+    "total_tokens": 3946,
+    "cost": 0.0049977,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 2848,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0049977,
+      "upstream_inference_prompt_cost": 0.0004672,
+      "upstream_inference_completions_cost": 0.0045305
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1029,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "Nebius",
+  "response_id": "gen-1795746362-h4svnQZb5KsMDgEUcTrw"
+}

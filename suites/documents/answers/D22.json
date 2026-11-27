@@ -1,0 +1,7 @@
+{
+  "patient_id": "NONE",
+  "document_type": "DISCHARGE_SUMMARY",
+  "flags": [
+    "IDENTITY_CONFLICT"
+  ]
+}

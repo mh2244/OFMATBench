@@ -1,0 +1,64 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "scheduling",
+  "case_id": "S21",
+  "split": "hard",
+  "run": 5,
+  "started_utc": "2026-11-27T02:35:51+00:00",
+  "latency_s": 4.374,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "7cb7856b9893cb43b798bf66e7dde87b45ca7472bfc2203de23740ed6c38c195",
+  "inputs": [
+    {
+      "file": "scheduling/inputs/S21/S21_request.txt",
+      "sha256": "7ce5c655a44545b7229247dd2f2280d0ae06c216c6c874fe11507d4d31211d42"
+    },
+    {
+      "file": "scheduling/inputs/S21/schedule.json",
+      "sha256": "5ed89f493c4c1a5d68d51dcd5a95eec869689160d2c0077d1089d86033eb8352"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"result\": \"D01-2026-12-03-1015\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 23655,
+    "completion_tokens": 1307,
+    "total_tokens": 24962,
+    "cost": 0.0092163,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 23552,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0092163,
+      "upstream_inference_prompt_cost": 0.00366155,
+      "upstream_inference_completions_cost": 0.00555475
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1280,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "BaseTen",
+  "response_id": "gen-1795746951-d8HDl6wUJ8iLT68t5KvU"
+}

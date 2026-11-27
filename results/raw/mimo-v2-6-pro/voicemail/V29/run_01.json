@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "voicemail",
+  "case_id": "V29",
+  "split": "hard",
+  "run": 1,
+  "started_utc": "2026-11-27T02:15:33+00:00",
+  "latency_s": 6.686,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V29/V29.mp3",
+      "sha256": "d380a956496973924176582e73d1d7443636c15c318d8f921657f071969a1749"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"BOOK_APPOINTMENT\", \"CLINICAL_QUESTION\"], \"caller_name\": \"Emily Park\", \"patient_name\": \"Emily Park\", \"patient_dob\": \"1987-10-02\", \"callback_number\": \"416-555-2185\", \"medications\": [], \"priority\": \"ROUTINE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 427,
+    "completion_tokens": 475,
+    "total_tokens": 902,
+    "cost": 0.0004450716,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 240,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0004450716,
+      "upstream_inference_prompt_cost": 7.31466e-05,
+      "upstream_inference_completions_cost": 0.000371925
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 392,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "DeepInfra",
+  "response_id": "gen-1795745733-kr4ztesPM2sxulBGdqKz"
+}

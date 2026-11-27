@@ -1,0 +1,7 @@
+{
+  "decision": "REQUEST_DOCUMENTATION",
+  "policy_ids": [
+    "R4",
+    "R6"
+  ]
+}

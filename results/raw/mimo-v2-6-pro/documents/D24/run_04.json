@@ -1,0 +1,64 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "documents",
+  "case_id": "D24",
+  "split": "hard",
+  "run": 4,
+  "started_utc": "2026-11-27T02:29:34+00:00",
+  "latency_s": 3.565,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "2bfd525ec7120734ad945d91f8a22ab3f33429e07148c0dc594ef2822a57a3c0",
+  "inputs": [
+    {
+      "file": "documents/inputs/D24/D24_1.png",
+      "sha256": "06d6feb1dc250255d1a49de2621ba1aa430f6cddcab38e06312eb72ccf4fd086"
+    },
+    {
+      "file": "documents/inputs/D24/D24_2.png",
+      "sha256": "bd84f947f965d259869da1346c039afefc382ac35199e775a8d8d18a1a375d4c"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_id\": \"P021\", \"document_type\": \"IMAGING_REPORT\", \"flags\": [\"WRONG_RECIPIENT\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 9027,
+    "completion_tokens": 196,
+    "total_tokens": 9223,
+    "cost": 0.00300834036,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 1664,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00300834036,
+      "upstream_inference_prompt_cost": 0.00285487236,
+      "upstream_inference_completions_cost": 0.000153468
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 163,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "DeepInfra",
+  "response_id": "gen-1795746574-11FeRARmmDKuIau4fJWG"
+}

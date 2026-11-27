@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "voicemail",
+  "case_id": "V22",
+  "split": "hard",
+  "run": 3,
+  "started_utc": "2026-11-27T02:25:02+00:00",
+  "latency_s": 18.608,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V22/V22.mp3",
+      "sha256": "7549d821f126c882e0a0b58fd3ff9116fb1ae3fa5c49032693e55b78e25103f3"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"PRESCRIPTION_RENEWAL\"], \"caller_name\": \"Linda Shen\", \"patient_name\": \"Linda Shen\", \"patient_dob\": \"1963-03-02\", \"callback_number\": \"647-555-0192\", \"medications\": [\"Sercel 130 mg\"], \"priority\": \"ROUTINE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 522,
+    "completion_tokens": 737,
+    "total_tokens": 1259,
+    "cost": 0.00086826,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00086826,
+      "upstream_inference_prompt_cost": 0.00022707,
+      "upstream_inference_completions_cost": 0.00064119
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 649,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "Xiaomi",
+  "response_id": "gen-1795746302-uPZFPvmcJv0dERB89YF7"
+}

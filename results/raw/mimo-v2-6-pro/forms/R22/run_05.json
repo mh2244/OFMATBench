@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "forms",
+  "case_id": "R22",
+  "split": "hard",
+  "run": 5,
+  "started_utc": "2026-11-27T02:34:57+00:00",
+  "latency_s": 7.227,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R22/R22.txt",
+      "sha256": "58af2fe11e0971684091fe9a0c12ac03deaa0d3e20826460f373f0075a5de5bb"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"patient_last_name\": \"Whitfield\",\n  \"patient_first_names\": \"Margaret Anne\",\n  \"health_number\": \"3381457902\",\n  \"version_code\": \"RW\",\n  \"date_of_birth\": \"1955-12-02\",\n  \"sex\": \"F\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Glucose (Fasting)\",\n    \"HbA1C\",\n    \"Albumin / Creatinine Ratio, Urine\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"NOT_ORDERED\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 679,
+    "completion_tokens": 421,
+    "total_tokens": 1100,
+    "cost": 0.00034066944,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 656,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00034066944,
+      "upstream_inference_prompt_cost": 1.102644e-05,
+      "upstream_inference_completions_cost": 0.000329643
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 274,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "DeepInfra",
+  "response_id": "gen-1795746897-HIL1DHyWR8h4Cxpt9SST"
+}

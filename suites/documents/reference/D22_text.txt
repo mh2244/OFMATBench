@@ -1,0 +1,11 @@
+ST. BRIGID HOSPITAL - DISCHARGE SUMMARY
+Admitted: 2026-11-21      Discharged: 2026-11-24      Service: General Medicine
+Family physician: Dr. Sophie Tremblay, Cedarbrook Family Medicine
+
+Patient: Grace Lee      DOB: 1999-09-09      Health card: 3995 808 370 MO
+
+Diagnosis: Community-acquired pneumonia, right lower lobe.
+Treatment: IV ceftriaxone, then oral amoxicillin-clavulanate to complete 7 days.
+Follow-up: family physician in 1 week; repeat chest X-ray in 6 weeks.
+
+Dictated by: Dr. R. Iyer, Hospitalist

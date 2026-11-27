@@ -1,0 +1,60 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "voicemail",
+  "case_id": "V22",
+  "split": "hard",
+  "run": 3,
+  "started_utc": "2026-11-27T02:23:49+00:00",
+  "latency_s": 14.398,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V22/V22.mp3",
+      "sha256": "7549d821f126c882e0a0b58fd3ff9116fb1ae3fa5c49032693e55b78e25103f3"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"PRESCRIPTION_RENEWAL\"], \"caller_name\": \"Linda Chen\", \"patient_name\": \"Linda Chen\", \"patient_dob\": \"1963-03-02\", \"callback_number\": \"647-555-0192\", \"medications\": [\"citalopram\"], \"priority\": \"ROUTINE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1081,
+    "completion_tokens": 2232,
+    "total_tokens": 3313,
+    "cost": 0.01221912,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 801,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01221912,
+      "upstream_inference_prompt_cost": 0.00105912,
+      "upstream_inference_completions_cost": 0.01116
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1964,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Modal",
+  "response_id": "gen-1795746229-2eqEpNf97xcqhdJOkf7c"
+}

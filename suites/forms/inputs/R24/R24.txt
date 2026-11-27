@@ -1,0 +1,9 @@
+CHART EXTRACT
+Patient: Raj Malhotra   DOB: 1984-09-17   Sex: M
+Health number: 2290 576 431   Version code: RM
+Physician: Dr. Amara Okonkwo
+2026-11-24 Visit: chemical splash and fume exposure at work (solvent spill at the Hamilton paint plant where he works). Employer filed a WSIB claim; claim number W-2026-118437.
+Problems: asthma.
+
+ORDER
+2026-12-01 Dr. Okonkwo: baseline bloodwork after the exposure: CBC, creatinine, ALT, urinalysis.

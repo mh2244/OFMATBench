@@ -31,8 +31,10 @@ A model receives `prompt.txt` plus every file in `inputs/<case>/`. Nothing else.
 
 ## Splits
 
-Each suite has 20 cases: 2 `dev` cases for debugging the harness and 18 `test` cases for reported results.
-Scores are reported on the test cases only.
+Each suite has 20 v1.0 cases (2 `dev` cases for debugging the harness and 18 `test` cases for reported results)
+plus up to 10 `hard` cases (numbered 21–30), built after the v1.0 results with the same prompts and answers format.
+Test and hard results are reported separately; dev cases are not reported. Hard-split documents may have several
+pages (`<case>_1`, `<case>_2`).
 
-All patients, clinics, staff and organizations are fictional. Filled forms carry a
-"FICTIONAL TEST DATA - OFMATBench" stamp.
+All patients, clinics, staff and organizations are fictional. v1.0 filled forms carry a
+"FICTIONAL TEST DATA - OFMATBench" stamp; hard-split cases do not.

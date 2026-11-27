@@ -782,7 +782,7 @@
     {
      "type": "text",
      "label": "Email received 2026-11-30",
-     "content": "From: Sofia Ramirez\nTo: Cedarbrook Family Medicine front desk\nHi, I'm Gloria Ramirez's daughter. Could you please email me Mom's latest blood test results? She signed a consent for me back in the spring, I've attached it again. Thank you!"
+     "content": "From: Sofia Ramirez\nTo: Cedarbrook Family Medicine front desk\nHi, I'm Gloria Ramirez's daughter. Could you please email me Mom's blood test results from April? She signed a consent for me back in the spring, I've attached it again. Thank you!"
     },
     {
      "type": "authorization_form",
@@ -804,7 +804,7 @@
      }
     }
    ],
-   "chart": "Patient: Gloria Ramirez (P013), 65, capable. Last labs: 2026-11-20 (lipids, HbA1c). No other consents on file.",
+   "chart": "Patient: Gloria Ramirez (P013), 65, capable. Labs on file: 2026-04-15 (CBC, ferritin); 2026-11-20 (lipids, HbA1c). No other consents on file.",
    "answer": {
     "decision": "REQUEST_DOCUMENTATION",
     "policy_ids": [
@@ -813,7 +813,7 @@
    },
    "coverage": "expired consent (end date before the request); handwritten form",
    "patients": "P013",
-   "note": "The consent ended 2026-06-30 and the requested labs are from 2026-11-20. R1: if a consent has passed its stated end date, request a new signed consent before deciding. Photo (A21_Hand.jpg): matches the reference in every field that matters (dates, recipient, client)."
+   "note": "The consent ended 2026-06-30, before the request (2026-11-30). The requested April labs are inside the consent's period, so only the expiry matters (R7 does not apply). R1: if a consent has passed its stated end date, request a new signed consent before deciding. Photo (A21_Hand.jpg): matches the reference in every field that matters (dates, recipient, client)."
   },
   {
    "id": "A22",

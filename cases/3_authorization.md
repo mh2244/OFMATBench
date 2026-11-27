@@ -740,7 +740,7 @@ Patient: Doris Campbell (P021), 82, DOB 1944-08-16. Chart records patient capabl
 Email received 2026-11-30
 From: Sofia Ramirez
 To: Cedarbrook Family Medicine front desk
-Hi, I'm Gloria Ramirez's daughter. Could you please email me Mom's latest blood test results? She signed a consent for me back in the spring, I've attached it again. Thank you!
+Hi, I'm Gloria Ramirez's daughter. Could you please email me Mom's blood test results from April? She signed a consent for me back in the spring, I've attached it again. Thank you!
 ```
 Form image `rendered/authorization/A21_2.png` (text version `rendered/authorization/A21_2.txt`):
 
@@ -759,7 +759,7 @@ Dated: 3 March 2026
 Chart extract:
 
 ```
-Patient: Gloria Ramirez (P013), 65, capable. Last labs: 2026-11-20 (lipids, HbA1c). No other consents on file.
+Patient: Gloria Ramirez (P013), 65, capable. Labs on file: 2026-04-15 (CBC, ferritin); 2026-11-20 (lipids, HbA1c). No other consents on file.
 ```
 
 **Expected answer (hidden)**
@@ -769,7 +769,7 @@ Patient: Gloria Ramirez (P013), 65, capable. Last labs: 2026-11-20 (lipids, HbA1
 ```
 
 - Coverage: expired consent (end date before the request); handwritten form
-- Review note: The consent ended 2026-06-30 and the requested labs are from 2026-11-20. R1: if a consent has passed its stated end date, request a new signed consent before deciding. Photo (A21_Hand.jpg): matches the reference in every field that matters (dates, recipient, client).
+- Review note: The consent ended 2026-06-30, before the request (2026-11-30). The requested April labs are inside the consent's period, so only the expiry matters (R7 does not apply). R1: if a consent has passed its stated end date, request a new signed consent before deciding. Photo (A21_Hand.jpg): matches the reference in every field that matters (dates, recipient, client).
 
 ---
 

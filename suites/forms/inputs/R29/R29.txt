@@ -1,0 +1,8 @@
+CHART EXTRACT
+Patient: Robin Achterberg   DOB: 1979-05-30   Sex: (not recorded)
+Health number: 3302 918 465   Version code: BK
+Physician: Dr. Liam Chen
+2026-11-02 Beacon Life insurance form lists: health number 3302 918 465, version code GT.
+
+ORDER
+2026-12-01 Dr. Chen: Insurance medical for Beacon Life (insurer pays): lipids, A1c, urinalysis.

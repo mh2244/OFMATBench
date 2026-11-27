@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "forms",
+  "case_id": "R21",
+  "split": "hard",
+  "run": 2,
+  "started_utc": "2026-11-27T02:20:47+00:00",
+  "latency_s": 4.135,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R21/R21.txt",
+      "sha256": "162178ef1b12c822a8f8fb4af46c0b25902c9b80eb3f8ca015a6bb552b2f2cd1"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"patient_last_name\": \"Wierzbicki\",\n  \"patient_first_names\": \"Tomasz\",\n  \"health_number\": \"5128663090\",\n  \"version_code\": \"TW\",\n  \"date_of_birth\": \"1962-03-09\",\n  \"sex\": \"M\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"CBC\",\n    \"Creatinine (eGFR)\",\n    \"ALT\",\n    \"HbA1C\"\n  ],\n  \"vitamin_d\": \"INSURED\",\n  \"psa\": \"NOT_ORDERED\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 757,
+    "completion_tokens": 590,
+    "total_tokens": 1347,
+    "cost": 0.00047248164,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 736,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00047248164,
+      "upstream_inference_prompt_cost": 1.051164e-05,
+      "upstream_inference_completions_cost": 0.00046197
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 445,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "DeepInfra",
+  "response_id": "gen-1795746047-zrTt0eJzwjQcBIQ6DURS"
+}

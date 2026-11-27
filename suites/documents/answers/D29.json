@@ -1,0 +1,7 @@
+{
+  "patient_id": "P020",
+  "document_type": "CONSULT_LETTER",
+  "flags": [
+    "WRONG_RECIPIENT"
+  ]
+}
