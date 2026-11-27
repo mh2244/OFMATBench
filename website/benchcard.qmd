@@ -194,7 +194,7 @@ Similar benchmarks
   health record system; OFMATBench uses single calls with no tools.
 - **DocVQA** [@mathew2021docvqa] asks questions about document images;
   OFMATBench asks the model to act on them.
-- **GardenBench** [@gardenbench2026] runs short daily tests of general model
+- **GardenBench** [@cumminsmburu2026gardenbench] runs short daily tests of general model
   ability; OFMATBench adds repeated runs and intervals.
 :::
 :::

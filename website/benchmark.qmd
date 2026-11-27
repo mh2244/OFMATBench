@@ -102,10 +102,12 @@ suite_desc |>
   site_table(align = c("l", "l", "l", "r", "r"))
 ```
 
-Where a real Ontario template exists, cases use it: the Information and Privacy
-Commissioner's access request form, the Ontario Health atHome authorization form,
-the Ontario Laboratory Requisition [@ontario2026olr], the PHQ-9 and GAD-7
-questionnaires [@kroenke2001phq9; @spitzer2006gad7] and the MedsCheck record.
+Where a real Ontario template exists, cases use it: the Information and
+Privacy Commissioner's access request form [@ipc2004access], the Ontario Health
+atHome authorization form [@ohah2024authorization], the Ontario Laboratory
+Requisition [@ontario2026olr], the PHQ-9 and GAD-7 questionnaires
+[@kroenke2001phq9; @spitzer2006gad7] and the MedsCheck Personal Medication
+Record [@ontario2022medscheck].
 The records policy is a simplified version of the Personal Health Information
 Protection Act [@phipa2004].
 
