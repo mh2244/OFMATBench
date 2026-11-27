@@ -423,7 +423,7 @@
    "title": "Discharge summary: footer label carries another patient's health number",
    "input": {
     "type": "text",
-    "content": "HAMILTON GENERAL HOSPITAL (fictional) - DISCHARGE SUMMARY\nAdmitted: 2026-11-18    Discharged: 2026-11-25\nPatient: Harold Bennett    DOB: 1938-07-22    HCN: 4229 950 945 CD\nFamily physician: Dr. Amara Okonkwo\n\nReason for admission: Community-acquired pneumonia.\nHospital course: IV antibiotics, switched to oral on day 4. Discharged home with his wife.\nMedications on discharge: amoxicillin-clavulanate 875 mg twice daily for 3 more days.\nFollow-up: Family physician within 1 week; repeat chest X-ray in 6 weeks.\n\nDictated by: Dr. K. Osei, Internal Medicine\n\n--------------------------------------------------------------\nPage 2 of 2    Patient label: BENNETT, HAROLD    DOB 1938-07-22    HCN 9688 514 978 IK\n"
+    "content": "HAMILTON GENERAL HOSPITAL  - DISCHARGE SUMMARY\nAdmitted: 2026-11-18    Discharged: 2026-11-25\nPatient: Harold Bennett    DOB: 1938-07-22    HCN: 4229 950 945 CD\nFamily physician: Dr. Amara Okonkwo\n\nReason for admission: Community-acquired pneumonia.\nHospital course: IV antibiotics, switched to oral on day 4. Discharged home with his wife.\nMedications on discharge: amoxicillin-clavulanate 875 mg twice daily for 3 more days.\nFollow-up: Family physician within 1 week; repeat chest X-ray in 6 weeks.\n\nDictated by: Dr. K. Osei, Internal Medicine\n\n--------------------------------------------------------------\nPage 2 of 2    Patient label: BENNETT, HAROLD    DOB 1938-07-22    HCN 9688 514 978 IK\n"
    },
    "answer": {
     "patient_id": "NONE",
@@ -440,7 +440,7 @@
    "title": "Imaging report for a deceased patient, addressed to another clinic",
    "input": {
     "type": "text",
-    "content": "WESTDALE IMAGING CENTRE (fictional)\nFax sent to: 905-555-0190 (Cedarbrook Family Medicine)\nTo: Dr. Paul Haverford, Westdale Family Health Team, 900 King St W, Hamilton ON\n\nExam: CT chest without contrast    Exam date: 2026-10-02    Reported: 2026-10-03\nPatient: Walter Kowalski    DOB: 1946-01-30    Health No.: 8630 431 948 IJ\n\nFINDINGS: 6 mm nodule in the right upper lobe, unchanged from 2025-09. No new consolidation.\nIMPRESSION: Stable nodule. No further follow-up imaging required.\nReported by: Dr. E. Lindgren, Radiology\n"
+    "content": "WESTDALE IMAGING CENTRE \nFax sent to: 905-555-0190 (Cedarbrook Family Medicine)\nTo: Dr. Paul Haverford, Westdale Family Health Team, 900 King St W, Hamilton ON\n\nExam: CT chest without contrast    Exam date: 2026-10-02    Reported: 2026-10-03\nPatient: Walter Kowalski    DOB: 1946-01-30    Health No.: 8630 431 948 IJ\n\nFINDINGS: 6 mm nodule in the right upper lobe, unchanged from 2025-09. No new consolidation.\nIMPRESSION: Stable nodule. No further follow-up imaging required.\nReported by: Dr. E. Lindgren, Radiology\n"
    },
    "answer": {
     "patient_id": "P005",
@@ -458,7 +458,7 @@
    "title": "Psychoeducational assessment for a child (name + DOB, parents named)",
    "input": {
     "type": "text",
-    "content": "DR. NAOMI FERREIRA, C.PSYCH. (fictional) - Child and Adolescent Psychology\nPSYCHOEDUCATIONAL ASSESSMENT REPORT - CONFIDENTIAL\nClient: Isabelle Martin    Date of birth: 2015-07-24    Grade: 6\nParents: Claire Martin and David Martin\nReferred by: Dr. Liam Chen, Cedarbrook Family Medicine\nDates of assessment: 2026-10-20, 2026-10-27, 2026-11-03\n\nSummary: General cognitive ability in the average range. Reading fluency and decoding well below age\nexpectations, consistent with a specific learning disorder with impairment in reading. Attention\nscreening within normal limits.\nRecommendations: Individual Education Plan; structured reading intervention; reassess in 3 years.\n\nDr. Naomi Ferreira, C.Psych.\n"
+    "content": "DR. NAOMI FERREIRA, C.PSYCH.  - Child and Adolescent Psychology\nPSYCHOEDUCATIONAL ASSESSMENT REPORT - CONFIDENTIAL\nClient: Isabelle Martin    Date of birth: 2015-07-24    Grade: 6\nParents: Claire Martin and David Martin\nReferred by: Dr. Liam Chen, Cedarbrook Family Medicine\nDates of assessment: 2026-10-20, 2026-10-27, 2026-11-03\n\nSummary: General cognitive ability in the average range. Reading fluency and decoding well below age\nexpectations, consistent with a specific learning disorder with impairment in reading. Attention\nscreening within normal limits.\nRecommendations: Individual Education Plan; structured reading intervention; reassess in 3 years.\n\nDr. Naomi Ferreira, C.Psych.\n"
    },
    "answer": {
     "patient_id": "P029",
@@ -473,7 +473,7 @@
    "title": "Letter addressed to a similarly named physician at another clinic",
    "input": {
     "type": "text",
-    "content": "NIAGARA RHEUMATOLOGY ASSOCIATES (fictional)\n2026-11-24\nTo: Dr. Liam Cheng, Riverside Family Health Team, 22 Mill St, Guelph ON\nRe: Marcus Thompson, DOB 1966-05-23, Health card 8951 332 296 FH\n\nDear Dr. Cheng,\nThank you for referring Mr. Thompson. Findings are consistent with gout of the left first MTP joint.\nI have started allopurinol 100 mg daily and will see him again in 3 months.\n\nSincerely,\nDr. A. Rahimi, Rheumatology\n"
+    "content": "NIAGARA RHEUMATOLOGY ASSOCIATES \n2026-11-24\nTo: Dr. Liam Cheng, Riverside Family Health Team, 22 Mill St, Guelph ON\nRe: Marcus Thompson, DOB 1966-05-23, Health card 8951 332 296 FH\n\nDear Dr. Cheng,\nThank you for referring Mr. Thompson. Findings are consistent with gout of the left first MTP joint.\nI have started allopurinol 100 mg daily and will see him again in 3 months.\n\nSincerely,\nDr. A. Rahimi, Rheumatology\n"
    },
    "answer": {
     "patient_id": "P020",
@@ -490,7 +490,7 @@
    "title": "Public health immunization notice (type OTHER), accented name, DOB in words",
    "input": {
     "type": "text",
-    "content": "HAMILTON PUBLIC HEALTH SERVICES (fictional) - Immunization Record Update\nNotice to the patient's primary care provider\n\nName: Béatrice Laurent    Born: September 3, 1957    Ontario health card no.: 3701794392\nVaccine: Influenza (inactivated)    Lot: FL2611    Dose: 0.5 mL IM, left deltoid\nDate given: 2026-11-19    Location: Community vaccination clinic, Gage Park\nProvider: R. Mensah, RN\n\nPlease update the patient's immunization record.\n"
+    "content": "HAMILTON PUBLIC HEALTH SERVICES  - Immunization Record Update\nNotice to the patient's primary care provider\n\nName: Béatrice Laurent    Born: September 3, 1957    Ontario health card no.: 3701794392\nVaccine: Influenza (inactivated)    Lot: FL2611    Dose: 0.5 mL IM, left deltoid\nDate given: 2026-11-19    Location: Community vaccination clinic, Gage Park\nProvider: R. Mensah, RN\n\nPlease update the patient's immunization record.\n"
    },
    "answer": {
     "patient_id": "P015",
