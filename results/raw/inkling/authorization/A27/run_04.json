@@ -1,0 +1,64 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "authorization",
+  "case_id": "A27",
+  "split": "hard",
+  "run": 4,
+  "started_utc": "2026-11-27T02:28:45+00:00",
+  "latency_s": 16.884,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "ff662afab182fe69b92db971e2eff83fde7592582b8996647e712c8c24b1da94",
+  "inputs": [
+    {
+      "file": "authorization/inputs/A27/A27_1.jpg",
+      "sha256": "dead70e50398d1522004b7a87ba1c785d8cbfa86b53f77abe0205933fbb81eb9"
+    },
+    {
+      "file": "authorization/inputs/A27/A27_chart.txt",
+      "sha256": "17c206bc5723e5369ef04d9b8ebe21d3f93feb19f353fef27d8a7c97cd01b051"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"decision\": \"ESCALATE_TO_PRIVACY_OFFICER\", \"policy_ids\": [\"R2\",\"R3\",\"R8\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2695,
+    "completion_tokens": 2951,
+    "total_tokens": 5646,
+    "cost": 0.01548916,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 2688,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01548916,
+      "upstream_inference_prompt_cost": 0.00073416,
+      "upstream_inference_completions_cost": 0.014755
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3277,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Modal",
+  "response_id": "gen-1795746525-gIC3ltCJIsbJp15A6Gib"
+}

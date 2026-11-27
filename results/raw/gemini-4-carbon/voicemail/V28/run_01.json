@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-carbon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-carbon",
+  "suite": "voicemail",
+  "case_id": "V28",
+  "split": "hard",
+  "run": 1,
+  "started_utc": "2026-11-27T02:13:15+00:00",
+  "latency_s": 6.195,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-carbon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V28/V28.mp3",
+      "sha256": "ac80ea8569774e0ae575cbc2a364b10c3a6116ff3a63e1b587570587ed180d1c"
+    }
+  ],
+  "status": "ok",
+  "response_text": "```json\n{\n  \"intents\": [\n    \"FORMS_OR_RECORDS\"\n  ],\n  \"caller_name\": \"Sarah Lindqvist\",\n  \"patient_name\": \"Sarah Lindqvist\",\n  \"patient_dob\": \"2000-05-11\",\n  \"callback_number\": null,\n  \"medications\": [],\n  \"priority\": \"ROUTINE\"\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1016,
+    "completion_tokens": 204,
+    "total_tokens": 1220,
+    "cost": 0.004072,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 692,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004072,
+      "upstream_inference_prompt_cost": 0.002032,
+      "upstream_inference_completions_cost": 0.00204
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 106,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-carbon",
+  "served_provider": "Google",
+  "response_id": "gen-1795745595-XGwA5QbPsch38uTmU8pd"
+}

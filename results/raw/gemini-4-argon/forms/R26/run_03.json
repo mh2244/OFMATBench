@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-argon",
+  "provider": "openrouter",
+  "model_id": "google/gemini-4-argon",
+  "suite": "forms",
+  "case_id": "R26",
+  "split": "hard",
+  "run": 3,
+  "started_utc": "2026-11-27T02:22:18+00:00",
+  "latency_s": 7.524,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "google/gemini-4-argon",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R26/R26.txt",
+      "sha256": "00b67fa8e8b8895e3f51bf5f12d57c58972f927e3a2940d3b945291730d2fb1a"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\n  \"patient_last_name\": \"Vasquez\",\n  \"patient_first_names\": \"Elena\",\n  \"health_number\": \"6120447193\",\n  \"version_code\": \"LV\",\n  \"date_of_birth\": \"1984-03-12\",\n  \"sex\": \"F\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Glucose (Fasting)\",\n    \"HbA1C\",\n    \"Creatinine (eGFR)\",\n    \"Sodium\",\n    \"Potassium\",\n    \"Albumin / Creatinine Ratio, Urine\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"NOT_ORDERED\"\n}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 712,
+    "completion_tokens": 282,
+    "total_tokens": 994,
+    "cost": 0.004244,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004244,
+      "upstream_inference_prompt_cost": 0.001424,
+      "upstream_inference_completions_cost": 0.00282
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 102,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "google/gemini-4-argon",
+  "served_provider": "Google",
+  "response_id": "gen-1795746138-nX1Mig4BKLy6lzvFw0OE"
+}

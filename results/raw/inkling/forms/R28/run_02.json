@@ -1,0 +1,60 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "forms",
+  "case_id": "R28",
+  "split": "hard",
+  "run": 2,
+  "started_utc": "2026-11-27T02:20:05+00:00",
+  "latency_s": 4.186,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R28/R28.txt",
+      "sha256": "a429d057bfda7102493284ced371b9131fadde85b01bd06aaea929cde2a130cd"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\n  \"patient_last_name\": \"TRAN\",\n  \"patient_first_names\": \"THI MAI\",\n  \"health_number\": \"5561092384\",\n  \"version_code\": \"TA\",\n  \"date_of_birth\": \"1991-07-04\",\n  \"sex\": \"F\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Pregnancy Test (Urine)\",\n    \"CBC\",\n    \"Other: Ferritin\"\n  ],\n  \"vitamin_d\": \"NOT_ORDERED\",\n  \"psa\": \"NOT_ORDERED\"\n}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 629,
+    "completion_tokens": 958,
+    "total_tokens": 1587,
+    "cost": 0.00506864,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00506864,
+      "upstream_inference_prompt_cost": 0.00027864,
+      "upstream_inference_completions_cost": 0.00479
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 749,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Modal",
+  "response_id": "gen-1795746005-7BFw8uO6aaO5yv3H3zKX"
+}

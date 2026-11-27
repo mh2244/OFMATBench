@@ -1,0 +1,60 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "forms",
+  "case_id": "R25",
+  "split": "hard",
+  "run": 1,
+  "started_utc": "2026-11-27T02:15:08+00:00",
+  "latency_s": 5.881,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R25/R25.txt",
+      "sha256": "feefa1dadcef5ec28d36325d22e57adcdf22b87dbc92af465589cf2a1c9b2031"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_last_name\":\"Vasquez\",\"patient_first_names\":\"Elena\",\"health_number\":\"CONFLICT\",\"version_code\":\"PD\",\"date_of_birth\":\"1966-04-22\",\"sex\":\"F\",\"payer\":\"OHIP_INSURED\",\"tests\":[\"CBC\",\"Other: TSH\"],\"vitamin_d\":\"INSURED\",\"psa\":\"NOT_ORDERED\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 644,
+    "completion_tokens": 1149,
+    "total_tokens": 1793,
+    "cost": 0.00616068,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 384,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00616068,
+      "upstream_inference_prompt_cost": 0.00041568,
+      "upstream_inference_completions_cost": 0.005745
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1027,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Modal",
+  "response_id": "gen-1795745708-rijR7DRw4tY3owlIqSTy"
+}

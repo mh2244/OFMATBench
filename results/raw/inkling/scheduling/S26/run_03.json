@@ -1,0 +1,64 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "scheduling",
+  "case_id": "S26",
+  "split": "hard",
+  "run": 3,
+  "started_utc": "2026-11-27T02:24:56+00:00",
+  "latency_s": 6.835,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "7cb7856b9893cb43b798bf66e7dde87b45ca7472bfc2203de23740ed6c38c195",
+  "inputs": [
+    {
+      "file": "scheduling/inputs/S26/S26_request.txt",
+      "sha256": "795758dbfc4968c880ce11e8ebdeb3d1b759a097979d006cbbcbbaae334ee1d4"
+    },
+    {
+      "file": "scheduling/inputs/S26/schedule.json",
+      "sha256": "5ed89f493c4c1a5d68d51dcd5a95eec869689160d2c0077d1089d86033eb8352"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"result\": \"D02-2026-12-02-1545\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 23501,
+    "completion_tokens": 797,
+    "total_tokens": 24298,
+    "cost": 0.02672885,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.02672885,
+      "upstream_inference_prompt_cost": 0.023501,
+      "upstream_inference_completions_cost": 0.00322785
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 774,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Together",
+  "response_id": "gen-1795746296-gyToyH9UIRDj43gk9AC7"
+}

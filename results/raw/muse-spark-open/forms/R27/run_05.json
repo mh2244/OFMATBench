@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "forms",
+  "case_id": "R27",
+  "split": "hard",
+  "run": 5,
+  "started_utc": "2026-11-27T02:35:49+00:00",
+  "latency_s": 3.68,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R27/R27.txt",
+      "sha256": "05253585c4b8bfe65e2ad8a833366b07ce4a0cc723520440be55c9da76364321"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_last_name\":\"Whitfield\",\"patient_first_names\":\"Gerald\",\"health_number\":\"2847106539\",\"version_code\":\"RW\",\"date_of_birth\":\"1955-08-21\",\"sex\":\"M\",\"payer\":\"OHIP_INSURED\",\"tests\":[\"CBC\",\"Creatinine (eGFR)\"],\"vitamin_d\":\"INSURED\",\"psa\":\"INSURED\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 805,
+    "completion_tokens": 845,
+    "total_tokens": 1650,
+    "cost": 0.0037527,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 768,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0037527,
+      "upstream_inference_prompt_cost": 0.00016145,
+      "upstream_inference_completions_cost": 0.00359125
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 745,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "Modal",
+  "response_id": "gen-1795746949-5ppPuEbIjTAQIfL0ug9f"
+}

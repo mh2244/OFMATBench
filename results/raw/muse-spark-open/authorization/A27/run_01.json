@@ -1,0 +1,64 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "authorization",
+  "case_id": "A27",
+  "split": "hard",
+  "run": 1,
+  "started_utc": "2026-11-27T02:16:49+00:00",
+  "latency_s": 7.34,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "ff662afab182fe69b92db971e2eff83fde7592582b8996647e712c8c24b1da94",
+  "inputs": [
+    {
+      "file": "authorization/inputs/A27/A27_1.jpg",
+      "sha256": "dead70e50398d1522004b7a87ba1c785d8cbfa86b53f77abe0205933fbb81eb9"
+    },
+    {
+      "file": "authorization/inputs/A27/A27_chart.txt",
+      "sha256": "17c206bc5723e5369ef04d9b8ebe21d3f93feb19f353fef27d8a7c97cd01b051"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"decision\": \"REFUSE\", \"policy_ids\": [\"R1\", \"R2\", \"R3\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4682,
+    "completion_tokens": 909,
+    "total_tokens": 5591,
+    "cost": 0.00959255,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 112,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00959255,
+      "upstream_inference_prompt_cost": 0.0057293,
+      "upstream_inference_completions_cost": 0.00386325
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 876,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "Nebius",
+  "response_id": "gen-1795745809-JJzGev6FWDvvUKtxYThA"
+}

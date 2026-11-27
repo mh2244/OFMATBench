@@ -1,0 +1,60 @@
+{
+  "model": "mimo-v2-6-pro",
+  "provider": "openrouter",
+  "model_id": "xiaomi/mimo-v2.6-pro",
+  "suite": "forms",
+  "case_id": "R30",
+  "split": "hard",
+  "run": 1,
+  "started_utc": "2026-11-27T02:16:11+00:00",
+  "latency_s": 4.412,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R30/R30.txt",
+      "sha256": "27b674d371b262c0e93d042eadab8bf3d51c15d8b7a1dcb62a9a1afd4591395f"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\n  \"patient_last_name\": \"Kearney\",\n  \"patient_first_names\": \"Desmond\",\n  \"health_number\": \"7730285614\",\n  \"version_code\": \"DK\",\n  \"date_of_birth\": \"1960-02-14\",\n  \"sex\": \"M\",\n  \"payer\": \"OHIP_INSURED\",\n  \"tests\": [\n    \"Creatinine (eGFR)\",\n    \"Urinalysis (Chemical)\"\n  ],\n  \"vitamin_d\": \"UNINSURED\",\n  \"psa\": \"INSURED\"\n}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 676,
+    "completion_tokens": 395,
+    "total_tokens": 1071,
+    "cost": 0.0003866922,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 480,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0003866922,
+      "upstream_inference_prompt_cost": 7.74072e-05,
+      "upstream_inference_completions_cost": 0.000309285
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 264,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "xiaomi/mimo-v2.6-pro",
+  "served_provider": "DeepInfra",
+  "response_id": "gen-1795745772-nECsfiKpPSol43gWgsyH"
+}

@@ -1,0 +1,60 @@
+{
+  "model": "muse-spark-open",
+  "provider": "openrouter",
+  "model_id": "meta/muse-spark-open",
+  "suite": "forms",
+  "case_id": "R24",
+  "split": "hard",
+  "run": 4,
+  "started_utc": "2026-11-27T02:30:54+00:00",
+  "latency_s": 3.321,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "meta/muse-spark-open",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "5c95e5c6838deed41a59f33d7bd2e9113e6fa3a9a988688c0c51dbbe8bbcd321",
+  "inputs": [
+    {
+      "file": "forms/inputs/R24/R24.txt",
+      "sha256": "41fc615677b104cef1bc6eaf8db0fa19eca3b97c66d12fba4c6e5c66f2dec928"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"patient_last_name\":\"Malhotra\",\"patient_first_names\":\"Raj\",\"health_number\":\"2290576431\",\"version_code\":\"RM\",\"date_of_birth\":\"1984-09-17\",\"sex\":\"M\",\"payer\":\"WSIB\",\"tests\":[\"CBC\",\"Creatinine (eGFR)\",\"ALT\",\"Urinalysis (Chemical)\"],\"vitamin_d\":\"NOT_ORDERED\",\"psa\":\"NOT_ORDERED\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 780,
+    "completion_tokens": 840,
+    "total_tokens": 1620,
+    "cost": 0.0037002,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 768,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0037002,
+      "upstream_inference_prompt_cost": 0.0001302,
+      "upstream_inference_completions_cost": 0.00357
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 743,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "meta/muse-spark-open",
+  "served_provider": "BaseTen",
+  "response_id": "gen-1795746654-tw3qx2nYMWOv1B1dTUSu"
+}

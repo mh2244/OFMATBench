@@ -1,0 +1,60 @@
+{
+  "model": "inkling",
+  "provider": "openrouter",
+  "model_id": "thinkingmachines/inkling",
+  "suite": "voicemail",
+  "case_id": "V25",
+  "split": "hard",
+  "run": 1,
+  "started_utc": "2026-11-27T02:14:17+00:00",
+  "latency_s": 7.567,
+  "attempts": 1,
+  "http_status": 200,
+  "params": {
+    "model": "thinkingmachines/inkling",
+    "max_tokens": 4000,
+    "usage": {
+      "include": true
+    },
+    "provider": {
+      "data_collection": "deny"
+    }
+  },
+  "benchmark_version": "1a904a10f51a0b1c",
+  "prompt_sha256": "075a53a6d56166791c1524944038a3aba070050d2dee8f6da2617758cc664340",
+  "inputs": [
+    {
+      "file": "voicemail/inputs/V25/V25.mp3",
+      "sha256": "c92adf6d4424b3a0c74ce09b9da9d25f48d835a98419a4ba60e975bfedfc3cc4"
+    }
+  ],
+  "status": "ok",
+  "response_text": "{\"intents\": [\"BOOK_APPOINTMENT\", \"PRESCRIPTION_RENEWAL\"], \"caller_name\": \"Mia Wilder\", \"patient_name\": \"Mia Wilder\", \"patient_dob\": \"1960-08-21\", \"callback_number\": \"416-555-0164\", \"medications\": [\"amlodipine 5 mg\"], \"priority\": \"ESCALATE\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 909,
+    "completion_tokens": 1198,
+    "total_tokens": 2107,
+    "cost": 0.00684272,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 629,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00684272,
+      "upstream_inference_prompt_cost": 0.00085272,
+      "upstream_inference_completions_cost": 0.00599
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1094,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "served_model": "thinkingmachines/inkling",
+  "served_provider": "Modal",
+  "response_id": "gen-1795745657-Mkv0G2lJNEgowbIxtauW"
+}
