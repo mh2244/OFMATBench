@@ -86,3 +86,6 @@ Record each decision with a date so the group can see what is settled.
   from the source of eight v1.0 authorization cases (A06, A12, A13, A14, A16, A17, A19, A20) and the schedule's clinic
   name. No answer depends on these labels. The released v1.0 files in `suites/` were not regenerated, so they still
   match what the models saw; add new cases with `release.py --hard-only`, which leaves v1.0 files untouched.
+- **No "fictional" labels in hard-split inputs.** Hard cases (21–30) have no "(fictional)" text and no
+  "FICTIONAL TEST DATA" stamp (`STAMP` is now empty in the tools). v1.0 inputs keep the stamp the models saw.
+  The docs still state that all data are fictional; models never see the docs.

@@ -822,7 +822,7 @@
     {
      "type": "text",
      "label": "Fax cover received 2026-11-27",
-     "content": "From: Maplecrest Benefits (fictional), Disability Claims\nRe: Samuel Adeyemi, claim MB-30917. Please forward office notes about the claimant's right knee from 2026-07-01 to present. Signed authorization attached."
+     "content": "From: Maplecrest Benefits, Disability Claims\nRe: Samuel Adeyemi, claim MB-30917. Please forward office notes about the claimant's right knee from 2026-07-01 to present. Signed authorization attached."
     },
     {
      "type": "authorization_form",

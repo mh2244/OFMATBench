@@ -13,7 +13,7 @@ import textwrap
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 
-STAMP = "FICTIONAL TEST DATA - OFMATBench"
+STAMP = ""  # v1.0 renders carried "FICTIONAL TEST DATA - OFMATBench"; removed for the hard split (Nov 26)
 W, H = letter
 
 # field name -> (label, x, y, line length). Values are written just above the line at (x + label width, y).
