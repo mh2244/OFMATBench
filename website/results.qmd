@@ -1,0 +1,304 @@
+---
+title: "Results"
+subtitle: "Five models, five runs per case, with the uncertainty left in."
+---
+
+```{r}
+#| label: setup
+source("R/helpers.R")
+
+by_suite <- bind_rows(read_by_suite("test"), read_by_suite("hard"))
+paired <- bind_rows(read_paired("test"), read_paired("hard"))
+per_case <- bind_rows(read_per_case("test"), read_per_case("hard"))
+wrong_patient <- bind_rows(
+  read_wrong_patient("test"), read_wrong_patient("hard")
+)
+field_acc <- read_field_accuracy("test") |>
+  bind_rows(read_field_accuracy("hard"))
+field_by_field <- read_field_by_field("test") |>
+  bind_rows(read_field_by_field("hard"))
+```
+
+<!-- TODO(team): rewrite prose in your own words. Every number on this page is
+computed from results/; do not type numbers by hand. -->
+
+All scores are **pass@1**: the share of a model's five runs that were fully
+correct, averaged over cases [@chen2021codex]. Intervals are 95% cluster-bootstrap
+intervals with cases resampled by family (10,000 resamples), so that cases built
+from the same scenario are not treated as independent
+[@efron1979bootstrap; @miller2024errorbars]. When a model solved every case in
+every run, the bootstrap interval collapses to a single point, so we report the
+Wilson interval on the number of cases instead [@wilson1927].
+
+## Overall
+
+```{r}
+#| label: tbl-overall
+#| tbl-cap: >
+#|   **Overall pass@1 (%) with 95% intervals.** The v1.0 test split has 90 cases
+#|   and the v1.1 hard split 50; each case was run five times per model. Models
+#|   are listed in the same order on every page; the order is not a ranking,
+#|   because most differences are within the uncertainty.
+by_suite |>
+  filter(suite == "ALL") |>
+  mutate(cell = fmt_ci(pass1, pass1_lo, pass1_hi)) |>
+  select(model, split, cell) |>
+  pivot_wider(names_from = split, values_from = cell) |>
+  mutate(model = factor(model, levels = model_order)) |>
+  arrange(model) |>
+  transmute(
+    Model = model_labels[as.character(model)],
+    `v1.0 test` = test,
+    `v1.1 hard` = hard
+  ) |>
+  site_table()
+```
+
+## By suite
+
+```{r}
+#| label: tbl-by-suite
+#| tbl-cap: >
+#|   **pass@1 (%) by suite.** Upper rows: v1.0 test (18 cases per suite). Lower
+#|   rows: v1.1 hard (10 cases per suite). Intervals for each cell are shown in
+#|   the overview figure on the home page.
+by_suite |>
+  filter(suite != "ALL") |>
+  mutate(
+    model = factor(model, levels = model_order),
+    suite = label_suite(suite),
+    value = fmt_pct(pass1)
+  ) |>
+  select(split, model, suite, value) |>
+  pivot_wider(names_from = suite, values_from = value) |>
+  arrange(desc(split), model) |>
+  mutate(
+    Split = ifelse(
+      model == model_order[1], split_labels[split], ""
+    ),
+    Model = model_labels[as.character(model)]
+  ) |>
+  select(Split, Model, everything(), -split, -model) |>
+  site_table(align = c("l", "l", rep("r", 5)))
+```
+
+## Run-to-run stability
+
+```{r}
+#| label: fig-stability
+#| fig-height: 3.2
+#| fig-cap: >
+#|   **The Gemini models give the same answer on almost every run; the other
+#|   three do not.** For each model, the line runs from pass^5 (share of cases
+#|   solved in all five runs) to pass@5 (share solved in at least one run); the
+#|   dot is pass@1. A short line means the model is consistent; a long line means
+#|   a single run could land anywhere along it.
+by_suite |>
+  filter(suite == "ALL") |>
+  mutate(
+    model = label_model(model),
+    split = factor(split_labels[split], levels = split_labels)
+  ) |>
+  ggplot(aes(y = model)) +
+  geom_linerange(aes(xmin = passhat5, xmax = passat5),
+                 colour = col_pen, linewidth = 1.6, alpha = 0.35) +
+  geom_point(aes(x = passhat5), shape = "|", size = 4, colour = col_pen) +
+  geom_point(aes(x = passat5), shape = "|", size = 4, colour = col_pen) +
+  geom_point(aes(x = pass1), size = 2.4, colour = col_pen) +
+  facet_wrap(~split, nrow = 1) +
+  scale_x_continuous(labels = function(x) paste0(x * 100),
+                     limits = c(0.4, 1), breaks = seq(0.4, 1, 0.2)) +
+  labs(x = "Share of cases (%)", y = NULL) +
+  theme_ofm()
+```
+
+```{r}
+#| label: fig-cases
+#| fig-height: 3.4
+#| fig-cap: >
+#|   **How many of the five runs were correct, case by case.** Each bar splits a
+#|   model's cases by the number of correct runs, from none (lightest) to all
+#|   five (darkest). Cases in the middle shades are the ones where the answer
+#|   changes between runs.
+per_case |>
+  mutate(
+    model = label_model(model),
+    split = factor(split_labels[split], levels = split_labels),
+    correct = factor(correct, levels = 0:5)
+  ) |>
+  count(split, model, correct) |>
+  group_by(split, model) |>
+  mutate(share = n / sum(n)) |>
+  ungroup() |>
+  ggplot(aes(x = share, y = model, fill = correct)) +
+  geom_col(width = 0.65, colour = "#FFFFFF", linewidth = 0.4,
+           position = position_stack(reverse = TRUE)) +
+  facet_wrap(~split, nrow = 1) +
+  scale_fill_manual(values = runs_ramp, name = "Correct runs out of 5",
+                    drop = FALSE) +
+  scale_x_continuous(labels = function(x) paste0(x * 100),
+                     expand = expansion(mult = c(0, 0.02))) +
+  labs(x = "Share of cases (%)", y = NULL) +
+  guides(fill = guide_legend(nrow = 1, title.position = "left")) +
+  theme_ofm() +
+  theme(legend.title = element_text(colour = col_muted, size = rel(0.9)))
+```
+
+## Paired differences {#paired-differences}
+
+Each model pair is compared on the same cases, so the interval for a difference
+is narrower than the two separate intervals suggest.
+
+```{r}
+#| label: fig-paired
+#| fig-height: 4.6
+#| fig-cap: >
+#|   **Few pairs of models differ by more than the uncertainty.** Each row is the
+#|   difference in overall pass@1 between two models (first minus second), with a
+#|   95% paired cluster-bootstrap interval. Blue rows have intervals that exclude
+#|   zero; grey rows do not.
+paired |>
+  filter(suite == "ALL") |>
+  mutate(
+    pair = paste(model_labels[model_a], "minus", model_labels[model_b]),
+    split = factor(split_labels[split], levels = split_labels),
+    sig = ifelse(ci_excludes_zero == 1, "Excludes zero", "Includes zero")
+  ) |>
+  group_by(pair) |>
+  mutate(order = mean(diff)) |>
+  ungroup() |>
+  mutate(pair = reorder(pair, order)) |>
+  ggplot(aes(x = diff, y = pair, colour = sig)) +
+  geom_vline(xintercept = 0, colour = col_rule, linewidth = 0.5) +
+  geom_linerange(aes(xmin = lo, xmax = hi), linewidth = 0.7) +
+  geom_point(size = 2) +
+  facet_wrap(~split, nrow = 1) +
+  scale_colour_manual(values = c("Excludes zero" = col_pen,
+                                 "Includes zero" = col_v10)) +
+  scale_x_continuous(labels = function(x) paste0(x * 100)) +
+  labs(x = "Difference in pass@1 (percentage points)", y = NULL) +
+  theme_ofm()
+```
+
+## Voicemail on the hard split
+
+```{r}
+#| label: fig-voicemail-hard
+#| fig-height: 3.6
+#| fig-cap: >
+#|   **Noise and a cut-off number cause more errors than accented speech.** Share
+#|   of correct runs on each hard voicemail, averaged over the five models (dot);
+#|   small marks are individual models. Recordings marked with an asterisk are
+#|   affected by the medication-format issue described below.
+vm_conditions <- tibble::tribble(
+  ~case_id, ~condition,
+  "V21", "Accented speech, quiet room",
+  "V22", "Quiet room, sound-alike drug †",
+  "V23", "Accented speech, phone line",
+  "V24", "Accented speech, phone line",
+  "V25", "TV noise, 15 dB †",
+  "V26", "Street noise, 5 dB",
+  "V27", "Restaurant noise, 5 dB †",
+  "V28", "Street noise, 3 dB",
+  "V29", "TV noise 10 dB and phone line",
+  "V30", "Fast speech, number cut off"
+)
+# TODO(team): check these descriptions against conditions.json and the scripts.
+
+vm <- per_case |>
+  filter(split == "hard", suite == "voicemail") |>
+  left_join(vm_conditions, by = "case_id") |>
+  mutate(label = paste0(case_id, "  ", condition))
+
+vm_mean <- vm |>
+  group_by(label) |>
+  summarise(mean = mean(success_fraction), .groups = "drop")
+
+vm |>
+  mutate(label = factor(label, levels = vm_mean$label[order(vm_mean$mean)])) |>
+  ggplot(aes(x = success_fraction, y = label)) +
+  geom_point(shape = "|", size = 3.5, colour = col_v10,
+             position = position_jitter(height = 0.12, width = 0, seed = 2453)) +
+  geom_point(data = vm_mean |>
+               mutate(label = factor(label, levels = label[order(mean)])),
+             aes(x = mean), size = 2.6, colour = col_pen) +
+  pct_axis +
+  labs(x = "Correct runs (%)", y = NULL) +
+  theme_ofm()
+```
+
+::: {.caveat}
+Several hard voicemails say a dose aloud ("twenty milligrams"). Models often
+include it in the medication field ("Celexa 20 mg"), which the frozen grader
+scores as wrong, and the prompt does not say whether doses belong in that field.
+Most hard-split medication errors are of this kind. We keep the frozen score as
+the primary result. A dose-insensitive rescoring will be reported here as a
+post-hoc, exploratory analysis.
+:::
+
+<!-- TODO(team): add the dose-insensitive comparison (new script, grade.py
+unchanged), clearly labelled post hoc. -->
+
+## Secondary metrics {#secondary-metrics}
+
+These metrics were fixed before any test results were seen and do not change the
+primary score.
+
+```{r}
+#| label: tbl-secondary
+#| tbl-cap: >
+#|   **Field accuracy, unreadable responses and wrong-patient filings.** Field
+#|   accuracy is the share of answer fields that are correct, averaged over the
+#|   five suites. Unreadable responses are empty or contain no JSON, mostly
+#|   because the response hit the 4,000-token limit. A wrong-patient filing is a
+#|   document response that names a patient other than the correct one; counts
+#|   are out of 90 (v1.0) or 50 (hard) document responses per model.
+wp <- wrong_patient |> count(model, split, name = "wrong_patient")
+
+field_acc |>
+  group_by(model, split) |>
+  summarise(
+    field = mean(field_accuracy),
+    unread = sum(unparseable) / sum(responses),
+    doc_resp = sum(responses[suite == "documents"]),
+    .groups = "drop"
+  ) |>
+  left_join(wp, by = c("model", "split")) |>
+  mutate(
+    wrong_patient = coalesce(wrong_patient, 0L),
+    model = factor(model, levels = model_order)
+  ) |>
+  arrange(desc(split), model) |>
+  transmute(
+    Split = ifelse(model == model_order[1], split_labels[split], ""),
+    Model = model_labels[as.character(model)],
+    `Field accuracy (%)` = fmt_pct(field),
+    `Unreadable (%)` = fmt_pct(unread),
+    `Wrong-patient filings` = paste0(wrong_patient, " of ", doc_resp)
+  ) |>
+  site_table(align = c("l", "l", "r", "r", "r"))
+```
+
+```{r}
+#| label: tbl-voicemail-fields
+#| tbl-cap: >
+#|   **Voicemail field accuracy (%), v1.0 test split.** Names cause most
+#|   voicemail errors; date of birth and priority are always correct.
+field_by_field |>
+  filter(suite == "voicemail", split == "test") |>
+  mutate(
+    model = factor(model, levels = model_order),
+    field = factor(field_labels[field], levels = field_labels)
+  ) |>
+  select(model, field, accuracy) |>
+  mutate(accuracy = fmt_pct(accuracy, 0)) |>
+  pivot_wider(names_from = model, values_from = accuracy) |>
+  arrange(field) |>
+  select(field, all_of(model_order)) |>
+  rename_with(\(x) model_labels[x], any_of(model_order)) |>
+  rename(Field = field) |>
+  site_table()
+```
+
+<!-- TODO(team): add random and simple-rule baselines as reference rows
+(computed after the model results; label them as such). -->

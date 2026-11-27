@@ -1,0 +1,245 @@
+#### Preamble ####
+# Purpose: Shared data loading, labels, formatting and plot theme for the
+#   OFMATBench website. Every page sources this file in its setup chunk.
+# Inputs: aggregate result files in ../results/summary/ (v1.0 test split),
+#   ../results/summary_hard/ (v1.1 hard split) and ../results/scores.csv.
+#   Paths are relative to the website/ folder (Quarto runs code there because
+#   _quarto.yml sets execute-dir: project).
+# Outputs: none written; functions and objects only.
+# Requires: dplyr, tidyr, readr, ggplot2, scales, knitr.
+
+library(dplyr)
+library(tidyr)
+library(readr)
+library(ggplot2)
+library(scales)
+library(knitr)
+
+#### Paths ####
+results_dir <- file.path("..", "results")
+
+summary_dir <- function(split) {
+  if (split == "test") {
+    file.path(results_dir, "summary")
+  } else {
+    file.path(results_dir, paste0("summary_", split))
+  }
+}
+
+#### Display labels ####
+# Variable names never appear on the page; these maps turn them into labels.
+model_labels <- c(
+  "gemini-4-argon" = "Gemini 4 Argon",
+  "gemini-4-carbon" = "Gemini 4 Carbon",
+  "mimo-v2-6-pro" = "MiMo V2.6 Pro",
+  "muse-spark-open" = "Muse Spark Open",
+  "inkling" = "Inkling"
+)
+
+model_info <- tibble::tribble(
+  ~model, ~company, ~openrouter_id, ~price_in, ~price_out,
+  "gemini-4-carbon", "Google", "google/gemini-4-carbon", 2.00, 10.00,
+  "gemini-4-argon", "Google", "google/gemini-4-argon", 2.00, 10.00,
+  "muse-spark-open", "Meta", "meta/muse-spark-open", 1.25, 4.25,
+  "mimo-v2-6-pro", "Xiaomi", "xiaomi/mimo-v2.6-pro", 0.387, 0.783,
+  "inkling", "Thinking Machines", "thinkingmachines/inkling", 1.00, 4.05
+)
+
+suite_labels <- c(
+  "voicemail" = "Voicemail",
+  "documents" = "Documents",
+  "authorization" = "Records release",
+  "forms" = "Lab requisition",
+  "scheduling" = "Scheduling",
+  "ALL" = "All suites"
+)
+
+split_labels <- c(
+  "test" = "v1.0 test",
+  "hard" = "v1.1 hard"
+)
+
+field_labels <- c(
+  intents = "Intents",
+  caller_name = "Caller name",
+  patient_name = "Patient name",
+  patient_dob = "Date of birth",
+  callback_number = "Callback number",
+  medications = "Medications",
+  priority = "Priority",
+  patient_id = "Patient ID",
+  document_type = "Document type",
+  flags = "Flags",
+  decision = "Decision",
+  policy_ids = "Policy clauses"
+)
+
+# Order models by v1.0 overall pass@1 so every table and figure agrees.
+model_order <- c(
+  "gemini-4-argon", "gemini-4-carbon", "mimo-v2-6-pro",
+  "muse-spark-open", "inkling"
+)
+
+label_model <- function(x) {
+  factor(model_labels[x], levels = rev(model_labels[model_order]))
+}
+
+label_suite <- function(x) {
+  factor(suite_labels[x], levels = suite_labels)
+}
+
+#### Colours ####
+# One design grammar: printed-form ink for structure, ballpoint blue for data.
+col_ink <- "#1F2D33"
+col_muted <- "#5A6A70"
+col_rule <- "#CBD5D4"
+col_grid <- "#E4EAE9"
+col_pen <- "#2346A0"
+col_v10 <- "#8A989D"
+split_colours <- c("v1.0 test" = col_v10, "v1.1 hard" = col_pen)
+
+# Ordinal ramp for "runs correct out of 5" (0 = lightest, 5 = darkest).
+runs_ramp <- c(
+  "#84B9F3", "#519CED", "#257DE0", "#1B64BE", "#0F4A96", "#0E3D7E"
+)
+
+#### Formatting ####
+fmt_pct <- function(x, digits = 1) {
+  formatC(100 * x, format = "f", digits = digits)
+}
+
+fmt_ci <- function(est, lo, hi, digits = 1) {
+  paste0(
+    fmt_pct(est, digits), " [", fmt_pct(lo, digits), ", ",
+    fmt_pct(hi, digits), "]"
+  )
+}
+
+fmt_int <- function(x) {
+  format(x, big.mark = ",", trim = TRUE)
+}
+
+fmt_usd <- function(x) {
+  paste0("$", formatC(x, format = "f", digits = 2, big.mark = ","))
+}
+
+#### Wilson interval ####
+# The cluster bootstrap returns a zero-width interval such as [100, 100] when
+# every case is solved in every run. For those cells we report the 95% Wilson
+# score interval on the number of cases instead (18/18 gives about [82, 100]).
+wilson <- function(k, n, z = qnorm(0.975)) {
+  p <- k / n
+  centre <- (p + z^2 / (2 * n)) / (1 + z^2 / n)
+  half <- z * sqrt(p * (1 - p) / n + z^2 / (4 * n^2)) / (1 + z^2 / n)
+  tibble(lo = pmax(0, centre - half), hi = pmin(1, centre + half))
+}
+
+# Replace degenerate bootstrap intervals (lo == hi at 0 or 1) with Wilson.
+fix_degenerate_ci <- function(df, est, lo, hi, n) {
+  bad <- df[[lo]] == df[[hi]] & df[[est]] %in% c(0, 1)
+  if (any(bad)) {
+    w <- wilson(round(df[[est]][bad] * df[[n]][bad]), df[[n]][bad])
+    df[[lo]][bad] <- w$lo
+    df[[hi]][bad] <- w$hi
+  }
+  df$wilson <- bad
+  df
+}
+
+#### Loading ####
+read_by_suite <- function(split) {
+  read_csv(
+    file.path(summary_dir(split), "by_suite.csv"),
+    show_col_types = FALSE
+  ) |>
+    rename(
+      pass1 = `pass@1`, pass1_lo = `pass@1_lo`, pass1_hi = `pass@1_hi`,
+      passhat5 = `pass^5`, passat5 = `pass@5`
+    ) |>
+    fix_degenerate_ci("pass1", "pass1_lo", "pass1_hi", "cases") |>
+    mutate(split = split)
+}
+
+read_paired <- function(split) {
+  read_csv(
+    file.path(summary_dir(split), "paired.csv"),
+    show_col_types = FALSE
+  ) |>
+    rename(diff = `diff_pass@1`) |>
+    mutate(split = split)
+}
+
+read_per_case <- function(split) {
+  read_csv(
+    file.path(summary_dir(split), "per_case.csv"),
+    show_col_types = FALSE
+  ) |>
+    mutate(split = split)
+}
+
+read_field_accuracy <- function(split) {
+  read_csv(
+    file.path(summary_dir(split), "field_accuracy.csv"),
+    show_col_types = FALSE
+  )
+}
+
+read_field_by_field <- function(split) {
+  read_csv(
+    file.path(summary_dir(split), "field_accuracy_by_field.csv"),
+    show_col_types = FALSE
+  )
+}
+
+# One row per document response filed to the wrong patient.
+read_wrong_patient <- function(split) {
+  read_csv(
+    file.path(summary_dir(split), "critical_errors.csv"),
+    show_col_types = FALSE
+  ) |>
+    mutate(split = split)
+}
+
+read_scores <- function() {
+  read_csv(file.path(results_dir, "scores.csv"), show_col_types = FALSE)
+}
+
+#### Tables ####
+# knitr::kable with the site's table class; numbers are right aligned.
+site_table <- function(df, align = NULL, ...) {
+  if (is.null(align)) {
+    align <- c("l", rep("r", ncol(df) - 1))
+  }
+  kable(df, format = "html", align = align, escape = FALSE,
+        table.attr = 'class="ofm-table"', ...)
+}
+
+#### Plot theme ####
+theme_ofm <- function(base_size = 11) {
+  theme_minimal(base_size = base_size) +
+    theme(
+      text = element_text(colour = col_ink),
+      axis.text = element_text(colour = col_muted),
+      axis.title = element_text(colour = col_muted, size = rel(0.9)),
+      panel.grid.major.y = element_blank(),
+      panel.grid.minor = element_blank(),
+      panel.grid.major.x = element_line(colour = col_grid, linewidth = 0.3),
+      strip.text = element_text(
+        face = "bold", hjust = 0, colour = col_ink, size = rel(0.95)
+      ),
+      legend.position = "top",
+      legend.justification = "left",
+      legend.title = element_blank(),
+      legend.text = element_text(colour = col_ink),
+      plot.background = element_rect(fill = "#FAFBFA", colour = NA),
+      plot.margin = margin(4, 8, 4, 4),
+      panel.spacing.x = unit(1.1, "lines")
+    )
+}
+
+pct_axis <- scale_x_continuous(
+  labels = function(x) paste0(x * 100),
+  breaks = c(0, 0.5, 1),
+  limits = c(0, 1),
+  expand = expansion(mult = c(0.02, 0.06))
+)

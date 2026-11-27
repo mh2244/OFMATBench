@@ -1,0 +1,276 @@
+---
+title: "Bench card"
+subtitle: "What OFMATBench measures, how it was built, and where it falls short."
+---
+
+```{r}
+#| label: setup
+source("R/helpers.R")
+```
+
+<!-- TODO(team): rewrite the entries in your own words and fill in every
+TODO. The card follows the BetterBench checklist (Reuel et al., 2024) and the
+course rubric's bench card items. -->
+
+This card summarizes the benchmark for someone deciding whether to use it or
+trust its results. It follows the BetterBench assessment framework
+[@reuel2024betterbench]; the checklist at the end records which criteria the
+benchmark meets.
+
+::: {.form-sheet}
+::: {.form-head}
+[OFMATBench bench card]{.form-title}
+[Versions 1.0 (test split) and 1.1 (hard split), November 2026]{.form-id}
+:::
+
+::: {.form-section}
+What is measured
+:::
+::: {.form-grid}
+::: {.form-field}
+[Capability under test]{.field-label}
+
+::: {.field-entry}
+Whether a model can do routine administrative work at an Ontario family clinic's
+front desk by applying rules that are written into the prompt to audio, image and
+text inputs, and returning a structured answer.
+:::
+:::
+::: {.form-field}
+[Link to real-world work]{.field-label}
+
+::: {.field-entry}
+Each suite copies one front-desk job: taking a voicemail, filing incoming
+documents, releasing records, filling in a lab requisition and booking an
+appointment. Inputs use real Ontario forms, and errors are scored the way a
+clinic would count them: one wrong field makes the task wrong.
+:::
+:::
+::: {.form-field}
+[Who would find it useful]{.field-label}
+
+::: {.field-entry}
+- Clinics weighing AI tools for front-desk work
+- Developers of clinic and EMR software
+- Researchers studying rule application on multimodal input
+:::
+:::
+::: {.form-field}
+[Not intended for]{.field-label}
+
+::: {.field-entry}
+- Certifying that a model is safe for a real clinic
+- Ranking models in general
+- Clinical decisions, diagnosis or advice
+:::
+:::
+:::
+
+::: {.form-section}
+Items and answers
+:::
+::: {.form-grid}
+::: {.form-field}
+[How the items were made]{.field-label}
+
+::: {.field-entry}
+Team members wrote every case from a fictional patient roster and real Ontario
+templates. Each case had an author and a different reviewer before release. The
+hard split was built after v1.0 by difficulty type chosen in advance, not by
+keeping cases that models failed. Voices are team and family members, recorded
+with consent.
+:::
+:::
+::: {.form-field}
+[Answer keys and grading]{.field-label}
+
+::: {.field-entry}
+One answer key per case. Automatic, deterministic grading after field
+normalization; a self-test confirms each key grades as correct and any changed
+field as wrong. Scheduling keys are computed by a solver.
+:::
+:::
+::: {.form-field}
+[Size]{.field-label}
+
+::: {.field-entry}
+5 suites; 90 v1.0 test cases, 50 v1.1 hard cases, 10 dev cases.
+:::
+:::
+::: {.form-field}
+[Sensitive content]{.field-label}
+
+::: {.field-entry}
+All patients and clinics are fictional. Cases mention medications, mental-health
+questionnaires and requests for health records. Voice recordings are of real
+people who consented to their use.
+:::
+:::
+:::
+
+::: {.form-section}
+Evaluation
+:::
+::: {.form-grid}
+::: {.form-field}
+[Models and settings]{.field-label}
+
+::: {.field-entry}
+Five models from four companies through one API, no tools or web search,
+provider default temperature, 4,000 output tokens, five runs per case.
+:::
+:::
+::: {.form-field}
+[Uncertainty reported]{.field-label}
+
+::: {.field-entry}
+Cluster-bootstrap intervals over case families, Wilson intervals for perfect
+scores, pass^5 and pass@5 [@yao2024taubench], per-case run distributions and
+paired model differences.
+:::
+:::
+:::
+
+::: {.form-section}
+Leakage and use
+:::
+::: {.form-grid}
+::: {.form-field}
+[Possible leakage]{.field-label}
+
+::: {.field-entry}
+- Cases enter training data if the repository or website is published.
+- Prompts sent to providers could be stored or used for training.
+- Answer keys could be checked with a model under evaluation.
+:::
+:::
+::: {.form-field}
+[What we did about it]{.field-label}
+
+::: {.field-entry}
+- Repository private while the benchmark is in use; a canary string is in the
+  released suites.
+- Requests go only to hosts that do not store prompts; free endpoints excluded.
+- No evaluated model wrote or checked any answer key.
+- All cases are new, so none can appear in earlier training data.
+:::
+:::
+::: {.form-field}
+[Rules for users]{.field-label}
+
+::: {.field-entry}
+Do not train on the cases. Report the version and split, run each case five
+times, and report intervals. Do not change cases or prompts; report a fix as a
+new version.
+:::
+:::
+::: {.form-field}
+[License and contact]{.field-label}
+
+::: {.field-entry}
+Code under the MIT License. Contact: TODO(team) name and email. Issues on the
+GitHub repository.
+:::
+:::
+:::
+
+::: {.form-section}
+Similar benchmarks
+:::
+::: {.form-grid}
+::: {.form-field .wide}
+[How OFMATBench differs]{.field-label}
+
+::: {.field-entry}
+<!-- TODO(team): expand and add others you find. -->
+- **MedQA** [@jin2021medqa] tests medical knowledge with exam questions;
+  OFMATBench gives the rules and tests whether a model applies them.
+- **HealthBench** [@arora2025healthbench] grades open-ended health conversations
+  with physician-written rubrics; OFMATBench uses fixed answer keys and
+  administrative tasks.
+- **MedHELM** [@bedi2025medhelm] covers many medical task types, including
+  administration, mostly on text; OFMATBench focuses on front-desk work with
+  audio and image inputs.
+- **MedAgentBench** [@jiang2025medagentbench] tests agents acting in a simulated
+  health record system; OFMATBench uses single calls with no tools.
+- **DocVQA** [@mathew2021docvqa] asks questions about document images;
+  OFMATBench asks the model to act on them.
+- **GardenBench** [@gardenbench2026], the course example, runs short daily
+  tests; OFMATBench adds repeated runs and intervals.
+:::
+:::
+:::
+
+::: {.form-section}
+Limitations
+:::
+::: {.form-grid}
+::: {.form-field .wide}
+[Known limitations]{.field-label}
+
+::: {.field-entry}
+<!-- TODO(team): confirm the domain-expert point. -->
+- Fictional, simulated data written by the team; no clinic staff or physician
+  reviewed the cases.
+- A few speakers and a few people's handwriting.
+- 18 test and 10 hard cases per suite, so per-suite intervals are wide.
+- Lab requisition is still near the ceiling on the hard split.
+- One prompt per suite; we did not test reworded prompts.
+- Medication answers that include a spoken dose are scored as wrong.
+- The 4,000-token limit causes some empty responses.
+- Ontario only, English only.
+:::
+:::
+:::
+:::
+
+## BetterBench checklist
+
+```{r}
+#| label: tbl-betterbench
+#| tbl-cap: >
+#|   **Status against the BetterBench criteria.** Met means the criterion is
+#|   satisfied and documented; partly means some of it is; not met means it is
+#|   missing. Items that do not apply to a course project (peer review, DOI,
+#|   standardized metadata) are left out.
+status <- function(x) {
+  cls <- c(Met = "met", Partly = "partial", `Not met` = "notmet")[x]
+  paste0('<span class="status ', cls, '">', x, "</span>")
+}
+
+# TODO(team): update statuses as items are completed.
+tibble::tribble(
+  ~Stage, ~Criterion, ~Status, ~Where,
+  "Design", "Tested capability defined", "Met", "Overview, this card",
+  "Design", "Capability linked to tasks", "Met", "Benchmark",
+  "Design", "Real-world relevance", "Met", "This card",
+  "Design", "Use cases and users", "Met", "Overview, this card",
+  "Design", "Domain experts involved", "Not met", "Limitations",
+  "Design", "Domain literature used", "Partly", "Benchmark",
+  "Design", "How to read scores", "Met", "Overview",
+  "Design", "Metric choice explained", "Met", "Benchmark",
+  "Design", "Floors and ceilings", "Partly", "Results",
+  "Design", "Human performance", "Not met", "",
+  "Design", "Random performance", "Not met", "",
+  "Design", "Input sensitivity", "Partly", "Results (hard voicemail)",
+  "Design", "Validated automatic grading", "Met", "Benchmark",
+  "Design", "Differences from related benchmarks", "Met", "This card",
+  "Implementation", "Evaluation code available", "Partly", "Private repository",
+  "Implementation", "Script to replicate results", "Partly", "Repository README",
+  "Implementation", "Evaluation data available", "Partly", "Private repository",
+  "Implementation", "API models supported", "Met", "Benchmark",
+  "Implementation", "Canary string", "Met", "Released suites",
+  "Implementation", "Sensitive content stated", "Met", "This card",
+  "Implementation", "Rules for users", "Met", "This card",
+  "Implementation", "Statistical significance", "Met", "Results",
+  "Documentation", "Requirements file", "Met", "Repository",
+  "Documentation", "Construction process", "Met", "Benchmark",
+  "Documentation", "Normative assumptions", "Partly", "This card",
+  "Documentation", "Limitations", "Met", "This card",
+  "Documentation", "License", "Met", "Repository",
+  "Maintenance", "Feedback channel", "Partly", "GitHub issues",
+  "Maintenance", "Contact person", "Not met", ""
+) |>
+  mutate(Status = status(Status)) |>
+  site_table(align = c("l", "l", "l", "l"))
+```

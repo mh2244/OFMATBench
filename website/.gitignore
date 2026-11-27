@@ -1,0 +1,7 @@
+_site/
+.quarto/
+packages.bib
+/.quarto/
+*_files/
+
+**/*.quarto_ipynb

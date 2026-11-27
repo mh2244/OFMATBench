@@ -1,0 +1,20 @@
+---
+title: "References"
+nocite: |
+  @*
+---
+
+## Software
+
+The harness and analysis scripts are written in Python [@python2026] with
+NumPy [@harris2020numpy], Matplotlib [@hunter2007matplotlib], Requests
+[@requests], PyYAML [@pyyaml] and Pillow [@pillow]; audio was processed with
+FFmpeg [@ffmpeg]. Models were called through OpenRouter [@openrouter]. This
+website is built with Quarto [@quarto] and R [@R-base], using dplyr [@R-dplyr],
+tidyr [@R-tidyr], readr [@R-readr], ggplot2 [@R-ggplot2], scales [@R-scales],
+knitr [@R-knitr] and rmarkdown [@R-rmarkdown].
+
+## Reference list
+
+::: {#refs}
+:::

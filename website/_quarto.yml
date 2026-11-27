@@ -1,0 +1,62 @@
+project:
+  type: website
+  output-dir: _site
+  execute-dir: project
+  pre-render: Rscript R/write_packages_bib.R
+
+website:
+  title: "OFMATBench"
+  site-url: "https://github.com/mh2244/OFMATBench"
+  repo-url: "https://github.com/mh2244/OFMATBench"
+  page-navigation: true
+  navbar:
+    background: light
+    left:
+      - text: "Overview"
+        href: index.qmd
+      - text: "Benchmark"
+        href: benchmark.qmd
+      - text: "Results"
+        href: results.qmd
+      - text: "Bench card"
+        href: benchcard.qmd
+      - text: "References"
+        href: references.qmd
+    right:
+      - icon: github
+        href: "https://github.com/mh2244/OFMATBench"
+        aria-label: "Source code on GitHub"
+  page-footer:
+    left: |
+      Maggie H., Amelia, Jingxuan Feng and Coco Liu
+    center: |
+      STA2453, University of Toronto, 2026
+    right: |
+      [Source on GitHub](https://github.com/mh2244/OFMATBench)
+
+format:
+  html:
+    theme: assets/theme.scss
+    toc: true
+    toc-location: right
+    toc-title: "On this page"
+    number-sections: false
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    fig-dpi: 200
+    fig-width: 8
+    fig-height: 4
+    link-external-newwindow: true
+    citations-hover: true
+    smooth-scroll: false
+
+bibliography:
+  - references.bib
+  - packages.bib
+csl: assets/apa.csl
+link-citations: true
+
+execute:
+  echo: false
+  warning: false
+  message: false

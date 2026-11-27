@@ -1,0 +1,152 @@
+---
+title: "OFMATBench"
+subtitle: "Can AI models handle the front-desk work of an Ontario family clinic?"
+---
+
+```{r}
+#| label: setup
+source("R/helpers.R")
+
+test <- read_by_suite("test")
+hard <- read_by_suite("hard")
+both <- bind_rows(test, hard)
+
+overall <- both |> filter(suite == "ALL")
+rng <- function(split_name, col = "pass1") {
+  x <- overall[[col]][overall$split == split_name]
+  paste0(fmt_pct(min(x), 0), " to ", fmt_pct(max(x), 0), "%")
+}
+vm_test <- test |> filter(suite == "voicemail")
+# Case counts are repeated for every model, so take them from one model.
+n_cases <- both |>
+  filter(suite == "ALL", model == model_order[1]) |>
+  pull(cases) |>
+  sum()
+```
+
+<!-- TODO(team): rewrite the prose on this page in your own words. The numbers
+are computed from results/ and update when the results change. -->
+
+OFMATBench gives a model the documents and messages that reach a family clinic's
+front desk and checks whether it does the job correctly: it listens to a patient
+voicemail, files a faxed lab report under the right patient, decides whether a
+records request can be released, fills in a lab requisition, and books an
+appointment. Every patient, clinic and form entry is fictional. Each rule the
+model needs, such as the clinic's records policy or the requisition's
+insured-test criteria, is written into the prompt, so the benchmark measures
+whether a model can **apply** a rule rather than whether it remembers one.
+
+::: {.task-list}
+::: {.task-name}
+Voicemail
+:::
+::: {.task-what}
+Pull the caller, patient, date of birth, callback number, medications and
+urgency from a recorded message.
+[Input: audio only.]{.task-io}
+:::
+::: {.task-name}
+Documents
+:::
+::: {.task-what}
+Match an incoming fax or handwritten form to the right patient and document
+type.
+[Input: scanned page or phone photo.]{.task-io}
+:::
+::: {.task-name}
+Records release
+:::
+::: {.task-what}
+Decide whether to release health records under a simplified PHIPA policy and
+cite the clauses that apply.
+[Input: signed forms, messages and a chart extract.]{.task-io}
+:::
+::: {.task-name}
+Lab requisition
+:::
+::: {.task-what}
+Complete ten fields of the Ontario Laboratory Requisition, including which tests
+OHIP covers.
+[Input: chart extract and the physician's order.]{.task-io}
+:::
+::: {.task-name}
+Scheduling
+:::
+::: {.task-what}
+Book the earliest slot that meets every constraint, or say that none exists.
+[Input: the patient's request and the clinic schedule.]{.task-io}
+:::
+:::
+
+We ran five models from four companies on `r n_cases` cases, five times each.
+A case counts as correct only when every field of the answer is right.
+
+## What we found
+
+```{r}
+#| label: fig-overview
+#| fig-height: 3.6
+#| fig-cap: >
+#|   **Voicemail is the only suite that separates the models; the other four
+#|   sit near the ceiling on the original test split.** Each dot is a model's
+#|   pass@1 (the share of runs answered fully correctly, averaged over cases)
+#|   on one suite. Grey dots are the 90 v1.0 test cases; blue dots are the 50
+#|   v1.1 hard cases. Lines are 95% cluster-bootstrap intervals over case
+#|   families, or Wilson intervals where every case was solved.
+both |>
+  filter(suite != "ALL") |>
+  mutate(
+    model = label_model(model),
+    suite = label_suite(suite),
+    split = factor(split_labels[split], levels = split_labels)
+  ) |>
+  ggplot(aes(x = pass1, y = model, colour = split)) +
+  geom_linerange(
+    aes(xmin = pass1_lo, xmax = pass1_hi),
+    linewidth = 0.6, alpha = 0.7,
+    position = position_dodge(width = 0.6)
+  ) +
+  geom_point(size = 2.2, position = position_dodge(width = 0.6)) +
+  facet_wrap(~suite, nrow = 1) +
+  scale_colour_manual(values = split_colours) +
+  pct_axis +
+  labs(x = "pass@1 (%)", y = NULL) +
+  theme_ofm()
+```
+
+<!-- TODO(team): these four findings are the headline; keep them short. -->
+
+- On the 90 v1.0 test cases, overall pass@1 ranges from `r rng("test")`.
+  Most of the spread comes from voicemail
+  (`r fmt_pct(min(vm_test$pass1), 0)` to `r fmt_pct(max(vm_test$pass1), 0)`%).
+- The hard split lowers scores and widens the spread (`r rng("hard")`). Background
+  noise and a cut-off phone number cause more voicemail errors than accented
+  speech does.
+- Only a few differences between models are larger than the uncertainty. We do
+  not rank the models; see [Results](results.qmd#paired-differences).
+- The two Gemini models give almost the same answer on every run. The other
+  three change their answers from run to run, so a single run can over- or
+  under-state them.
+
+## How to read the scores
+
+A score is the share of runs in which a model filled in **every** field of the
+answer correctly, after the normalization in the
+[grading rules](benchmark.qmd#grading). A score of 90% does not mean nine in ten
+fields are right; field-level accuracy is reported separately on the
+[Results](results.qmd#secondary-metrics) page.
+
+The scores describe these 150 fictional cases under one prompt per suite. They
+are not evidence that a model is safe to deploy at a real clinic, and a model
+that does well here can still fail on a clinic's own forms, voices and
+handwriting. The [bench card](benchcard.qmd) lists what the benchmark does and
+does not cover.
+
+## Who this is for
+
+- Clinics and family health teams deciding whether an AI tool can take on part of
+  the front-desk workload, and which tasks to check by hand.
+- Developers of clinic software who need a quick check of audio, image and
+  rule-following ability on realistic inputs.
+- Researchers studying how models apply written rules to messy, multimodal
+  input.
