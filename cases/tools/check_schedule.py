@@ -14,6 +14,8 @@ Booking rules (must match the prompt given to models):
      Urgent same-day requests must be booked today; otherwise NO_SLOT.
   5. Earliest start time wins; ties go to the lowest physician ID (D01 < D02 < D03).
   6. INSUFFICIENT_INFO if the visit type or the physician cannot be determined; NO_SLOT if nothing fits.
+Patient constraints (hidden): days, not_before_date, earliest_time, latest_end_time,
+exclude_windows ([[start, end], ...]: the visit may not overlap these times).
 Answer = slot_id of the first (or only) slot.
 """
 import json, sys, datetime as dt
@@ -40,6 +42,9 @@ def solve(sched, c):
         if c.get("days") and s["date"] not in c["days"]: continue
         if c.get("not_before_date") and s["date"] < c["not_before_date"]: continue
         if c.get("earliest_time") and s["start"] < c["earliest_time"]: continue
+        end_t = (start + dt.timedelta(minutes=15 * n)).strftime("%H:%M")
+        if any(s["start"] < w_end and end_t > w_start for w_start, w_end in c.get("exclude_windows", [])):
+            continue  # visit overlaps a time the patient cannot do
         chain, okc = [], True
         for k in range(n):
             t = (start + dt.timedelta(minutes=15 * k)).strftime("%H:%M")

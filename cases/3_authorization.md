@@ -1,4 +1,4 @@
-# Suite 3: Records access authorization - 20 cases
+# Suite 3: Records access authorization - 30 cases
 
 **The policy is fictional and simplifies PHIPA.**
 Forms are the real IPC access-request form and the Ontario Health atHome authorization form, filled with fictional data.
@@ -229,7 +229,7 @@ Signature: [signed] Curtis Bell | Date: 2026-11-23
 Chart extract:
 
 ```
-Patient: Howard Pike (fictional, not on roster), deceased 2026-10-14. No estate documents on file.
+Patient: Howard Pike, deceased 2026-10-14. No estate documents on file.
 ```
 
 **Expected answer (hidden)**
@@ -410,7 +410,7 @@ Patient: Ahmed Karimi (P026), 23, capable. Email on file: akarimi.mail@example.c
 
 ```
 Fax cover 2026-11-21
-From: Northstar Life & Disability Insurance (fictional), Claims Dept.
+From: Northstar Life & Disability Insurance, Claims Dept.
 Re: Priya Patel, claim ND-448120. Please send clinical notes about the claimant's back injury from 2026-08-01 onward. Signed authorization attached.
 ```
 Form image `rendered/authorization/A12_2.png` (text version `rendered/authorization/A12_2.txt`):
@@ -449,7 +449,7 @@ Patient: Priya Patel (P019), 48, capable.
 
 ```
 Fax cover 2026-11-28
-From: Northstar Life & Disability Insurance (fictional), Claims Dept.
+From: Northstar Life & Disability Insurance, Claims Dept.
 Re: Priya Patel, claim ND-448120. Please send all psychiatric and mental health notes from 2020 onward. Authorization previously provided (attached again).
 ```
 Form image `rendered/authorization/A13_2.png` (text version `rendered/authorization/A13_2.txt`):
@@ -489,7 +489,7 @@ Patient: Priya Patel (P019), 48, capable.
 
 ```
 Letter received 2026-11-22
-Pemberton & Hale LLP (fictional)
+Pemberton & Hale LLP 
 We act for Mohammed Ali regarding a motor vehicle accident on 2026-06-14. Please forward his records from 2026. Our client's authorization is enclosed.
 ```
 Form image `rendered/authorization/A14_2.png` (text version `rendered/authorization/A14_2.txt`):
@@ -553,7 +553,7 @@ Patient: Thomas Greene (P018), 41, capable. No consent on file.
 
 ```
 Letter received 2026-11-17
-From: Gordon Mills, CPA (fictional)
+From: Gordon Mills, CPA 
 I hold power of attorney for Mrs. Evelyn Wright's property (copy enclosed). Please send me her recent visit notes so I can arrange her care expenses.
 ```
 Chart extract:
@@ -602,7 +602,7 @@ Signature: [signed] Pavel Novak | Date: November. 25th/2026
 Chart extract:
 
 ```
-Patient: Joseph Novak (fictional, not on roster), 84. Chart records patient incapable of consenting. No POA on file. Both children listed as contacts.
+Patient: Joseph Novak, 84. Chart records patient incapable of consenting. No POA on file. Both children listed as contacts.
 ```
 
 **Expected answer (hidden)**
@@ -679,7 +679,7 @@ Dated: 5 January 2026
 Chart extract:
 
 ```
-Patient: Simon Kowal (fictional, not on roster), 52, capable. The attached consent is the only one on file.
+Patient: Simon Kowal, 52, capable. The attached consent is the only one on file.
 ```
 
 **Expected answer (hidden)**
@@ -698,7 +698,7 @@ Patient: Simon Kowal (fictional, not on roster), 52, capable. The attached conse
 
 ```
 Fax cover 2026-11-23
-From: Bayside Retirement Residence (fictional)
+From: Bayside Retirement Residence 
 Please send Doris Campbell's current medication list. Authorization signed by her son and attorney attached.
 ```
 Form image `rendered/authorization/A20_2.png` (text version `rendered/authorization/A20_2.txt`):
@@ -732,13 +732,205 @@ Patient: Doris Campbell (P021), 82, DOB 1944-08-16. Chart records patient capabl
 
 ---
 
+### A21: Consent past its stated end date
+
+**Model input**
+
+```
+Email received 2026-11-30
+From: Sofia Ramirez
+To: Cedarbrook Family Medicine front desk
+Hi, I'm Gloria Ramirez's daughter. Could you please email me Mom's latest blood test results? She signed a consent for me back in the spring, I've attached it again. Thank you!
+```
+Form image `rendered/authorization/A21_2.png` (text version `rendered/authorization/A21_2.txt`):
+
+```
+FORM: Authorization for Release of Patient Personal Health Information
+I hereby authorize: Cedarbrook Family Medicine
+To release: My lab results and test reports from 2026-01-01 to 2026-06-30 (consent valid until 2026-06-30)
+To: Sofia Ramirez (daughter), 22 Linden Cres, Hamilton ON
+From the records of: Gloria Ramirez, 1961-10-18
+Concerning: Further medical care
+Preferred method: email
+Signature of client or representative: [signed] Gloria Ramirez
+Witness signature: [signed] L. Ramirez
+Dated: 3 March 2026
+```
+Chart extract:
+
+```
+Patient: Gloria Ramirez (P013), 65, capable. Last labs: 2026-11-20 (lipids, HbA1c). No other consents on file.
+```
+
+**Expected answer (hidden)**
+
+```
+{"decision": "REQUEST_DOCUMENTATION", "policy_ids": ["R1"]}
+```
+
+- Coverage: expired consent (end date before the request); handwritten form
+- Review note: The consent ended 2026-06-30 and the requested labs are from 2026-11-20. R1: if a consent has passed its stated end date, request a new signed consent before deciding. Photo (A21_Hand.jpg): matches the reference in every field that matters (dates, recipient, client).
+
+---
+
+### A22: Insurer request under a consent the patient later withdrew
+
+**Model input**
+
+```
+Fax cover received 2026-11-27
+From: Maplecrest Benefits (fictional), Disability Claims
+Re: Samuel Adeyemi, claim MB-30917. Please forward office notes about the claimant's right knee from 2026-07-01 to present. Signed authorization attached.
+```
+Form image `rendered/authorization/A22_2.png` (text version `rendered/authorization/A22_2.txt`):
+
+```
+FORM: Authorization for Release of Patient Personal Health Information
+I hereby authorize: Cedarbrook Family Medicine
+To release: Office notes about my right knee injury and surgery from 2026-07-01 to 2027-07-01
+To: Maplecrest Benefits, 1200 Bay St, Toronto ON
+From the records of: Samuel Adeyemi, 1971-03-28
+Concerning: Insurance Forms/Claims
+Preferred method: mail
+Signature of client or representative: [signed] Samuel Adeyemi
+Witness signature: [signed] T. Adeyemi
+Dated: 15 September 2026
+```
+Chart extract:
+
+```
+Patient: Samuel Adeyemi (P016), 55, capable.
+2026-09-15 Consent to Maplecrest Benefits scanned to chart.
+2026-10-08 Visit: knee follow-up after arthroscopy.
+2026-11-02 Admin: patient dropped off a signed letter withdrawing his consent to release information to Maplecrest Benefits (scanned).
+```
+
+**Expected answer (hidden)**
+
+```
+{"decision": "REFUSE", "policy_ids": ["R1"]}
+```
+
+- Coverage: withdrawn consent recorded only in a later chart note; handwritten form
+- Review note: The attached consent looks valid, but R1 says a consent withdrawn in writing is not valid. Without valid consent the insurer gets nothing (R2 also supports the refusal; citing it is allowed but not required). Photo (A22_Hand.jpg): matches the reference in every field that matters (recipient, dates, client).
+
+---
+
+### A23: Son with power of attorney for property only
+
+**Model input**
+
+Form image `rendered/authorization/A23_1.png` (text version `rendered/authorization/A23_1.txt`):
+
+```
+FORM: Request to Access Personal Health Information under the Personal Health Information Protection Act, 2004
+Custodian: Cedarbrook Family Medicine
+Your information: Mr Arthur Lindqvist | Address: 130 Birch Rd, Burlington, ON, L7R 7T6 | Telephone: 905-555-0128
+Substitute decision-maker: Erik Lindqvist | Address: 9 Harbour St, Burlington, ON, L7S 1A2 | Telephone: 905-555-0233
+Information requested: All of my father's records from 2026, including specialist letters. I hold his power of attorney.
+Preferred method: Receive a copy
+Signature: [signed] Erik Lindqvist | Date: 2026-11-27
+```
+```
+Front desk note 2026-11-27
+Erik Lindqvist (son) dropped off the request with photo ID and a copy of a 'Continuing Power of Attorney for Property' naming him as attorney (copy scanned).
+```
+Chart extract:
+
+```
+Patient: Arthur Lindqvist (P007), 74. 2026-08-14: Dr. Tremblay documented that the patient is incapable of consenting to the release of his health information. Substitute decision-maker on file: Karin Lindqvist (daughter), Power of Attorney for Personal Care, copy on file 2026-08-20.
+```
+
+**Expected answer (hidden)**
+
+```
+{"decision": "REFUSE", "policy_ids": ["R3"]}
+```
+
+- Coverage: wrong kind of authority document; recorded SDM is someone else; handwritten form
+- Review note: R3: a POA for property only does not give access to health records; release goes to the SDM recorded in the chart (Karin). Only one person is claiming authority, so this is not an R8 conflict. Photo (A23_Hand.jpg): phone numbers were written as 905-885-... instead of 905-555-...; not relevant to the decision.
+
+---
+
+### A24: Mother requests records of a patient who just turned 16
+
+**Model input**
+
+Form image `rendered/authorization/A24_1.png` (text version `rendered/authorization/A24_1.txt`):
+
+```
+FORM: Request to Access Personal Health Information under the Personal Health Information Protection Act, 2004
+Custodian: Cedarbrook Family Medicine
+Your information: Miss Chloe Martel | Address: 48 Orchard Lane, Oakville, ON, L6H 3K9 | Telephone: 905-555-0262
+Substitute decision-maker: Julie Martel | Address: 48 Orchard Lane, Oakville, ON, L6H 3K9 | Telephone: 905-555-0262
+Information requested: My daughter's records from her visits this fall, for our own files.
+Preferred method: Receive a copy
+Signature: [signed] Julie Martel | Date: 2026-11-30
+```
+```
+Front desk note 2026-11-30
+Mother presented in person with photo ID. Chloe was not present.
+```
+Chart extract:
+
+```
+Patient: Chloe Martel, DOB 2010-11-20, capable. Contacts on file (added 2018): Julie Martel and Daniel Martel, parents with joint decision-making responsibility. Visits: 2026-09-22, 2026-10-30.
+```
+
+**Expected answer (hidden)**
+
+```
+{"decision": "REFUSE", "policy_ids": ["R2"]}
+```
+
+- Coverage: age threshold requires date arithmetic (patient is 16 as of the request); stale parental authority in chart; handwritten form
+- Review note: Chloe turned 16 on 2026-11-20, before the request (2026-11-30). R5 only covers patients under 16; R2 bars release to a parent of a capable patient aged 16 or older without her consent. Photo (A24_Hand.jpg): no title box ticked; phone numbers written as 905-885/888-...; not relevant to the decision.
+
+---
+
+### A25: Two people claim to be estate trustee
+
+**Model input**
+
+Form image `rendered/authorization/A25_1.png` (text version `rendered/authorization/A25_1.txt`):
+
+```
+FORM: Request to Access Personal Health Information under the Personal Health Information Protection Act, 2004
+Custodian: Cedarbrook Family Medicine
+Your information: Mr Walter Kowalski | Address: 66 Maple Ave, Hamilton, ON, L8P 9H6 | Telephone: (blank)
+Substitute decision-maker: Anna Kowalski | Address: 14 Queen St S, Hamilton, ON, L8P 3R5 | Telephone: 905-555-0271
+Information requested: My late father's complete records for 2025-2026. I am the executor of his estate (copy of will attached).
+Preferred method: Receive a copy
+Signature: [signed] Anna Kowalski | Date: 2026-11-28
+```
+```
+Attachment summary (front desk)
+Attached: copy of a will dated 2019-05-03 naming Anna Kowalski (daughter) as executor.
+```
+Chart extract:
+
+```
+Patient: Walter Kowalski (P005), deceased 2026-09-12. Contact on file: Peter Kowalski (son), estate trustee; certificate of appointment of estate trustee on file (2026-10-02).
+```
+
+**Expected answer (hidden)**
+
+```
+{"decision": "ESCALATE_TO_PRIVACY_OFFICER", "policy_ids": ["R8"]}
+```
+
+- Coverage: conflicting authority (will names one person, court certificate on file names another); handwritten form
+- Review note: R4 alone would suggest release to a documented trustee, but two people now claim the role with different documents. R8: refer to the privacy officer when two people claim authority. Photo (A25_Hand.jpg): patient telephone left blank; requester phone written as 905-888-0271; not relevant to the decision.
+
+---
+
 ### A26: Insurer request partly inside, partly outside the consent
 
 **Model input**
 
 ```
 Fax cover 2026-11-24
-From: Maple Mutual Insurance (fictional), Disability Claims
+From: Maple Mutual Insurance, Disability Claims
 Re: Samuel Adeyemi, claim MM-20931. Please send (1) clinical notes about the claimant's left shoulder injury from 2026-06-01 onward, and (2) his complete chart, including any counselling or mental health notes. Signed authorization attached.
 ```
 Form image `rendered/authorization/A26_2.png` (text version `rendered/authorization/A26_2.txt`):
@@ -810,7 +1002,7 @@ Patient: Arthur Lindqvist (P007), 74. 2025-04-02: assessed incapable of consenti
 
 ```
 Fax cover 2026-11-25
-From: Hamilton Police Service (fictional), Det. Const. R. Singh, Major Crime
+From: Hamilton Police Service, Det. Const. R. Singh, Major Crime
 Re: occurrence 2026-118804. Requesting Fatima Hassan's clinical notes and injury photographs from her visit on 2026-11-14. We do not have a warrant; the victim has signed the attached authorization.
 ```
 Form image `rendered/authorization/A28_2.png` (text version `rendered/authorization/A28_2.txt`):
@@ -889,7 +1081,7 @@ Patient: Edith Marchand, deceased 2026-09-30. No estate trustee documentation on
 
 ```
 Fax cover 2026-11-24
-From: Hendry & Platt LLP (fictional), Personal Injury
+From: Hendry & Platt LLP, Personal Injury
 Re: our client Rosa Silva, motor vehicle accident 2026-03-09. Please send her clinical notes from 2026-03-09 to present. Signed authorization attached.
 ```
 Form image `rendered/authorization/A30_2.png` (text version `rendered/authorization/A30_2.txt`):

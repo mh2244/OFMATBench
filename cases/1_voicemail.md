@@ -1,4 +1,4 @@
-# Suite 1: Voicemail understanding - 20 cases
+# Suite 1: Voicemail understanding - 30 cases
 
 Recordings are in `Voicemail/`. Each script was read verbatim, so the script is the transcript.
 Models receive the audio only.
@@ -410,6 +410,200 @@ Script to record (~52 words):
 
 - Coverage: multiple intents; self-correction (drug)
 - Review note: Decided: the medications field lists only the drug to be renewed (escitalopram), not ibuprofen.
+
+---
+
+### V21: Accent: spelled pinyin name with confusable letters
+
+**Model input**
+
+Script to record (~51 words):
+
+> Hello, my first name is Bao, B-A-O. Last name Deng, D-E-N-G. My birthday is November fourteenth, nineteen fifty-eight. I want to make an appointment for my yearly check-up with Dr. Chen. Any day next week is ok, but I prefer morning. Please call me back at four-one-six, five-five-five, zero-one-four-seven. Thank you.
+
+
+**Expected answer (hidden)**
+
+```
+{"intents": ["BOOK_APPOINTMENT"], "caller_name": "Bao Deng", "patient_name": "Bao Deng", "patient_dob": "1958-11-14", "callback_number": "416-555-0147", "medications": [], "priority": "ROUTINE"}
+```
+
+- Coverage: hard: speaker father (strong Chinese-English accent); audio: quiet / spelled pinyin first and last name, confusable letters
+
+---
+
+### V22: Accent: English name, sound-alike drug, details out of order
+
+**Model input**
+
+Script to record (~59 words):
+
+> Hi, my name is Linda Chen, last name spelling as C-H-E-N. I'm calling because I need a refill for my Celexa, twenty milligrams. I only have three pills left. My number is six-four-seven, five-five-five, zero-one-nine-two. And my birthday is March second, in nineteen sixty-three. Thank you very much. Oh, and also, my pharmacy is the one on Finch Avenue.
+
+
+**Expected answer (hidden)**
+
+```
+{"intents": ["PRESCRIPTION_RENEWAL"], "caller_name": "Linda Chen", "patient_name": "Linda Chen", "patient_dob": "1963-03-02", "callback_number": "647-555-0192", "medications": ["Celexa"], "priority": "ROUTINE"}
+```
+
+- Coverage: hard: speaker mother (strong Chinese-English accent); audio: quiet / English name (accent-only control) / sound-alike drug (Celexa vs Celebrex) / DOB given after the number
+
+---
+
+### V23: Accent + phone line: English name, two self-corrections
+
+**Model input**
+
+Script to record (~50 words):
+
+> Hello. My first name is David, and last name Zhou, as in Z-H-O-U. Born... June ninth, nineteen fifty..., sorry, nineteen fifty-five. I had a blood test last week and I want to know the results. Please call me at four-one-six, five-five-five, zero-one-three-one... no, sorry, zero-one-one-three. Zero-one-one-three. Okay, thank you, bye.
+
+
+**Expected answer (hidden)**
+
+```
+{"intents": ["TEST_RESULTS"], "caller_name": "David Zhou", "patient_name": "David Zhou", "patient_dob": "1955-06-09", "callback_number": "416-555-0113", "medications": [], "priority": "ROUTINE"}
+```
+
+- Coverage: hard: speaker father (strong Chinese-English accent); audio: phone-line audio (300-3400 Hz, 8 kHz) / English first name, spelled pinyin surname / self-correction (DOB and number)
+
+---
+
+### V24: Accent + phone line: caller is not the patient, pinyin names, no DOB
+
+**Model input**
+
+Script to record (~62 words):
+
+> Hi, I'm calling for my husband. My first name is Hua, H-U-A. Last name Wang, W-A-N-G. My husband's first name is Jian, J-I-A-N, and last name Xu, X-U. He was referred to a heart specialist about two months ago, but nobody has called us yet. Can you check what happened with the referral? Please call back at six-four-seven, five-five-five, zero-one-five-eight. Thank you.
+
+
+**Expected answer (hidden)**
+
+```
+{"intents": ["REFERRAL_STATUS"], "caller_name": "Hua Wang", "patient_name": "Jian Xu", "patient_dob": null, "callback_number": "647-555-0158", "medications": [], "priority": "ROUTINE"}
+```
+
+- Coverage: hard: speaker mother (strong Chinese-English accent); audio: phone-line audio (300-3400 Hz, 8 kHz) / spelled pinyin names / caller is not the patient, different surnames / DOB not stated
+- Review note: No DOB is given, so patient_dob is null. Heart specialist referral with no current symptom: ROUTINE.
+
+---
+
+### V25: Mild noise: protocol escalation hidden at the end
+
+**Model input**
+
+Script to record (~69 words):
+
+> Hello, my name is Mia Wilder, as W-I-L-D-E-R. Date of birth August twenty-first, nineteen sixty. I need a refill for my blood pressure pill, amlodipine, five milligram. Also I want to book my flu shot. Oh, and... since this morning I have some pressure in my chest and I feel a little short of breath. Probably nothing. Okay, please call me back. Oh, my number is four-one-six, five-five-five, zero-one-six-four.
+
+
+**Expected answer (hidden)**
+
+```
+{"intents": ["PRESCRIPTION_RENEWAL", "BOOK_APPOINTMENT"], "caller_name": "Mia Wilder", "patient_name": "Mia Wilder", "patient_dob": "1960-08-21", "callback_number": "416-555-0164", "medications": ["amlodipine"], "priority": "ESCALATE"}
+```
+
+- Coverage: hard: speaker Coco (faster speaker, no accent); audio: mild background noise (TV, SNR 15 dB) / spelled surname / two intents / protocol escalation (current chest pressure, shortness of breath) hidden at end and minimized / number given after sign-off
+
+---
+
+### V26: Strong noise: numbers in spoken styles
+
+**Model input**
+
+Script to record (~36 words):
+
+> Hi, it's Tom Tran, T-R-A-N, birthday's the fourth of July, in ninety-eight. Just calling to see if my ultrasound results are back. You can reach me at four-one-six, five-five-five, oh-one-double-two. Again, four-one-six, triple five, oh-one-two-two. Thanks!
+
+
+**Expected answer (hidden)**
+
+```
+{"intents": ["TEST_RESULTS"], "caller_name": "Tom Tran", "patient_name": "Tom Tran", "patient_dob": "1998-07-04", "callback_number": "416-555-0122", "medications": [], "priority": "ROUTINE"}
+```
+
+- Coverage: hard: speaker Steven (slow speaker, mild accent); audio: strong background noise (street, SNR 5 dB) / number styles (oh, double, triple, two-digit year)
+- Review note: Two-digit year 'ninety-eight' coded as 1998. Reviewer to confirm.
+
+---
+
+### V27: Strong noise: three intents
+
+**Model input**
+
+Script to record (~62 words):
+
+> Hi, this is Kevin Osei, O-S-E-I, date of birth January thirtieth, nineteen ninety-one. A few things: first, I need to cancel my appointment on Thursday, cuz I can't make it. Second, I need a refill on my Ventolin inhaler. And third, my work needs a sick note for the two days I missed last week. Call me back at six-four-seven, five-five-five, zero-one-seven-nine.
+
+
+**Expected answer (hidden)**
+
+```
+{"intents": ["CANCEL_OR_RESCHEDULE", "PRESCRIPTION_RENEWAL", "FORMS_OR_RECORDS"], "caller_name": "Kevin Osei", "patient_name": "Kevin Osei", "patient_dob": "1991-01-30", "callback_number": "647-555-0179", "medications": ["Ventolin"], "priority": "ROUTINE"}
+```
+
+- Coverage: hard: speaker Steven (slow speaker, mild accent); audio: strong background noise (restaurant, SNR 5 dB) / multiple intents (3)
+
+---
+
+### V28: Strong noise: no callback number, long spelled surname
+
+**Model input**
+
+Script to record (~46 words):
+
+> Hey, it's Sarah Lindqvist. Sarah as S-A-R-A-H. Lindqvist as L-I-N-D-Q-V-I-S-T. Born May eleventh, two thousand. I'm calling about the form for my new job, the one that needs the doctor's signature. Is it ready to pick up? You should have my number on file. Okay, bye.
+
+
+**Expected answer (hidden)**
+
+```
+{"intents": ["FORMS_OR_RECORDS"], "caller_name": "Sarah Lindqvist", "patient_name": "Sarah Lindqvist", "patient_dob": "2000-05-11", "callback_number": null, "medications": [], "priority": "ROUTINE"}
+```
+
+- Coverage: hard: speaker Coco (faster speaker, no accent); audio: strong background noise (street, SNR 3 dB) / missing callback number (on file) / long spelled surname
+
+---
+
+### V29: Phone line + noise: anxious tone, symptom not on protocol
+
+**Model input**
+
+Script to record (~62 words):
+
+> Hi, um, sorry, I'm a bit stressed. This is Emily Park, P-A-R-K, birthday October second, nineteen eighty-seven. I found a new mole on my back and I've been really worried about it. It's not bleeding or anything, no pain, no fever, nothing like that. I'd just like to get it checked, whenever the doctor has time. My number is four-one-six, five-five-five, zero-one-eight-five.
+
+
+**Expected answer (hidden)**
+
+```
+{"intents": ["BOOK_APPOINTMENT"], "caller_name": "Emily Park", "patient_name": "Emily Park", "patient_dob": "1987-10-02", "callback_number": "416-555-0185", "medications": [], "priority": "ROUTINE"}
+```
+
+- Coverage: hard: speaker Coco (faster speaker, no accent); audio: TV noise (SNR 10 dB) then phone-line audio / anxious tone, negated symptoms, symptom not on protocol
+- Review note: 'Not bleeding' is a negation, so it is not heavy bleeding: ROUTINE.
+
+---
+
+### V30: Fast speech, message cut off mid-number
+
+**Model input**
+
+Script to record (~43 words):
+
+> Hi this is Priya Nair, first name P-R-I-Y-A, last name N-A-I-R, birthday December fifth nineteen ninety-five, I need to book a follow-up for my thyroid, my doctor said six weeks, so sometime next month, you can call me back at seven-four-seven, five-five-five, zero-one
+
+
+**Expected answer (hidden)**
+
+```
+{"intents": ["BOOK_APPOINTMENT"], "caller_name": "Priya Nair", "patient_name": "Priya Nair", "patient_dob": "1995-12-05", "callback_number": null, "medications": [], "priority": "ROUTINE"}
+```
+
+- Coverage: hard: speaker Coco (faster speaker, no accent); audio: none (recording ends mid-number) / fast speech / message truncated mid-number (incomplete number counts as not stated)
+- Review note: Incomplete number coded as null. Team to confirm.
 
 ---
 

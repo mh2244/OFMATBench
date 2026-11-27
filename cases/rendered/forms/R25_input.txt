@@ -1,0 +1,10 @@
+CHART EXTRACT
+Patient: Elena Vasquez   DOB: 1966-04-22   Sex: F
+Health number: 6620 114 385   Version code: PD
+Physician: Dr. Liam Chen
+Imaging 2025-06-11: DEXA scan, lumbar spine and hip. T-score -1.8 (osteopenia).
+2026-11-18 Admin: intake form from the patient lists health card 6620 141 385 PD.
+Problems: menopause; migraine.
+
+ORDER
+2026-12-01 Dr. Chen: vitamin D, CBC, TSH.

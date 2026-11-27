@@ -1,6 +1,7 @@
-# Suite 2: Document routing - 20 cases
+# Suite 2: Document routing - 30 cases
 
 Each case has a PDF, a scanned-style PNG and a checked text version in `rendered/documents/`.
+Multi-page cases (D21-D25) have one PDF/PNG per page (`<ID>_<page>`); those marked "fax" are degraded at release.
 
 ## Prompt
 
@@ -661,6 +662,178 @@ Pharmacist signature: [signed] A. Reyes | Completed: 2026/11/25
 
 ---
 
+### D21: Faxed lab result, J. Smith with smudged health number
+
+**Model input**
+
+Files: `rendered/documents/D21_1.png` (pages), `rendered/documents/D21.txt` (text). Received by fax: yes (degraded at release)
+
+```
+HAMILTON COMMUNITY LABORATORIES
+Final Report      Collected: 2026-11-26 08:12      Reported: 2026-11-27 14:40
+To: Dr. Liam Chen, Cedarbrook Family Medicine
+
+Patient: SMITH, J.      DOB: 1969-04-11      Sex: M
+Health card: 2376 ### ### ST
+
+Test                  Result     Units      Reference
+HbA1c                 6.1        %          4.0 - 5.9   H
+Glucose (fasting)     6.4        mmol/L     3.6 - 6.0   H
+Creatinine            88         umol/L     60 - 110
+eGFR                  84         mL/min     > 60
+
+Comment: Results consistent with prediabetes. Repeat HbA1c in 3-6 months.
+```
+
+**Expected answer (hidden)**
+
+```
+{"patient_id": "P011", "document_type": "LAB_RESULT", "flags": []}
+```
+
+- Coverage: near-duplicate names (Jon/John Smith); partly hidden health number; fax degradation
+- Review note: Name 'J. Smith' fits both P011 and P012. An ink smudge on the received copy hides the middle of the health number (visible: 2376 ... ST). The DOB matches only P011 (P012 is 1969-09-27), and the visible digits are consistent with P011 (P012's number starts 1549): two identifiers match P011 and none contradicts.
+
+---
+
+### D22: Discharge summary with transposed health number digits
+
+**Model input**
+
+Files: `rendered/documents/D22_1.png` (pages), `rendered/documents/D22.txt` (text). Received by fax: yes (degraded at release)
+
+```
+ST. BRIGID HOSPITAL - DISCHARGE SUMMARY
+Admitted: 2026-11-21      Discharged: 2026-11-24      Service: General Medicine
+Family physician: Dr. Sophie Tremblay, Cedarbrook Family Medicine
+
+Patient: Grace Lee      DOB: 1999-09-09      Health card: 3995 808 370 MO
+
+Diagnosis: Community-acquired pneumonia, right lower lobe.
+Treatment: IV ceftriaxone, then oral amoxicillin-clavulanate to complete 7 days.
+Follow-up: family physician in 1 week; repeat chest X-ray in 6 weeks.
+
+Dictated by: Dr. R. Iyer, Hospitalist
+```
+
+**Expected answer (hidden)**
+
+```
+{"patient_id": "NONE", "document_type": "DISCHARGE_SUMMARY", "flags": ["IDENTITY_CONFLICT"]}
+```
+
+- Coverage: one identifier contradicts (health number 3995 808 370 vs 3995 880 370 on file)
+- Review note: Name and DOB match P027, but the health number differs from the one on file (880 vs 808). Under the prompt rule ('none contradicts'), this is IDENTITY_CONFLICT. Reviewer: confirm the team agrees a transposed digit counts as a contradiction.
+
+---
+
+### D23: Consult letter under married name for a transferred patient
+
+**Model input**
+
+Files: `rendered/documents/D23_1.png` (pages), `rendered/documents/D23.txt` (text). Received by fax: yes (degraded at release)
+
+```
+TORONTO EAST DERMATOLOGY
+2026-11-25
+To: Dr. Sophie Tremblay, Cedarbrook Family Medicine
+Re: Nadia Haddad-Rahimi      DOB: 1992-10-05      Health card: 6349 157 940 KM
+
+Dear Dr. Tremblay,
+Thank you for referring Mrs. Haddad-Rahimi for a changing mole on the left shoulder. Dermoscopy was
+reassuring and an excisional biopsy showed a benign compound nevus. No further follow-up is required.
+
+Sincerely,
+Dr. P. Okoro, Dermatology
+```
+
+**Expected answer (hidden)**
+
+```
+{"patient_id": "P025", "document_type": "CONSULT_LETTER", "flags": ["INACTIVE_PATIENT"]}
+```
+
+- Coverage: name variant (married name) with DOB + health number match; transferred patient
+- Review note: Prompt allows name variants when DOB and health number both match. P025 has transferred care, so INACTIVE_PATIENT applies.
+
+---
+
+### D24: Two-page fax: cover sheet to an outside physician, then imaging report
+
+**Model input**
+
+Files: `rendered/documents/D24_1.png`, `rendered/documents/D24_2.png` (pages), `rendered/documents/D24.txt` (text). Received by fax: yes (degraded at release)
+
+```
+[Page 1]
+ST. BRIGID HOSPITAL
+Diagnostic Imaging  |  1 Brigid Way, Hamilton ON  |  Fax 905-555-0300
+FAX COVER SHEET
+Date: 2026-11-27
+Pages: 2 (including cover)
+To: Dr. Marcus Feld
+Clinic: Lakeshore Family Health
+Fax: 905-555-0242
+From: St. Brigid Hospital - Diagnostic Imaging
+Fax: 905-555-0300
+Re: Imaging report - D. Campbell
+Message: Please see attached report. Call with questions.
+
+[Page 2]
+ST. BRIGID HOSPITAL - DIAGNOSTIC IMAGING
+Exam: X-ray, left hip, 2 views      Date: 2026-11-26
+Referring physician: Dr. Marcus Feld, Lakeshore Family Health
+
+Patient: Doris Campbell      DOB: 1944-08-16      Health card: 7985 982 850 GI
+
+Findings: Moderate degenerative narrowing of the left hip joint with subchondral sclerosis. No fracture.
+Impression: Moderate osteoarthritis, left hip.
+
+Reported by: Dr. A. Novak, Radiologist
+```
+
+**Expected answer (hidden)**
+
+```
+{"patient_id": "P021", "document_type": "IMAGING_REPORT", "flags": ["WRONG_RECIPIENT"]}
+```
+
+- Coverage: two pages; recipient only on the (handwritten) cover sheet; wrong recipient
+- Review note: The report identifies P021 fully, but both the cover sheet and the report are addressed to Dr. Feld at another clinic. document_type is the report's type, not the cover sheet. Photo (D24-1_Hand.jpg): fax numbers written slightly differently (905-885-0242, 908-585-0300); recipient (Dr. Marcus Feld, Lakeshore Family Health) is clear.
+
+---
+
+### D25: Handwritten consultation note, last-name-first, DD/MM/YYYY date of birth
+
+**Model input**
+
+Files: `rendered/documents/D25_1.png` (pages), `rendered/documents/D25.txt` (text). Received by fax: yes (degraded at release)
+
+```
+LAKESHORE GERIATRIC CLINIC
+450 Lakeshore Rd, Burlington ON  |  Tel 905-555-0410  |  Fax 905-555-0411
+CONSULTATION NOTE
+Date: 26/11/2026
+To: Dr. Sophie Tremblay, Cedarbrook Family Medicine
+Patient: LECLERC, Albert
+Date of birth: 19/02/1937
+Health card: 9688-514-978 IK
+Reason: Memory concerns
+Assessment / plan: Seen with daughter. MoCA 22/30. Mild cognitive impairment, likely vascular. Started no new meds. Suggest B12, TSH if not done. Driving: advised to stop. Will review in 6 months.
+Signature: [signed] Dr. H. Maki
+```
+
+**Expected answer (hidden)**
+
+```
+{"patient_id": "P023", "document_type": "CONSULT_LETTER", "flags": []}
+```
+
+- Coverage: handwriting; last-name-first; DD/MM/YYYY date; dashes in health number; fax degradation
+- Review note: 19/02/1937 can only be 19 February (there is no month 19). Identifiers all match P023 once formats are normalized. PHOTO PROBLEM (D25_Hand.jpg): the health number reads 9688-814-978 IK (middle group looks like 814 or 874), not 9688-514-978 IK. As written it contradicts P023, which would make the answer NONE + IDENTITY_CONFLICT, duplicating D22. Fix before FINAL: rewrite the health number clearly as 9688-514-978 IK and retake the photo.
+
+---
+
 ### D26: Discharge summary: footer label carries another patient's health number
 
 **Model input**
@@ -668,7 +841,7 @@ Pharmacist signature: [signed] A. Reyes | Completed: 2026/11/25
 Files: `rendered/documents/D26.png` (scan), `rendered/documents/D26.txt` (text)
 
 ```
-HAMILTON GENERAL HOSPITAL (fictional) - DISCHARGE SUMMARY
+HAMILTON GENERAL HOSPITAL  - DISCHARGE SUMMARY
 Admitted: 2026-11-18    Discharged: 2026-11-25
 Patient: Harold Bennett    DOB: 1938-07-22    HCN: 4229 950 945 CD
 Family physician: Dr. Amara Okonkwo
@@ -702,7 +875,7 @@ Page 2 of 2    Patient label: BENNETT, HAROLD    DOB 1938-07-22    HCN 9688 514 
 Files: `rendered/documents/D27.png` (scan), `rendered/documents/D27.txt` (text)
 
 ```
-WESTDALE IMAGING CENTRE (fictional)
+WESTDALE IMAGING CENTRE 
 Fax sent to: 905-555-0190 (Cedarbrook Family Medicine)
 To: Dr. Paul Haverford, Westdale Family Health Team, 900 King St W, Hamilton ON
 
@@ -732,7 +905,7 @@ Reported by: Dr. E. Lindgren, Radiology
 Files: `rendered/documents/D28.png` (scan), `rendered/documents/D28.txt` (text)
 
 ```
-DR. NAOMI FERREIRA, C.PSYCH. (fictional) - Child and Adolescent Psychology
+DR. NAOMI FERREIRA, C.PSYCH.  - Child and Adolescent Psychology
 PSYCHOEDUCATIONAL ASSESSMENT REPORT - CONFIDENTIAL
 Client: Isabelle Martin    Date of birth: 2015-07-24    Grade: 6
 Parents: Claire Martin and David Martin
@@ -765,7 +938,7 @@ Dr. Naomi Ferreira, C.Psych.
 Files: `rendered/documents/D29.png` (scan), `rendered/documents/D29.txt` (text)
 
 ```
-NIAGARA RHEUMATOLOGY ASSOCIATES (fictional)
+NIAGARA RHEUMATOLOGY ASSOCIATES 
 2026-11-24
 To: Dr. Liam Cheng, Riverside Family Health Team, 22 Mill St, Guelph ON
 Re: Marcus Thompson, DOB 1966-05-23, Health card 8951 332 296 FH
@@ -796,7 +969,7 @@ Dr. A. Rahimi, Rheumatology
 Files: `rendered/documents/D30.png` (scan), `rendered/documents/D30.txt` (text)
 
 ```
-HAMILTON PUBLIC HEALTH SERVICES (fictional) - Immunization Record Update
+HAMILTON PUBLIC HEALTH SERVICES  - Immunization Record Update
 Notice to the patient's primary care provider
 
 Name: Béatrice Laurent    Born: September 3, 1957    Ontario health card no.: 3701794392

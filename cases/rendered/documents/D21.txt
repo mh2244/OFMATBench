@@ -1,0 +1,14 @@
+HAMILTON COMMUNITY LABORATORIES
+Final Report      Collected: 2026-11-26 08:12      Reported: 2026-11-27 14:40
+To: Dr. Liam Chen, Cedarbrook Family Medicine
+
+Patient: SMITH, J.      DOB: 1969-04-11      Sex: M
+Health card: 2376 ### ### ST
+
+Test                  Result     Units      Reference
+HbA1c                 6.1        %          4.0 - 5.9   H
+Glucose (fasting)     6.4        mmol/L     3.6 - 6.0   H
+Creatinine            88         umol/L     60 - 110
+eGFR                  84         mL/min     > 60
+
+Comment: Results consistent with prediabetes. Repeat HbA1c in 3-6 months.

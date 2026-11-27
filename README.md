@@ -27,6 +27,13 @@ Real Ontario templates are used where possible: the IPC PHIPA access request for
 atHome authorization form, the Ontario Laboratory Requisition, the PHQ-9 / GAD-7 and the MedsCheck record.
 Each case's author and reviewer are listed in `suites/manifest.csv`.
 
+## Hard split (v1.1)
+
+After v1.0, documents and scheduling were near ceiling for every model. A **hard split** adds 10 cases per suite
+(V21–V30, D21–D30, A21–A30, R21–R30, S21–S30) to the same suites, with `suggested_split = hard` and the same prompts
+and grading. It is run and reported separately (`python harness/run.py --split hard`, results in
+`results/summary_hard/`). Progress and rules: `planning/hard_set_tracker.md`.
+
 ## Repository layout
 
 | Folder | Contents |

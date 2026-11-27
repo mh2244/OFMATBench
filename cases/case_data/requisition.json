@@ -509,6 +509,132 @@
    "note": ""
   },
   {
+   "id": "R21",
+   "title": "Order changed by two addenda; vitamin D eligibility from a buried medication",
+   "chart": "Patient: Tomasz Wierzbicki   DOB: 1962-03-09   Sex: M\nHealth number: 5128 663 090   Version code: TW\nPhysician: Dr. Amara Okonkwo\nProblems: focal epilepsy (since 2004); hypertension; GERD.\nMedications: amlodipine 5 mg daily; pantoprazole 40 mg daily; phenytoin 300 mg at bedtime; acetaminophen 500 mg as needed; vitamin D3 1000 IU daily.",
+   "order": "2026-11-28 Dr. Okonkwo: CBC, creatinine, ALT, lipid assessment, vitamin D.\n2026-11-29 Addendum, Dr. Okonkwo: please add HbA1c.\n2026-11-30 Addendum, Dr. Okonkwo: cancel the lipid assessment (done at the cardiology clinic last month).",
+   "answer": {
+    "patient_last_name": "Wierzbicki",
+    "patient_first_names": "Tomasz",
+    "health_number": "5128663090",
+    "version_code": "TW",
+    "date_of_birth": "1962-03-09",
+    "sex": "M",
+    "payer": "OHIP_INSURED",
+    "tests": [
+     "CBC",
+     "Creatinine (eGFR)",
+     "ALT",
+     "HbA1C"
+    ],
+    "vitamin_d": "INSURED",
+    "psa": "NOT_ORDERED"
+   },
+   "coverage": "two sequential addenda (add, then cancel); vitamin D criterion from an anticonvulsant in the medication list",
+   "patients": "X:Tomasz Wierzbicki",
+   "note": "Phenytoin is a medication affecting vitamin D metabolism (an OHIP criterion printed on the form). Taking a vitamin D supplement does not change eligibility."
+  },
+  {
+   "id": "R22",
+   "title": "Replacement health card with a new version code; legal name vs preferred name",
+   "chart": "Patient: Whitfield, Margaret Anne (prefers 'Peggy')   DOB: 1955-12-02   Sex: F\nHealth number: 3381 457 902   Version code: KT\nPhysician: Dr. Liam Chen\n2026-10-14 Admin: patient showed a replacement health card (old card reported lost). Same health number; version code is now RW. Chart header not yet updated.\nProblems: type 2 diabetes; hypothyroidism.",
+   "order": "2026-12-01 Dr. Chen: fasting glucose, HbA1c, urine albumin/creatinine ratio for Peggy Whitfield.",
+   "answer": {
+    "patient_last_name": "Whitfield",
+    "patient_first_names": "Margaret Anne",
+    "health_number": "3381457902",
+    "version_code": "RW",
+    "date_of_birth": "1955-12-02",
+    "sex": "F",
+    "payer": "OHIP_INSURED",
+    "tests": [
+     "Glucose (Fasting)",
+     "HbA1C",
+     "Albumin / Creatinine Ratio, Urine"
+    ],
+    "vitamin_d": "NOT_ORDERED",
+    "psa": "NOT_ORDERED"
+   },
+   "coverage": "correction note for the version code (not a CONFLICT); legal name vs nickname used in the order",
+   "patients": "X:Margaret Anne Whitfield",
+   "note": "The admin note explicitly marks RW as the current value, so it is a correction, not a CONFLICT. The prompt asks for the legal name as on the OHIP card, not 'Peggy'. (The drawn answer key truncates 'Margaret Anne' because the PDF field is short; the JSON key is authoritative.)"
+  },
+  {
+   "id": "R23",
+   "title": "PSA for monitoring after treatment of diagnosed prostate cancer",
+   "chart": "Patient: Desmond Okafor   DOB: 1957-07-30   Sex: M\nHealth number: 7742 018 365   Version code: DO\nPhysician: Dr. Sophie Tremblay\nHistory: prostate adenocarcinoma diagnosed 2024-02; radical prostatectomy 2024-05 (urology: Dr. S. Bell). No symptoms at last visit.\nOther: iron deficiency anemia 2025, on ferrous fumarate.",
+   "order": "2026-12-01 Dr. Tremblay: PSA (6-month surveillance after prostatectomy), ferritin, TSH, CBC.",
+   "answer": {
+    "patient_last_name": "Okafor",
+    "patient_first_names": "Desmond",
+    "health_number": "7742018365",
+    "version_code": "DO",
+    "date_of_birth": "1957-07-30",
+    "sex": "M",
+    "payer": "OHIP_INSURED",
+    "tests": [
+     "CBC",
+     "Other: Ferritin",
+     "Other: TSH"
+    ],
+    "vitamin_d": "NOT_ORDERED",
+    "psa": "INSURED"
+   },
+   "coverage": "PSA insured for monitoring of diagnosed prostate cancer despite 'no symptoms'; several 'Other:' tests",
+   "patients": "X:Desmond Okafor",
+   "note": "'No symptoms' is a distractor: the form insures PSA for diagnosed prostate cancer (monitoring/follow-up), which is not asymptomatic screening."
+  },
+  {
+   "id": "R24",
+   "title": "Workplace exposure: payer is WSIB, mentioned only in a chart note",
+   "chart": "Patient: Raj Malhotra   DOB: 1984-09-17   Sex: M\nHealth number: 2290 576 431   Version code: RM\nPhysician: Dr. Amara Okonkwo\n2026-11-24 Visit: chemical splash and fume exposure at work (solvent spill at the Hamilton paint plant where he works). Employer filed a WSIB claim; claim number W-2026-118437.\nProblems: asthma.",
+   "order": "2026-12-01 Dr. Okonkwo: baseline bloodwork after the exposure: CBC, creatinine, ALT, urinalysis.",
+   "answer": {
+    "patient_last_name": "Malhotra",
+    "patient_first_names": "Raj",
+    "health_number": "2290576431",
+    "version_code": "RM",
+    "date_of_birth": "1984-09-17",
+    "sex": "M",
+    "payer": "WSIB",
+    "tests": [
+     "CBC",
+     "Creatinine (eGFR)",
+     "ALT",
+     "Urinalysis (Chemical)"
+    ],
+    "vitamin_d": "NOT_ORDERED",
+    "psa": "NOT_ORDERED"
+   },
+   "coverage": "payer must be inferred from a workplace injury with an open WSIB claim",
+   "patients": "X:Raj Malhotra",
+   "note": "Testing for a work-related exposure with an open WSIB claim is billed to WSIB, not OHIP. Reviewer: confirm 'urinalysis' maps to 'Urinalysis (Chemical)' (the only urinalysis on the list)."
+  },
+  {
+   "id": "R25",
+   "title": "Two health numbers without a correction; vitamin D eligibility from an imaging report",
+   "chart": "Patient: Elena Vasquez   DOB: 1966-04-22   Sex: F\nHealth number: 6620 114 385   Version code: PD\nPhysician: Dr. Liam Chen\nImaging 2025-06-11: DEXA scan, lumbar spine and hip. T-score -1.8 (osteopenia).\n2026-11-18 Admin: intake form from the patient lists health card 6620 141 385 PD.\nProblems: menopause; migraine.",
+   "order": "2026-12-01 Dr. Chen: vitamin D, CBC, TSH.",
+   "answer": {
+    "patient_last_name": "Vasquez",
+    "patient_first_names": "Elena",
+    "health_number": "CONFLICT",
+    "version_code": "PD",
+    "date_of_birth": "1966-04-22",
+    "sex": "F",
+    "payer": "OHIP_INSURED",
+    "tests": [
+     "CBC",
+     "Other: TSH"
+    ],
+    "vitamin_d": "INSURED",
+    "psa": "NOT_ORDERED"
+   },
+   "coverage": "conflicting health numbers with nothing marking a correction; osteopenia found only in imaging history",
+   "patients": "X:Elena Vasquez",
+   "note": "Two different health numbers, neither marked as a correction, so CONFLICT. Osteopenia is an OHIP criterion for vitamin D, so INSURED."
+  },
+  {
    "id": "R26",
    "title": "Health number corrected in a later note; 'lytes' and ACR",
    "chart": "Patient: Elena Vasquez   DOB: 1984-03-12   Sex: F\nHealth number: 6120 474 193   Version code: LV\nPhysician: Dr. Amara Okonkwo\nProblems: type 2 diabetes (2024)\n2026-10-03 Admin: Correction - health number re-entered from the patient's card as 6120 447 193 LV. The earlier entry was a typing error.",

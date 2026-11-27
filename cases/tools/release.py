@@ -2,12 +2,15 @@
 release.py - build the frozen benchmark in suites/ from the reviewed cases in cases/.
 
 Run from the repository root:
-    python cases/tools/release.py
+    python cases/tools/release.py              # rebuild everything in suites/
+    python cases/tools/release.py --hard-only  # add or rebuild only the hard-split cases (numbered 21-30);
+                                               # every v1.0 file in suites/ is left byte-for-byte untouched
 
 Needs: Pillow, and ffmpeg on the PATH (to convert the voicemails to MP3).
 
 What it does
-- Reads cases/case_manifest.csv. Cases with status DROPPED are skipped; every other case must be FINAL.
+- Reads cases/case_manifest.csv. v1.0 cases must be FINAL or DROPPED. Hard-split cases (suggested_split = hard)
+  are released only when FINAL; others are listed and skipped, so a half-reviewed case can't slip into suites/.
 - For each suite writes:
     suites/<suite>/prompt.txt            the exact prompt sent to every model
     suites/<suite>/inputs/<case>/        the ONLY files a model may see for that case
@@ -24,9 +27,15 @@ Input handling
   (phone EXIF can contain GPS location).
 - A13 reuses A12's handwritten form (the two forms are identical; the cases are linked).
 - D20 (a landscape MedsCheck form photographed sideways) is turned upright.
+- Multi-page documents (cases with "pages" in documents.json, D21-D25) are released as <ID>_<n> per page; a
+  handwritten page is cases/rendered/documents/handwritten/<ID>-<n>_Hand.* (or <ID>_Hand.* for a one-page case).
+  Documents marked "fax" are degraded to look faxed (tools/degrade.py, fixed seed).
+- Use --hard-only after the v1.0 runs: a full release re-encodes every input from the current source, and the
+  source of some v1.0 cases was edited after they were run (labels only; see planning/decisions.md).
 
 The runner must read only suites/<suite>/prompt.txt and suites/<suite>/inputs/<case>/.
 """
+import argparse
 import csv
 import glob
 import hashlib
@@ -37,6 +46,9 @@ import subprocess
 import sys
 
 from PIL import Image, ImageOps
+
+sys.path.insert(0, os.path.dirname(__file__))
+from degrade import fax  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CASES = os.path.join(ROOT, "cases")
@@ -86,22 +98,45 @@ def find_handwritten(folder, key):
 
 
 def main():
-    if shutil.which("ffmpeg") is None:
-        sys.exit("ffmpeg not found on PATH")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--hard-only", action="store_true", help="only (re)build the hard-split cases")
+    hard_only = ap.parse_args().hard_only
     with open(src("case_manifest.csv"), newline="", encoding="utf-8-sig") as fh:
         rows = list(csv.DictReader(fh))
-    bad = [r["case_id"] for r in rows if r["status"] not in ("FINAL", "DROPPED")]
+    is_hard = lambda r: r["suggested_split"] == "hard"  # noqa: E731
+    bad = [r["case_id"] for r in rows if not is_hard(r) and r["status"] not in ("FINAL", "DROPPED")]
     if bad:
         sys.exit(f"cases not marked FINAL or DROPPED: {bad}")
-    rows = [r for r in rows if r["status"] == "FINAL"]
+    pending = [r["case_id"] for r in rows if is_hard(r) and r["status"] not in ("FINAL", "DROPPED")]
+    if pending:
+        print(f"skipping {len(pending)} hard-split cases not yet FINAL: {' '.join(pending)}")
+    rows = [r for r in rows if r["status"] == "FINAL" and (is_hard(r) or not hard_only)]
+    if any(r["suite"] == "voicemail" for r in rows) and shutil.which("ffmpeg") is None:
+        sys.exit("ffmpeg not found on PATH")
 
-    if os.path.exists(OUT):
-        shutil.rmtree(OUT)
-    os.makedirs(OUT)
+    kept = []
+    if hard_only:
+        if not os.path.exists(os.path.join(OUT, "manifest.csv")):
+            sys.exit("suites/manifest.csv not found: run a full release first")
+        with open(os.path.join(OUT, "manifest.csv"), newline="", encoding="utf-8") as fh:
+            old = list(csv.DictReader(fh))
+        kept = [m for m in old if m["split"] != "hard"]
+        for m in old:  # previously released hard-split cases are removed and rebuilt below
+            if m["split"] == "hard":
+                d = os.path.join(OUT, m["suite"])
+                shutil.rmtree(os.path.join(d, "inputs", m["case_id"]), ignore_errors=True)
+                for f in glob.glob(os.path.join(d, "answers", m["case_id"] + ".json")) + \
+                        glob.glob(os.path.join(d, "reference", m["case_id"] + "_*")):
+                    os.remove(f)
+    else:
+        if os.path.exists(OUT):
+            shutil.rmtree(OUT)
+        os.makedirs(OUT)
 
     vm, au, rq = load("voicemail.json"), load("authorization.json"), load("requisition.json")
     scripts = {c["id"]: c["script"] for c in vm["cases"]}
     requests = {q["id"]: q["text"] for q in load("requests.json")}
+    paged = {c["id"]: c for c in load("documents.json")["cases"] if "pages" in c}  # D21-D25
 
     def prompt(name):
         with open(src("case_data", "prompts", name + ".txt"), encoding="utf-8") as fh:
@@ -114,8 +149,8 @@ def main():
         "forms": prompt("requisition").replace("{TESTS}", "\n".join("  - " + t for t in rq["tests"])),
         "scheduling": prompt("scheduling"),
     }
-    for suite, text in prompts.items():
-        write(os.path.join(OUT, suite, "prompt.txt"), text)
+    for suite in sorted({r["suite"] for r in rows}):
+        write(os.path.join(OUT, suite, "prompt.txt"), prompts[suite])
 
     manifest = []
     for r in rows:
@@ -130,6 +165,22 @@ def main():
                 sys.exit(f"{cid}: expected one recording, found {rec}")
             audio(rec[0], os.path.join(inp, f"{cid}.mp3"))
             write(os.path.join(ref, f"{cid}_transcript.txt"), scripts[cid])
+
+        elif suite == "documents" and cid in paged:  # one image per page; faxed pages degraded
+            pages = [f for f in r["inputs"].split("|") if f.endswith(".png")]
+            for n, f in enumerate(pages, 1):
+                hand = find_handwritten("documents", f"{cid}-{n}") or (
+                    find_handwritten("documents", cid) if len(pages) == 1 else None)
+                if paged[cid].get("fax"):
+                    header = f"RECEIVED BY FAX    P.{n}/{len(pages)}"
+                    fax(Image.open(hand or src(f)), seed=sum(map(ord, f"{cid}-{n}")), header=header).save(
+                        os.path.join(inp, f"{cid}_{n}.png"))
+                elif hand:
+                    photo(hand, os.path.join(inp, f"{cid}_{n}.jpg"))
+                else:
+                    shutil.copy(src(f), os.path.join(inp, f"{cid}_{n}.png"))
+            os.makedirs(ref, exist_ok=True)
+            shutil.copy(src("rendered", "documents", f"{cid}.txt"), os.path.join(ref, f"{cid}_text.txt"))
 
         elif suite == "documents":
             hand = find_handwritten("documents", cid)
@@ -176,6 +227,9 @@ def main():
                          "coverage": r["coverage"], "author": r["author"], "reviewer": r["reviewer"],
                          "comments": r.get("comments", "")})
 
+    manifest = kept + manifest
+    if not manifest:
+        sys.exit("nothing to release")
     with open(os.path.join(OUT, "manifest.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(manifest[0]), lineterminator="\n")
         w.writeheader()
