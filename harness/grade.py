@@ -10,6 +10,7 @@ A case is correct only if every field matches. Matching rules are in harness/GRA
 Infrastructure errors are excluded from scoring (and should be re-run); an empty or unparseable
 response from the model counts as wrong.
 """
+
 import csv
 import glob
 import json
@@ -64,7 +65,7 @@ def extract_json(text):
             depth -= 1
             if depth == 0:
                 try:
-                    v = json.loads(t[start:i + 1])
+                    v = json.loads(t[start : i + 1])
                     if isinstance(v, dict):
                         found = v
                 except ValueError:
@@ -132,13 +133,29 @@ def subset_of_predicted(expected, predicted):
 
 # field -> normalizer (equality after normalizing) or a custom comparison
 RULES = {
-    "voicemail": {"intents": set_of(code), "caller_name": name, "patient_name": name, "patient_dob": exact,
-                  "callback_number": digits, "medications": set_of(name), "priority": code},
+    "voicemail": {
+        "intents": set_of(code),
+        "caller_name": name,
+        "patient_name": name,
+        "patient_dob": exact,
+        "callback_number": digits,
+        "medications": set_of(name),
+        "priority": code,
+    },
     "documents": {"patient_id": code, "document_type": code, "flags": set_of(code)},
     "authorization": {"decision": code, "policy_ids": ("custom", subset_of_predicted)},
-    "forms": {"patient_last_name": name, "patient_first_names": name, "health_number": digits,
-              "version_code": code, "date_of_birth": exact, "sex": code, "payer": code,
-              "tests": set_of(test_name), "vitamin_d": code, "psa": code},
+    "forms": {
+        "patient_last_name": name,
+        "patient_first_names": name,
+        "health_number": digits,
+        "version_code": code,
+        "date_of_birth": exact,
+        "sex": code,
+        "payer": code,
+        "tests": set_of(test_name),
+        "vitamin_d": code,
+        "psa": code,
+    },
     "scheduling": {"result": code},
 }
 
@@ -169,11 +186,25 @@ def main():
         if cid not in answers:
             with open(os.path.join(SUITES, suite, "answers", f"{cid}.json"), encoding="utf-8") as fh:
                 answers[cid] = json.load(fh)
-        row = {"model": rec["model"], "model_id": rec["model_id"], "suite": suite, "case_id": cid,
-               "family_id": meta[cid]["family_id"], "split": meta[cid]["split"], "run": rec["run"],
-               "status": rec["status"], "parsed": "", "correct": "", "wrong_fields": "",
-               "latency_s": rec.get("latency_s"), "prompt_tokens": "", "completion_tokens": "", "cost_usd": "",
-               "finish_reason": rec.get("finish_reason", ""), "benchmark_version": rec.get("benchmark_version", "")}
+        row = {
+            "model": rec["model"],
+            "model_id": rec["model_id"],
+            "suite": suite,
+            "case_id": cid,
+            "family_id": meta[cid]["family_id"],
+            "split": meta[cid]["split"],
+            "run": rec["run"],
+            "status": rec["status"],
+            "parsed": "",
+            "correct": "",
+            "wrong_fields": "",
+            "latency_s": rec.get("latency_s"),
+            "prompt_tokens": "",
+            "completion_tokens": "",
+            "cost_usd": "",
+            "finish_reason": rec.get("finish_reason", ""),
+            "benchmark_version": rec.get("benchmark_version", ""),
+        }
         u = rec.get("usage") or {}
         row["prompt_tokens"] = u.get("prompt_tokens", "")
         row["completion_tokens"] = u.get("completion_tokens", "")
@@ -190,17 +221,35 @@ def main():
 
     os.makedirs(RESULTS, exist_ok=True)
     out = os.path.join(RESULTS, "scores.csv")
-    cols = ["model", "model_id", "suite", "case_id", "family_id", "split", "run", "status", "parsed", "correct",
-            "wrong_fields", "latency_s", "prompt_tokens", "completion_tokens", "cost_usd", "finish_reason",
-            "benchmark_version"]
+    cols = [
+        "model",
+        "model_id",
+        "suite",
+        "case_id",
+        "family_id",
+        "split",
+        "run",
+        "status",
+        "parsed",
+        "correct",
+        "wrong_fields",
+        "latency_s",
+        "prompt_tokens",
+        "completion_tokens",
+        "cost_usd",
+        "finish_reason",
+        "benchmark_version",
+    ]
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     graded = [r for r in rows if r["correct"] != ""]
     infra = len(rows) - len(graded)
-    print(f"graded {len(graded)} responses ({sum(r['correct'] for r in graded)} correct); "
-          f"{infra} infrastructure errors not scored -> {os.path.relpath(out)}")
+    print(
+        f"graded {len(graded)} responses ({sum(r['correct'] for r in graded)} correct); "
+        f"{infra} infrastructure errors not scored -> {os.path.relpath(out)}"
+    )
     if infra:
         print("Re-run the same run.py command to retry the infrastructure errors.")
 

@@ -11,6 +11,7 @@ Writes to results/baselines/:
     baseline_fields.csv   per split x suite x baseline x field: field accuracy
     baselines.md          the same as tables
 """
+
 import csv
 import json
 import os
@@ -135,9 +136,13 @@ def main():
     def pct(x):
         return "–" if x == "" else f"{100 * x:.1f}"
 
-    lines = ["# Simple-rule baselines", "",
-             "Added after the results; rules in `harness/POSTHOC.md`. Score = share of cases correct "
-             "(every field), 95% Wilson interval over cases. Random choice is an exact expected score.", ""]
+    lines = [
+        "# Simple-rule baselines",
+        "",
+        "Added after the results; rules in `harness/POSTHOC.md`. Score = share of cases correct "
+        "(every field), 95% Wilson interval over cases. Random choice is an exact expected score.",
+        "",
+    ]
     for split in SPLITS:
         lines += [f"## {split}", "", "| Suite | Baseline | Cases | Score (%) | 95% interval |", "|---|---|---|---|---|"]
         for r in rows:

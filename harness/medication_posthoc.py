@@ -13,6 +13,7 @@ Writes to results/posthoc_medication/:
     medication_errors.csv per rule x split: parsed voicemail responses with a wrong medications field
     posthoc_medication.md the same as tables
 """
+
 import copy
 import csv
 import glob
@@ -32,27 +33,109 @@ from summarize import SEED, cluster_boot  # noqa: E402
 SPLITS = ["test", "hard"]
 
 NUMBER_WORDS = {
-    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
-    "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
-    "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "point", "half",
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+    "twenty",
+    "thirty",
+    "forty",
+    "fifty",
+    "sixty",
+    "seventy",
+    "eighty",
+    "ninety",
+    "hundred",
+    "thousand",
+    "point",
+    "half",
 }
-UNITS = {"mg", "mcg", "ug", "g", "ml", "milligram", "milligrams", "microgram", "micrograms", "gram", "grams",
-         "unit", "units", "iu", "percent"}
-FREQUENCY = {"daily", "once", "twice", "a", "day", "per", "every", "morning", "night", "bedtime", "od", "bid",
-             "tid", "qid", "prn"}
-FORMS = {"tablet", "tablets", "tab", "tabs", "capsule", "capsules", "cap", "caps", "inhaler", "puffer", "puff",
-         "puffs", "cream", "ointment", "drops", "patch", "spray", "syrup", "solution", "injection", "pen"}
+UNITS = {
+    "mg",
+    "mcg",
+    "ug",
+    "g",
+    "ml",
+    "milligram",
+    "milligrams",
+    "microgram",
+    "micrograms",
+    "gram",
+    "grams",
+    "unit",
+    "units",
+    "iu",
+    "percent",
+}
+FREQUENCY = {
+    "daily",
+    "once",
+    "twice",
+    "a",
+    "day",
+    "per",
+    "every",
+    "morning",
+    "night",
+    "bedtime",
+    "od",
+    "bid",
+    "tid",
+    "qid",
+    "prn",
+}
+FORMS = {
+    "tablet",
+    "tablets",
+    "tab",
+    "tabs",
+    "capsule",
+    "capsules",
+    "cap",
+    "caps",
+    "inhaler",
+    "puffer",
+    "puff",
+    "puffs",
+    "cream",
+    "ointment",
+    "drops",
+    "patch",
+    "spray",
+    "syrup",
+    "solution",
+    "injection",
+    "pen",
+}
 NUMBER_WITH_UNIT = re.compile(r"^\d+(mg|mcg|ug|g|ml|iu)?$")
 
 
 def strip_tokens(remove):
     """Name normalizer that also drops the given tokens and numbers (with or without a unit attached)."""
+
     def normalize(v):
         n = name(v)
         if n is None:
             return None
         kept = [t for t in n.split() if t not in remove and not NUMBER_WITH_UNIT.match(t)]
         return " ".join(kept) or None
+
     return normalize
 
 
@@ -61,8 +144,10 @@ VARIANTS = {
     "A: dose removed": None,
     "B: dose and form removed": None,
 }
-for label, removed in (("A: dose removed", NUMBER_WORDS | UNITS | FREQUENCY),
-                       ("B: dose and form removed", NUMBER_WORDS | UNITS | FREQUENCY | FORMS)):
+for label, removed in (
+    ("A: dose removed", NUMBER_WORDS | UNITS | FREQUENCY),
+    ("B: dose and form removed", NUMBER_WORDS | UNITS | FREQUENCY | FORMS),
+):
     rules = copy.copy(RULES)
     rules["voicemail"] = dict(RULES["voicemail"], medications=set_of(strip_tokens(removed)))
     VARIANTS[label] = rules
@@ -149,12 +234,20 @@ def main():
             for split in SPLITS:
                 w.writerow([variant, split, med_parsed[(variant, split)], med_errors[(variant, split)]])
 
-    lines = ["# Dose-insensitive medication scoring (added after the results)", "",
-             "Rules in `harness/POSTHOC.md`. pass@1 (%) with 95% cluster-bootstrap intervals. "
-             "The frozen rule is the primary result.", ""]
+    lines = [
+        "# Dose-insensitive medication scoring (added after the results)",
+        "",
+        "Rules in `harness/POSTHOC.md`. pass@1 (%) with 95% cluster-bootstrap intervals. "
+        "The frozen rule is the primary result.",
+        "",
+    ]
     for split in SPLITS:
-        lines += [f"## {split}", "", "| Model | Scope | " + " | ".join(VARIANTS) + " |",
-                  "|---|---|" + "---|" * len(VARIANTS)]
+        lines += [
+            f"## {split}",
+            "",
+            "| Model | Scope | " + " | ".join(VARIANTS) + " |",
+            "|---|---|" + "---|" * len(VARIANTS),
+        ]
         for model in models:
             for scope in ("voicemail", "ALL"):
                 cells = []

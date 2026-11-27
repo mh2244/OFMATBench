@@ -16,6 +16,7 @@ Re-running the same command skips calls that already got an answer and retries i
 (network errors, rate limits, server errors),
 so an interrupted run can simply be started again.
 """
+
 import argparse
 import base64
 import datetime as dt
@@ -29,8 +30,17 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import (SUITES, SUITE_ORDER, benchmark_version, can_run, load_config, load_env,  # noqa: E402
-                    load_manifest, raw_path, sha256_file)
+from common import (
+    SUITE_ORDER,
+    SUITES,
+    benchmark_version,
+    can_run,
+    load_config,
+    load_env,  # noqa: E402
+    load_manifest,
+    raw_path,
+    sha256_file,
+)
 
 IMAGE_MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
 RETRY_STATUS = {408, 409, 425, 429, 500, 502, 503, 504, 520, 522, 524, 529}
@@ -67,8 +77,11 @@ def build_content(suite, case_id):
 
 
 def call(provider, model, content, defaults):
-    body = {"model": model["model_id"], "messages": [{"role": "user", "content": content}],
-            "max_tokens": model.get("max_tokens", defaults.get("max_tokens", 4000))}
+    body = {
+        "model": model["model_id"],
+        "messages": [{"role": "user", "content": content}],
+        "max_tokens": model.get("max_tokens", defaults.get("max_tokens", 4000)),
+    }
     if "temperature" in model:
         body["temperature"] = model["temperature"]
     body.update(provider.get("extra_body") or {})
@@ -85,7 +98,8 @@ def call(provider, model, content, defaults):
             r = requests.post(url, headers=headers, json=body, timeout=timeout)
             latency = time.time() - t0
             if r.status_code in RETRY_STATUS and attempts < 5:
-                time.sleep(wait); wait *= 2
+                time.sleep(wait)
+                wait *= 2
                 continue
             try:
                 data = r.json()
@@ -94,9 +108,16 @@ def call(provider, model, content, defaults):
             return r.status_code, data, latency, attempts, {k: v for k, v in body.items() if k != "messages"}
         except requests.RequestException as e:
             if attempts < 5:
-                time.sleep(wait); wait *= 2
+                time.sleep(wait)
+                wait *= 2
                 continue
-            return None, {"exception": repr(e)}, time.time() - t0, attempts, {k: v for k, v in body.items() if k != "messages"}
+            return (
+                None,
+                {"exception": repr(e)},
+                time.time() - t0,
+                attempts,
+                {k: v for k, v in body.items() if k != "messages"},
+            )
 
 
 def run_one(cfg, model, row, run, lock, counts):
@@ -107,11 +128,23 @@ def run_one(cfg, model, row, run, lock, counts):
     started = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     status, data, latency, attempts, params = call(provider, model, content, cfg.get("defaults", {}))
 
-    rec = {"model": model["name"], "provider": model["provider"], "model_id": model["model_id"],
-           "suite": suite, "case_id": cid, "split": row["split"], "run": run,
-           "started_utc": started, "latency_s": round(latency, 3), "attempts": attempts,
-           "http_status": status, "params": params, "benchmark_version": benchmark_version(),
-           "prompt_sha256": prompt_sha, "inputs": files}
+    rec = {
+        "model": model["name"],
+        "provider": model["provider"],
+        "model_id": model["model_id"],
+        "suite": suite,
+        "case_id": cid,
+        "split": row["split"],
+        "run": run,
+        "started_utc": started,
+        "latency_s": round(latency, 3),
+        "attempts": attempts,
+        "http_status": status,
+        "params": params,
+        "benchmark_version": benchmark_version(),
+        "prompt_sha256": prompt_sha,
+        "inputs": files,
+    }
     ok = status == 200 and isinstance(data, dict) and data.get("choices")
     if ok:
         ch = data["choices"][0]
@@ -119,9 +152,15 @@ def run_one(cfg, model, row, run, lock, counts):
         text = msg.get("content")
         if isinstance(text, list):  # some providers return content parts
             text = "".join(p.get("text", "") for p in text if isinstance(p, dict))
-        rec.update(status="ok", response_text=text or "", finish_reason=ch.get("finish_reason"),
-                   usage=data.get("usage"), served_model=data.get("model"), served_provider=data.get("provider"),
-                   response_id=data.get("id"))
+        rec.update(
+            status="ok",
+            response_text=text or "",
+            finish_reason=ch.get("finish_reason"),
+            usage=data.get("usage"),
+            served_model=data.get("model"),
+            served_provider=data.get("provider"),
+            response_id=data.get("id"),
+        )
         if not (text or "").strip():
             rec["status"] = "empty_response"
     else:
@@ -168,9 +207,13 @@ def main():
     if not models:
         sys.exit("no matching models in harness/models.yaml")
     suites = SUITE_ORDER if a.suites == "all" else a.suites.split(",")
-    rows = [r for r in load_manifest() if r["suite"] in suites
-            and (a.split == "all" or r["split"] == a.split)
-            and (not a.cases or r["case_id"] in a.cases.split(","))]
+    rows = [
+        r
+        for r in load_manifest()
+        if r["suite"] in suites
+        and (a.split == "all" or r["split"] == a.split)
+        and (not a.cases or r["case_id"] in a.cases.split(","))
+    ]
 
     tasks, skipped = [], {}
     for m in models:
@@ -186,8 +229,10 @@ def main():
 
     for name, ss in skipped.items():
         print(f"{name}: skipping {', '.join(sorted(ss))} (model lacks audio/vision input)")
-    print(f"{len(rows)} cases x {len(models)} models x {runs} runs -> {len(tasks)} calls to make "
-          f"(already done calls are skipped)")
+    print(
+        f"{len(rows)} cases x {len(models)} models x {runs} runs -> {len(tasks)} calls to make "
+        f"(already done calls are skipped)"
+    )
 
     if a.dry_run:
         sizes = {}
@@ -196,10 +241,15 @@ def main():
                 c, _, _ = build_content(r["suite"], r["case_id"])
                 sizes[(r["suite"], r["case_id"])] = len(json.dumps(c))
         if sizes:
-            print(f"request size: min {min(sizes.values()) / 1e3:.0f} kB, max {max(sizes.values()) / 1e3:.0f} kB "
-                  f"over {len(sizes)} cases")
-        missing = {cfg['providers'][m['provider']]['api_key_env'] for m in models
-                   if not os.environ.get(cfg['providers'][m['provider']]['api_key_env'])}
+            print(
+                f"request size: min {min(sizes.values()) / 1e3:.0f} kB, max {max(sizes.values()) / 1e3:.0f} kB "
+                f"over {len(sizes)} cases"
+            )
+        missing = {
+            cfg["providers"][m["provider"]]["api_key_env"]
+            for m in models
+            if not os.environ.get(cfg["providers"][m["provider"]]["api_key_env"])
+        }
         if missing:
             print("note: API key not set for", ", ".join(sorted(missing)), "(put it in .env)")
         return

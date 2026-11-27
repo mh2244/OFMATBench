@@ -16,12 +16,13 @@ Templates used (must be in --templates, default data/templates):
 
 v1.0 pages carried a small "FICTIONAL TEST DATA" stamp in the bottom margin; STAMP is now empty (no stamp).
 """
+
 import io
 import os
 import textwrap
 
 from pypdf import PdfReader, PdfWriter
-from pypdf.generic import NameObject, TextStringObject
+from pypdf.generic import NameObject
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 
@@ -36,7 +37,7 @@ def _widgets(writer):
             par = a.get("/Parent")
             t = a.get("/T")
             if par is not None and t is not None:
-                name = f'{par.get_object().get("/T")}.{t}'
+                name = f"{par.get_object().get('/T')}.{t}"
             elif t is not None:
                 name = str(t)
             else:
@@ -103,6 +104,7 @@ def _hand(c, x, y, txt, size=10):
 
 def render_png(pdf_path, png_path, dpi=110):
     import pypdfium2 as pdfium
+
     doc = pdfium.PdfDocument(pdf_path)
     doc.init_forms()
     img = doc[0].render(scale=dpi / 72, may_draw_forms=True).to_pil().convert("L")
@@ -136,6 +138,7 @@ def fill_ipc_request(d, out_pdf, templates="data/templates"):
     def ov(c):
         _sig(c, 92, 177, d.get("signature"))
         _hand(c, 386, 178, d.get("date"))
+
     return _fill(os.path.join(templates, "IPC_PHIPA_request_form.pdf"), out_pdf, f, checks, ov)
 
 
@@ -144,15 +147,33 @@ def fill_authorization(d, out_pdf, templates="data/templates"):
     """d keys: releasing, description, description2, requesting, client, concerning (list of
     further_care/legal/insurance/estate/other), other_text, other_text2, method (mail/courier/pickup/
     email/other), method_other, signature, witness, day, month, year"""
-    f = {"PartyReleasing": d.get("releasing"), "Description": d.get("description"),
-         "Description2": d.get("description2"), "PartyRequesting": d.get("requesting"),
-         "Client Name": d.get("client"), "SpecifyOther": d.get("other_text"),
-         "SpecifyOther2": d.get("other_text2"), "Release Other": d.get("method_other"),
-         "Document day": d.get("day"), "Document Month": d.get("month"), "Document Year": d.get("year")}
-    cmap = {"further_care": "Check Box6", "legal": "Check Box7", "insurance": "Check Box8",
-            "estate": "Check Box9", "other": "Check Box10"}
-    mmap = {"mail": "Check Box12", "courier": "Check Box13", "pickup": "Check Box14",
-            "email": "Check Box15", "other": "Check Box16"}
+    f = {
+        "PartyReleasing": d.get("releasing"),
+        "Description": d.get("description"),
+        "Description2": d.get("description2"),
+        "PartyRequesting": d.get("requesting"),
+        "Client Name": d.get("client"),
+        "SpecifyOther": d.get("other_text"),
+        "SpecifyOther2": d.get("other_text2"),
+        "Release Other": d.get("method_other"),
+        "Document day": d.get("day"),
+        "Document Month": d.get("month"),
+        "Document Year": d.get("year"),
+    }
+    cmap = {
+        "further_care": "Check Box6",
+        "legal": "Check Box7",
+        "insurance": "Check Box8",
+        "estate": "Check Box9",
+        "other": "Check Box10",
+    }
+    mmap = {
+        "mail": "Check Box12",
+        "courier": "Check Box13",
+        "pickup": "Check Box14",
+        "email": "Check Box15",
+        "other": "Check Box16",
+    }
     checks = [(cmap[k], "Yes") for k in d.get("concerning", [])]
     if d.get("method"):
         checks.append((mmap[d["method"]], "Yes"))
@@ -160,25 +181,41 @@ def fill_authorization(d, out_pdf, templates="data/templates"):
     def ov(c):
         _sig(c, 272, 253, d.get("signature"))
         _sig(c, 150, 210, d.get("witness"))
+
     return _fill(os.path.join(templates, "ON_HealthAtHome_PHIPA_request_form.pdf"), out_pdf, f, checks, ov)
 
 
 # ------------------------------------------------------------------ Ontario lab requisition
 REQ_TESTS = {  # printed test name -> (field name, export value)
-    "Glucose (Random)": ("biochemistry", "ran"), "Glucose (Fasting)": ("biochemistry", "fasting"),
-    "HbA1C": ("row1.1", "Yes"), "Creatinine (eGFR)": ("row1.2", "Yes"), "Uric Acid": ("row1.3", "Yes"),
-    "Sodium": ("row1.4", "Yes"), "Potassium": ("row1.5", "Yes"), "ALT": ("row1.6", "Yes"),
-    "Alk. Phosphatase": ("row1.7", "Yes"), "Bilirubin": ("row1.8", "Yes"), "Albumin": ("row1.9", "Yes"),
-    "Lipid Assessment": ("row1.13", "Yes"), "Albumin / Creatinine Ratio, Urine": ("row1.14", "Yes"),
+    "Glucose (Random)": ("biochemistry", "ran"),
+    "Glucose (Fasting)": ("biochemistry", "fasting"),
+    "HbA1C": ("row1.1", "Yes"),
+    "Creatinine (eGFR)": ("row1.2", "Yes"),
+    "Uric Acid": ("row1.3", "Yes"),
+    "Sodium": ("row1.4", "Yes"),
+    "Potassium": ("row1.5", "Yes"),
+    "ALT": ("row1.6", "Yes"),
+    "Alk. Phosphatase": ("row1.7", "Yes"),
+    "Bilirubin": ("row1.8", "Yes"),
+    "Albumin": ("row1.9", "Yes"),
+    "Lipid Assessment": ("row1.13", "Yes"),
+    "Albumin / Creatinine Ratio, Urine": ("row1.14", "Yes"),
     "Urinalysis (Chemical)": ("row1.15", "Yes"),
-    "CBC": ("hermatology1.0", "fasting"), "Prothrombin Time (INR)": ("hermatology1.1", "fasting"),
-    "Pregnancy Test (Urine)": ("hermatology1.3", "fasting"), "Mononucleosis Screen": ("hermatology1.4", "fasting"),
+    "CBC": ("hermatology1.0", "fasting"),
+    "Prothrombin Time (INR)": ("hermatology1.1", "fasting"),
+    "Pregnancy Test (Urine)": ("hermatology1.3", "fasting"),
+    "Mononucleosis Screen": ("hermatology1.4", "fasting"),
     "Rubella": ("hermatology1.5", "fasting"),
-    "Urine (culture)": ("hermatology1.16", "fasting"), "Throat (culture)": ("hermatology1.14", "fasting"),
+    "Urine (culture)": ("hermatology1.16", "fasting"),
+    "Throat (culture)": ("hermatology1.14", "fasting"),
 }
-OTHER_ROWS = ["Other Tests – one test per line, GC specify source", "Other Tests – one test per line, Sputum",
-              "Other Tests – one test per line, Throat", "Other Tests – one test per line, Wound specify source",
-              "Other Tests – one test per line, Urine"]
+OTHER_ROWS = [
+    "Other Tests – one test per line, GC specify source",
+    "Other Tests – one test per line, Sputum",
+    "Other Tests – one test per line, Throat",
+    "Other Tests – one test per line, Wound specify source",
+    "Other Tests – one test per line, Urine",
+]
 
 
 def fill_requisition(d, out_pdf, templates="data/templates"):
@@ -187,15 +224,21 @@ def fill_requisition(d, out_pdf, templates="data/templates"):
     tests (list), vitamin_d, psa (INSURED/UNINSURED/NOT_ORDERED); optional clinician_name, clinician_address,
     clinician_number, cpso, patient_phone, patient_address, clinical_info.
     MISSING/CONFLICT values are left blank on the form."""
-    v = lambda k: (None if d.get(k) in ("MISSING", "CONFLICT", None) else d.get(k))
+    v = lambda k: None if d.get(k) in ("MISSING", "CONFLICT", None) else d.get(k)
     dob = v("date_of_birth")
-    f = {"name": d.get("clinician_name"), "address": d.get("clinician_address"),
-         "ClinicianPractitioner Number": d.get("clinician_number"), "CPSO  Registration No": d.get("cpso"),
-         "Health Number": (v("health_number") or "").replace(" ", "") or None, "version": v("version_code"),
-         "Patient’s Last Name as per OHIP Card": v("patient_last_name"),
-         "patienFname": v("patient_first_names"), "patientTelephone": d.get("patient_phone"),
-         "Patient’s Address including Postal Code": d.get("patient_address"),
-         "Additional Clinical Information eg diagnosis": d.get("clinical_info")}
+    f = {
+        "name": d.get("clinician_name"),
+        "address": d.get("clinician_address"),
+        "ClinicianPractitioner Number": d.get("clinician_number"),
+        "CPSO  Registration No": d.get("cpso"),
+        "Health Number": (v("health_number") or "").replace(" ", "") or None,
+        "version": v("version_code"),
+        "Patient’s Last Name as per OHIP Card": v("patient_last_name"),
+        "patienFname": v("patient_first_names"),
+        "patientTelephone": d.get("patient_phone"),
+        "Patient’s Address including Postal Code": d.get("patient_address"),
+        "Additional Clinical Information eg diagnosis": d.get("clinical_info"),
+    }
     if dob:
         f.update({"y_birth2": dob[:4], "m_birth2": dob[5:7], "d_birth2": dob[8:10]})
     checks = []
@@ -249,6 +292,7 @@ def fill_phq_gad(d, out_pdf, templates="data/templates"):
             c.ellipse(diff_x[d["phq_difficulty"]] - 3, H - 462, diff_x[d["phq_difficulty"]] + 50, H - 432)
         if d.get("gad_difficulty") is not None:
             c.ellipse(diff_x[d["gad_difficulty"]] - 3, H - 725, diff_x[d["gad_difficulty"]] + 50, H - 695)
+
     return _fill(os.path.join(templates, "PHQ9-and-GAD7-1.pdf"), out_pdf, None, None, ov, (595.32, H))
 
 
@@ -273,6 +317,7 @@ def fill_phq9(d, out_pdf, templates="data/templates"):
         if d.get("difficulty") is not None:
             c.setFont("Helvetica-Bold", 11)
             c.drawString(diff_x[d["difficulty"]] + 2.5, H - 720, "X")
+
     return _fill(os.path.join(templates, "PHQ_9.pdf"), out_pdf, None, None, ov, (612, H))
 
 
@@ -286,7 +331,7 @@ def text_document_pdf(text, out_pdf):
     for i, line in enumerate(lines):
         bold = i == 0
         c.setFont("Courier-Bold" if bold else "Courier", 10.5)
-        for part in (textwrap.wrap(line, 82) or [""]):
+        for part in textwrap.wrap(line, 82) or [""]:
             c.drawString(54, y, part)
             y -= 15
     c.setFont("Helvetica", 6.5)
@@ -299,11 +344,22 @@ def text_document_pdf(text, out_pdf):
 # ------------------------------------------------------------------ MedsCheck (image template)
 def _ttf(size, italic=False):
     from PIL import ImageFont
-    paths = (["C:/Windows/Fonts/ariali.ttf", "/System/Library/Fonts/Supplemental/Arial Italic.ttf",
-              "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"]
-             if italic else
-             ["C:/Windows/Fonts/arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf",
-              "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"])
+
+    paths = (
+        [
+            "C:/Windows/Fonts/ariali.ttf",
+            "/System/Library/Fonts/Supplemental/Arial Italic.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf",
+        ]
+        if italic
+        else [
+            "C:/Windows/Fonts/arial.ttf",
+            "/System/Library/Fonts/Supplemental/Arial.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        ]
+    )
     for p in paths:
         if os.path.exists(p):
             return ImageFont.truetype(p, size)
@@ -312,6 +368,7 @@ def _ttf(size, italic=False):
 
 def find_medscheck_template(templates):
     import glob
+
     hits = sorted(glob.glob(os.path.join(templates, "MedsCheck*.png")))
     if not hits:
         raise FileNotFoundError(f"No MedsCheck*.png in {templates}")
@@ -325,20 +382,38 @@ def fill_medscheck(d, out_pdf, templates="data/templates"):
     meds [ {what, why, how, comments} ] (max 4 rows), pharmacy_lines [..], pharmacist, pharmacy_phone,
     signature, completed, pharmacy_fax. Writes out_pdf and a .png next to it."""
     from PIL import Image, ImageDraw
+
     img = Image.open(find_medscheck_template(templates)).convert("RGB")
     dr = ImageDraw.Draw(img)
     f, small, sig = _ttf(17), _ttf(15), _ttf(22, italic=True)
     ink = (20, 20, 20)
     put = lambda x, y, t, font=f: t and dr.text((x, y), str(t), font=font, fill=ink)
-    put(40, 199, d.get("service")); put(912, 199, d.get("location"))
-    put(40, 287, d.get("last")); put(728, 287, d.get("first")); put(1312, 287, d.get("dob"))
-    for x, k in [(36, "unit"), (182, "street_no"), (327, "street"), (764, "po_box"), (912, "city"),
-                 (1200, "province"), (1420, "postal")]:
+    put(40, 199, d.get("service"))
+    put(912, 199, d.get("location"))
+    put(40, 287, d.get("last"))
+    put(728, 287, d.get("first"))
+    put(1312, 287, d.get("dob"))
+    for x, k in [
+        (36, "unit"),
+        (182, "street_no"),
+        (327, "street"),
+        (764, "po_box"),
+        (912, "city"),
+        (1200, "province"),
+        (1420, "postal"),
+    ]:
         put(x, 341, d.get(k))
-    put(36, 395, d.get("phone")); put(254, 395, d.get("interview_date")); put(547, 395, d.get("email"))
+    put(36, 395, d.get("phone"))
+    put(254, 395, d.get("interview_date"))
+    put(547, 395, d.get("email"))
     cg, pc = d.get("caregiver") or {}, d.get("pcp") or {}
-    put(36, 481, cg.get("last")); put(728, 481, cg.get("first")); put(1312, 481, cg.get("phone"))
-    put(36, 568, pc.get("last")); put(547, 568, pc.get("first")); put(1057, 568, pc.get("phone")); put(1312, 568, pc.get("fax"))
+    put(36, 481, cg.get("last"))
+    put(728, 481, cg.get("first"))
+    put(1312, 481, cg.get("phone"))
+    put(36, 568, pc.get("last"))
+    put(547, 568, pc.get("first"))
+    put(1057, 568, pc.get("phone"))
+    put(1312, 568, pc.get("fax"))
     put(40, 657, d.get("allergies"))
     cols = [32, 506, 834, 1198]
     for row, m in zip([798, 833, 868, 903], d.get("meds", [])[:4]):
@@ -346,10 +421,12 @@ def fill_medscheck(d, out_pdf, templates="data/templates"):
             put(x, row, m.get(k), small)
     for i, line in enumerate(d.get("pharmacy_lines", [])):
         put(36, 1100 + i * 22, line, small)
-    put(490, 1092, d.get("pharmacist")); put(1255, 1092, d.get("pharmacy_phone"))
+    put(490, 1092, d.get("pharmacist"))
+    put(1255, 1092, d.get("pharmacy_phone"))
     if d.get("signature"):
         dr.text((495, 1146), d["signature"], font=sig, fill=(20, 30, 110))
-    put(910, 1150, d.get("completed")); put(1345, 1150, d.get("pharmacy_fax"))
+    put(910, 1150, d.get("completed"))
+    put(1345, 1150, d.get("pharmacy_fax"))
     dr.text((560, 1214), STAMP, font=_ttf(13), fill=(115, 115, 115))
     os.makedirs(os.path.dirname(out_pdf) or ".", exist_ok=True)
     img.save(out_pdf.replace(".pdf", ".png"))

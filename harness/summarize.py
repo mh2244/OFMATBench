@@ -20,6 +20,7 @@ stay together, because they are not independent evidence. 10,000 resamples, fixe
 pass^k and pass@k use the unbiased estimators from n runs with c correct:
     pass@k = 1 - C(n-c, k) / C(n, k)      pass^k = C(c, k) / C(n, k)
 """
+
 import argparse
 import csv
 import os
@@ -105,8 +106,11 @@ def main():
             by_fam[fam[c]]["p1"].append(v["c"] / v["n"])
             by_fam[fam[c]]["hat"].append(pass_hat(v["n"], v["c"], kmax))
             by_fam[fam[c]]["at"].append(pass_at(v["n"], v["c"], kmax))
-        res = {"cases": len(items), "runs": sum(v["n"] for _, v in items),
-               "unparsed": sum(v["unparsed"] for _, v in items)}
+        res = {
+            "cases": len(items),
+            "runs": sum(v["n"] for _, v in items),
+            "unparsed": sum(v["unparsed"] for _, v in items),
+        }
         for key in ("p1", "hat", "at"):
             vals = [x for f in by_fam.values() for x in f[key]]
             res[key] = float(np.mean(vals))
@@ -121,17 +125,40 @@ def main():
                 table.append((m, s, st))
     with open(os.path.join(out, "by_suite.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
-        w.writerow(["model", "suite", "cases", "runs", "pass@1", "pass@1_lo", "pass@1_hi", f"pass^{kmax}",
-                    f"pass^{kmax}_lo", f"pass^{kmax}_hi", f"pass@{kmax}", f"pass@{kmax}_lo", f"pass@{kmax}_hi",
-                    "unparseable_runs"])
+        w.writerow(
+            [
+                "model",
+                "suite",
+                "cases",
+                "runs",
+                "pass@1",
+                "pass@1_lo",
+                "pass@1_hi",
+                f"pass^{kmax}",
+                f"pass^{kmax}_lo",
+                f"pass^{kmax}_hi",
+                f"pass@{kmax}",
+                f"pass@{kmax}_lo",
+                f"pass@{kmax}_hi",
+                "unparseable_runs",
+            ]
+        )
         for m, s, st in table:
-            w.writerow([m, s, st["cases"], st["runs"], *(round(x, 4) for key in ("p1", "hat", "at")
-                        for x in (st[key], *st[key + "_ci"])), st["unparsed"]])
+            w.writerow(
+                [
+                    m,
+                    s,
+                    st["cases"],
+                    st["runs"],
+                    *(round(x, 4) for key in ("p1", "hat", "at") for x in (st[key], *st[key + "_ci"])),
+                    st["unparsed"],
+                ]
+            )
 
     # paired differences in pass@1 (same cases)
     paired = []
     for i, m1 in enumerate(models):
-        for m2 in models[i + 1:]:
+        for m2 in models[i + 1 :]:
             for s in suites + ["ALL"]:
                 ss = suites if s == "ALL" else [s]
                 common = [c for (m, su, c) in cases if m == m1 and su in ss and (m2, su, c) in cases]
@@ -154,12 +181,14 @@ def main():
     # figures
     try:
         import matplotlib
+
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         import matplotlib.ticker  # noqa: F401
 
-        fig, axes = plt.subplots(len(models), len(suites), figsize=(2.6 * len(suites), 2.2 * len(models)),
-                                 squeeze=False, sharey=True)
+        fig, axes = plt.subplots(
+            len(models), len(suites), figsize=(2.6 * len(suites), 2.2 * len(models)), squeeze=False, sharey=True
+        )
         bins = np.linspace(0, 1, 11)
         for i, m in enumerate(models):
             for j, s in enumerate(suites):
@@ -185,9 +214,14 @@ def main():
         ks = np.arange(1, kmax + 1)
         for m in models:
             vs = [v for (mm, _, _), v in cases.items() if mm == m]
-            line, = ax.plot(ks, [np.mean([pass_at(v["n"], v["c"], k) for v in vs]) for k in ks], label=f"{m} pass@k")
-            ax.plot(ks, [np.mean([pass_hat(v["n"], v["c"], k) for v in vs]) for k in ks], "--",
-                    color=line.get_color(), label=f"{m} pass^k")
+            (line,) = ax.plot(ks, [np.mean([pass_at(v["n"], v["c"], k) for v in vs]) for k in ks], label=f"{m} pass@k")
+            ax.plot(
+                ks,
+                [np.mean([pass_hat(v["n"], v["c"], k) for v in vs]) for k in ks],
+                "--",
+                color=line.get_color(),
+                label=f"{m} pass^k",
+            )
         ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
         ax.set_xlabel("k (runs)")
         ax.set_ylabel("share of cases")
@@ -201,19 +235,30 @@ def main():
         print("matplotlib not installed: figures skipped")
 
     # markdown
-    L = [f"# Results ({a.split} split)", "",
-         f"pass@1 = average share of runs correct. 95% CI from a cluster bootstrap over cases ({B:,} resamples).",
-         f"pass^{kmax} = correct in all {kmax} runs; pass@{kmax} = correct in at least one. Values in %.",
-         "ALL covers only the suites a model could run (audio/vision), so compare ALL rows only between models "
-         "that ran the same suites; the paired table uses shared cases only.", "",
-         f"| Model | Suite | Cases | Runs | pass@1 [95% CI] | pass^{kmax} | pass@{kmax} | Unparseable |",
-         "|---|---|---|---|---|---|---|---|"]
+    L = [
+        f"# Results ({a.split} split)",
+        "",
+        f"pass@1 = average share of runs correct. 95% CI from a cluster bootstrap over cases ({B:,} resamples).",
+        f"pass^{kmax} = correct in all {kmax} runs; pass@{kmax} = correct in at least one. Values in %.",
+        "ALL covers only the suites a model could run (audio/vision), so compare ALL rows only between models "
+        "that ran the same suites; the paired table uses shared cases only.",
+        "",
+        f"| Model | Suite | Cases | Runs | pass@1 [95% CI] | pass^{kmax} | pass@{kmax} | Unparseable |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
     for m, s, st in table:
-        L.append(f"| {m} | {s} | {st['cases']} | {st['runs']} | {fmt(st['p1'], *st['p1_ci'])} | "
-                 f"{fmt(st['hat'])} | {fmt(st['at'])} | {st['unparsed']} |")
+        L.append(
+            f"| {m} | {s} | {st['cases']} | {st['runs']} | {fmt(st['p1'], *st['p1_ci'])} | "
+            f"{fmt(st['hat'])} | {fmt(st['at'])} | {st['unparsed']} |"
+        )
     if paired:
-        L += ["", "## Paired differences (model A − model B, pass@1, percentage points)", "",
-              "| A | B | Suite | Cases | Difference [95% CI] |", "|---|---|---|---|---|"]
+        L += [
+            "",
+            "## Paired differences (model A − model B, pass@1, percentage points)",
+            "",
+            "| A | B | Suite | Cases | Difference [95% CI] |",
+            "|---|---|---|---|---|",
+        ]
         for m1, m2, s, n, d, lo, hi in paired:
             L.append(f"| {m1} | {m2} | {s} | {n} | {fmt(d, lo, hi)} |")
     if cost:
