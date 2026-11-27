@@ -252,7 +252,7 @@ tibble::tribble(
   "Design", "Real-world relevance", "Met", "This card",
   "Design", "Use cases and users", "Met", "Overview, this card",
   "Design", "Domain experts involved", "Not met", "Limitations",
-  "Design", "Domain literature used", "Partly", "Benchmark",
+  "Design", "Domain literature used", "Met", "Related work",
   "Design", "How to read scores", "Met", "Overview",
   "Design", "Metric choice explained", "Met", "Benchmark",
   "Design", "Floors and ceilings", "Met", "Results (baselines)",

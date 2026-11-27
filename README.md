@@ -12,6 +12,33 @@ All patients, staff, clinics and organizations are fictional. Where a task depen
 policy, the lab requisition's insured-test criteria, the booking rules), the rule is given in the prompt, so the
 benchmark tests whether a model can *apply* it, not recall it.
 
+## Quick start
+
+Requirements: Python 3.10 or later. Rebuilding cases also needs [ffmpeg](https://ffmpeg.org)
+(`brew install ffmpeg` on macOS, `sudo apt install ffmpeg` on Ubuntu). The website needs
+[Quarto](https://quarto.org) and R.
+
+```bash
+git clone https://github.com/mh2244/OFMATBench.git && cd OFMATBench
+pip install -r harness/requirements.txt
+
+python harness/selftest.py      # check the harness against a fake model (free, about 1 minute)
+python harness/reproduce.py     # rebuild every result table and figure from the saved responses (free)
+quarto preview website          # browse the results website locally
+```
+
+To evaluate a model yourself (this costs money):
+
+```bash
+cp .env.example .env            # paste your OpenRouter key into .env; never commit it
+python harness/run.py --dry-run --split test   # shows how many calls would be made; calls nothing
+python harness/run.py --split test             # 90 test cases x 5 runs per model in harness/models.yaml
+python harness/grade.py && python harness/summarize.py && python harness/field_scores.py
+```
+
+Read `harness/MODELS.md` first: it lists the data rules for anyone running the benchmark, and
+`harness/README.md` explains every option.
+
 ## Test suites (v1.0)
 
 Five suites of 20 cases each: 2 `dev` cases for debugging the harness and 18 `test` cases for
@@ -43,19 +70,23 @@ and grading. It is run and reported separately (`python harness/run.py --split h
 | `suites/` | **The benchmark.** Generated from `cases/`; do not edit by hand. See `suites/README.md` |
 | `cases/` | Source of every case: case data, prompts, recordings, handwritten photos, build tools, review files and `case_manifest.csv` (status, author, reviewer, comments) |
 | `data/patients/` | Fictional patient roster (36 patients) and chart rendering |
-| `data/templates/` | Blank forms used to build cases |
+| `data/templates/` | Blank forms used to build cases (sources and versions in `SOURCES.md`) |
 | `references/` | Policy documents the rules were based on (see `SOURCES.md`) |
-| `harness/` | Scripts that call models and grade answers |
-| `results/` | Raw model outputs and scores, one file per run |
-| `planning/` | Decision log and planning history |
-| `paper/` | Write-up |
+| `harness/` | Scripts that call models, grade answers, summarize results and reproduce them (see `harness/README.md`) |
+| `results/raw/` | Every saved model response, one file per model, case and run |
+| `results/summary/`, `results/summary_hard/` | Scores with uncertainty and secondary metrics for the v1.0 test and v1.1 hard splits |
+| `results/baselines/`, `results/posthoc_medication/` | Analyses added after the results (`harness/POSTHOC.md`) |
+| `website/` | Quarto website that presents the benchmark and results (see `website/README.md`) |
+| `planning/` | Decision log (`decisions.md`) and planning history |
+| `.github/workflows/` | Automatic checks on every push: code style, self-test, reproducibility |
 
 ## Rebuilding the benchmark
 
 ```bash
-pip install pypdf reportlab pypdfium2 pdfplumber Pillow   # ffmpeg must also be installed
+pip install pypdf reportlab pypdfium2 pdfplumber Pillow   # ffmpeg must also be installed (see Quick start)
 cd cases && python tools/build_cases.py --templates ../data/templates && cd ..
-python cases/tools/release.py
+python cases/tools/release.py               # full release
+python cases/tools/release.py --hard-only   # add hard-split cases without touching v1.0 files
 ```
 
 `build_cases.py` renders the case inputs and review files from `cases/case_data/*.json`;

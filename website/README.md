@@ -28,6 +28,7 @@ quarto render website    # builds website/_site/
 | `index.qmd` | Overview: what the benchmark tests, headline figure and findings |
 | `benchmark.qmd` | Task hierarchy, suites, how cases were made, grading, models |
 | `results.qmd` | Tables and figures for both splits, stability, paired differences, secondary metrics |
+| `related.qmd` | Related work: literature, benchmarks and repositories, and how each relates to OFMATBench |
 | `benchcard.qmd` | Bench card and BetterBench checklist |
 | `references.qmd` | Software citations and the full reference list |
 | `R/helpers.R` | Data loading, display labels, formatting, Wilson intervals, plot theme |
