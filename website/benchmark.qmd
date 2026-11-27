@@ -1,0 +1,184 @@
+---
+title: "The benchmark"
+subtitle: "Five front-desk tasks, 150 cases, one answer key per case."
+---
+
+```{r}
+#| label: setup
+source("R/helpers.R")
+
+per_case <- bind_rows(read_per_case("test"), read_per_case("hard"))
+cases_per_suite <- per_case |>
+  distinct(split, suite, case_id) |>
+  count(split, suite)
+n_split <- function(s) sum(cases_per_suite$n[cases_per_suite$split == s])
+
+scores <- read_scores()
+```
+
+<!-- TODO(team): rewrite prose in your own words; keep the structure. -->
+
+## How the benchmark is organized
+
+A score always refers to one level of this hierarchy. Fields are graded, a case
+is correct when all its fields are, suite scores average over cases, and the two
+splits are reported separately.
+
+::: {.hierarchy}
+::: {.level}
+[OFMATBench]{.lvl-name} [frozen at git tags `v1.0` and `v1.1`]{.lvl-note}
+
+::: {.level}
+[Split]{.lvl-name} [`r n_split("test")` v1.0 test cases and `r n_split("hard")` v1.1 hard cases, reported separately; 10 dev cases used only to debug the harness]{.lvl-note}
+
+::: {.level}
+[Suite]{.lvl-name} [five front-desk tasks, each with its own prompt and answer format]{.lvl-note}
+
+::: {.level}
+[Case]{.lvl-name} [one set of input files and one answer key; 18 test and 10 hard cases per suite]{.lvl-note}
+
+::: {.level}
+[Field]{.lvl-name} [one to ten answer fields per case, such as patient ID or callback number]{.lvl-note}
+:::
+:::
+:::
+:::
+:::
+:::
+
+## The five suites
+
+```{r}
+#| label: tbl-suites
+#| tbl-cap: >
+#|   **What the model receives and returns in each suite.** Counts are cases in
+#|   the reported splits. All inputs are fictional. Rules that a task depends on
+#|   are written into the suite's prompt.
+suite_desc <- tibble::tribble(
+  ~suite, ~input, ~output,
+  "voicemail", "One recorded voicemail (MP3); no transcript",
+  "Intents, caller name, patient name, date of birth, callback number, medications, priority",
+  "documents", "A scanned page, multi-page fax or phone photo of a handwritten form; the patient list is in the prompt",
+  "Patient ID, document type, flags",
+  "authorization", "Access-request and authorization forms (typed or handwritten), messages and a chart extract; the records policy (clauses R0 to R9) is in the prompt",
+  "Release decision and the policy clauses it rests on",
+  "forms", "Chart extract and the physician's order",
+  "Ten Ontario Laboratory Requisition fields, including insured and uninsured tests",
+  "scheduling", "The patient's request and the clinic schedule (JSON); booking rules are in the prompt",
+  "The earliest valid slot, or no slot, or not enough information"
+)
+
+suite_desc |>
+  left_join(
+    cases_per_suite |> pivot_wider(names_from = split, values_from = n),
+    by = "suite"
+  ) |>
+  mutate(suite = suite_labels[suite]) |>
+  select(Suite = suite, `Model input` = input, `Answer fields` = output,
+         `v1.0 test` = test, `v1.1 hard` = hard) |>
+  site_table(align = c("l", "l", "l", "r", "r"))
+```
+
+Where a real Ontario template exists, cases use it: the Information and Privacy
+Commissioner's access request form, the Ontario Health atHome authorization form,
+the Ontario Laboratory Requisition [@ontario2026olr], the PHQ-9 and GAD-7
+questionnaires [@kroenke2001phq9; @spitzer2006gad7] and the MedsCheck record.
+The records policy is a simplified version of the Personal Health Information
+Protection Act [@phipa2004].
+
+## How the cases were made
+
+<!-- TODO(team): add who wrote which suite, and the review process in your words. -->
+
+- **v1.0 (100 cases).** Two team members wrote 50 cases each and reviewed the
+  other's. A case was released only after a reviewer other than its author marked
+  it final. Two cases per suite were set aside as dev cases for testing the
+  harness; the remaining 90 are the test split.
+- **v1.1 hard split (50 cases).** After the v1.0 results showed four suites near
+  the ceiling, we wrote ten harder cases per suite. Difficulty comes from named
+  types chosen in advance: date arithmetic, superseded documents, multi-page
+  faxes, multi-constraint booking, and, for voicemail, accented speech,
+  phone-line audio, background noise at set signal-to-noise ratios, self-
+  corrections and a cut-off phone number. Cases were not selected or dropped by
+  whether models failed them.
+- **Voices and handwriting.** Voicemails were recorded by team members and
+  family members, with their consent. Handwritten forms were filled in by hand
+  and photographed (rotated upright, at most 2,000 px, metadata removed).
+- **Freezing.** The benchmark was tagged before each run. Cases, prompts and the
+  grader were not changed after seeing results; a later fix would go into a new
+  version.
+
+## Grading {#grading}
+
+Grading is automatic and deterministic. The grader reads the last JSON object in
+a response and compares each field with the answer key after normalization:
+
+```{r}
+#| label: tbl-normalization
+#| tbl-cap: >
+#|   **Normalization applied before fields are compared.** A response with no
+#|   readable JSON, or an empty response, is scored as wrong. Network and server
+#|   errors are retried and never scored.
+tibble::tribble(
+  ~`Field type`, ~Rule, ~`Treated as equal`,
+  "Names", "Case, punctuation and extra spaces ignored", "Okafor-Reid = okafor reid",
+  "Codes and IDs", "Case and surrounding spaces ignored", "escalate = ESCALATE",
+  "Phone and health numbers", "Digits only", "(905) 555 0177 = 905-555-0177",
+  "Dates", "Exact YYYY-MM-DD", "",
+  "Lists", "Order ignored; must be the same set", "[A, B] = [B, A]",
+  "Policy clauses", "Must include every clause in the key; extra clauses allowed", ""
+) |>
+  site_table(align = c("l", "l", "l"))
+```
+
+A self-test checks that every answer key grades as correct against itself and
+that changing any single field makes it wrong. The full rules are in
+[`harness/GRADING.md`](https://github.com/mh2244/OFMATBench/blob/main/harness/GRADING.md).
+
+## Models and runs
+
+```{r}
+#| label: tbl-models
+#| tbl-cap: >
+#|   **Models evaluated, all through OpenRouter.** Prices are US dollars per
+#|   million input and output tokens on November 24, 2026. Cost is what the
+#|   reported runs (v1.0 test and v1.1 hard, five runs per case) actually cost.
+cost <- scores |>
+  filter(split %in% c("test", "hard")) |>
+  group_by(model) |>
+  summarise(
+    calls = n(),
+    empty = sum(status == "empty_response"),
+    cost = sum(cost_usd, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+model_info |>
+  left_join(cost, by = "model") |>
+  mutate(
+    model = factor(model, levels = model_order),
+    label = model_labels[as.character(model)],
+    price = paste0("$", formatC(price_in, format = "fg", digits = 3), " / $",
+                   formatC(price_out, format = "fg", digits = 3))
+  ) |>
+  arrange(model) |>
+  transmute(
+    Model = label, Company = company,
+    `OpenRouter ID` = paste0("<code>", openrouter_id, "</code>"),
+    `Price in / out` = price,
+    Calls = fmt_int(calls),
+    `Empty responses` = fmt_int(empty),
+    Cost = fmt_usd(cost)
+  ) |>
+  site_table(align = c("l", "l", "l", "r", "r", "r", "r"))
+```
+
+All five models accept audio and images, so every model sees the same cases.
+Calls go through the plain chat API [@openrouter] with no tools or web search,
+with requests limited to hosts that do not store prompts, the provider's default
+temperature and a limit of 4,000 output tokens. Each case was run five times per
+model, `r fmt_int(sum(scores$split %in% c("test", "hard")))` calls in all.
+Responses that hit the token limit came back empty and are scored as wrong; how
+often that happened is part of the results. Model choice and exclusions are
+explained in
+[`harness/MODELS.md`](https://github.com/mh2244/OFMATBench/blob/main/harness/MODELS.md).
