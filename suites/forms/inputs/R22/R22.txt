@@ -1,0 +1,9 @@
+CHART EXTRACT
+Patient: Whitfield, Margaret Anne (prefers 'Peggy')   DOB: 1955-12-02   Sex: F
+Health number: 3381 457 902   Version code: KT
+Physician: Dr. Liam Chen
+2026-10-14 Admin: patient showed a replacement health card (old card reported lost). Same health number; version code is now RW. Chart header not yet updated.
+Problems: type 2 diabetes; hypothyroidism.
+
+ORDER
+2026-12-01 Dr. Chen: fasting glucose, HbA1c, urine albumin/creatinine ratio for Peggy Whitfield.

@@ -1,0 +1,10 @@
+FORM: Authorization for Release of Patient Personal Health Information
+I hereby authorize: Cedarbrook Family Medicine
+To release: My lab results and test reports from 2026-01-01 to 2026-06-30 (consent valid until 2026-06-30)
+To: Sofia Ramirez (daughter), 22 Linden Cres, Hamilton ON
+From the records of: Gloria Ramirez, 1961-10-18
+Concerning: Further medical care
+Preferred method: email
+Signature of client or representative: [signed] Gloria Ramirez
+Witness signature: [signed] L. Ramirez
+Dated: 3 March 2026

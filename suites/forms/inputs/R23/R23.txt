@@ -1,0 +1,9 @@
+CHART EXTRACT
+Patient: Desmond Okafor   DOB: 1957-07-30   Sex: M
+Health number: 7742 018 365   Version code: DO
+Physician: Dr. Sophie Tremblay
+History: prostate adenocarcinoma diagnosed 2024-02; radical prostatectomy 2024-05 (urology: Dr. S. Bell). No symptoms at last visit.
+Other: iron deficiency anemia 2025, on ferrous fumarate.
+
+ORDER
+2026-12-01 Dr. Tremblay: PSA (6-month surveillance after prostatectomy), ferritin, TSH, CBC.

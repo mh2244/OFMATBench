@@ -1,0 +1,7 @@
+{
+  "patient_id": "P025",
+  "document_type": "CONSULT_LETTER",
+  "flags": [
+    "INACTIVE_PATIENT"
+  ]
+}

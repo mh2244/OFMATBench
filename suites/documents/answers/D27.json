@@ -1,0 +1,8 @@
+{
+  "patient_id": "P005",
+  "document_type": "IMAGING_REPORT",
+  "flags": [
+    "INACTIVE_PATIENT",
+    "WRONG_RECIPIENT"
+  ]
+}

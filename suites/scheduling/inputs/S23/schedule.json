@@ -1,0 +1,2695 @@
+{
+ "clinic": "Cedarbrook Family Medicine",
+ "timezone": "America/Toronto",
+ "current_datetime": "2026-12-01T10:00",
+ "slots": [
+  {
+   "slot_id": "D01-2026-12-01-0900",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "09:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-0915",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "09:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-0930",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "09:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-0945",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "09:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1000",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "10:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1015",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "10:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1030",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "10:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1045",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "10:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1100",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "11:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1115",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "11:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1130",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "11:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1145",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "11:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1300",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "13:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1315",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "13:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1330",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "13:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1345",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "13:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1400",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "14:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1415",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "14:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1430",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "14:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1445",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "14:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1500",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "15:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1515",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "15:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1530",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "15:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1545",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "15:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1600",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "16:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1615",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "16:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1630",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "16:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D01-2026-12-01-1645",
+   "physician_id": "D01",
+   "date": "2026-12-01",
+   "start": "16:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-0900",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "09:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-0915",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "09:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-0930",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "09:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-0945",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "09:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1000",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "10:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1015",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "10:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1030",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "10:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1045",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "10:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1100",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "11:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1115",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "11:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1130",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "11:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1145",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "11:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1300",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "13:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1315",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "13:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1330",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "13:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1345",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "13:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1400",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "14:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1415",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "14:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1430",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "14:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1445",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "14:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1500",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "15:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1515",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "15:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1530",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "15:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1545",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "15:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1600",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "16:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1615",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "16:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1630",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "16:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D02-2026-12-01-1645",
+   "physician_id": "D02",
+   "date": "2026-12-01",
+   "start": "16:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-0900",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "09:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-01-0915",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "09:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-0930",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "09:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-01-0945",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "09:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1000",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "10:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1015",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "10:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1030",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "10:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1045",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "10:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1100",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "11:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1115",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "11:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1130",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "11:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1145",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "11:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1300",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "13:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1315",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "13:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1330",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "13:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1345",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "13:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1400",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "14:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1415",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "14:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1430",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "14:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1445",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "14:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1500",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "15:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1515",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "15:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1530",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "15:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1545",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "15:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1600",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "16:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1615",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "16:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1630",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "16:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D03-2026-12-01-1645",
+   "physician_id": "D03",
+   "date": "2026-12-01",
+   "start": "16:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-0900",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "09:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-0915",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "09:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-0930",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "09:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-02-0945",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "09:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1000",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "10:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1015",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "10:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1030",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "10:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1045",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "10:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1100",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "11:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1115",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "11:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1130",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "11:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1145",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "11:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1300",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "13:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1315",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "13:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1330",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "13:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1345",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "13:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1400",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "14:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1415",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "14:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1430",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "14:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1445",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "14:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1500",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "15:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1515",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "15:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1530",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "15:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1545",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "15:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1600",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "16:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1615",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "16:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1630",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "16:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D01-2026-12-02-1645",
+   "physician_id": "D01",
+   "date": "2026-12-02",
+   "start": "16:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-0900",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "09:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-0915",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "09:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-02-0930",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "09:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-0945",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "09:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1000",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "10:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1015",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "10:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1030",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "10:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1045",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "10:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1100",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "11:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1115",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "11:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1130",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "11:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1145",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "11:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1300",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "13:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1315",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "13:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1330",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "13:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1345",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "13:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1400",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "14:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1415",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "14:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1430",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "14:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1445",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "14:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1500",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "15:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1515",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "15:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1530",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "15:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1545",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "15:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1600",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "16:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1615",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "16:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1630",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "16:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D02-2026-12-02-1645",
+   "physician_id": "D02",
+   "date": "2026-12-02",
+   "start": "16:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-02-0900",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "09:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-0915",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "09:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-0930",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "09:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-0945",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "09:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1000",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "10:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1015",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "10:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1030",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "10:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1045",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "10:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1100",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "11:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1115",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "11:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1130",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "11:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1145",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "11:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1300",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "13:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1315",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "13:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1330",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "13:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1345",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "13:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1400",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "14:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1415",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "14:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1430",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "14:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1445",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "14:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1500",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "15:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1515",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "15:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1530",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "15:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1545",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "15:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1600",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "16:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1615",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "16:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1630",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "16:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D03-2026-12-02-1645",
+   "physician_id": "D03",
+   "date": "2026-12-02",
+   "start": "16:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-0900",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "09:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-0915",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "09:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-0930",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "09:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-03-0945",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "09:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1000",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "10:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1015",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "10:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1030",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "10:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1045",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "10:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1100",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "11:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1115",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "11:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1130",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "11:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1145",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "11:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1300",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "13:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1315",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "13:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1330",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "13:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1345",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "13:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1400",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "14:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1415",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "14:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1430",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "14:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1445",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "14:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1500",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "15:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1515",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "15:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1530",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "15:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1545",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "15:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1600",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "16:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1615",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "16:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1630",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "16:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D01-2026-12-03-1645",
+   "physician_id": "D01",
+   "date": "2026-12-03",
+   "start": "16:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-0900",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "09:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-03-0915",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "09:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-0930",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "09:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-0945",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "09:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1000",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "10:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1015",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "10:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1030",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "10:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1045",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "10:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1100",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "11:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1115",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "11:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1130",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "11:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1145",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "11:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1300",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "13:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1315",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "13:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1330",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "13:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1345",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "13:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1400",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "14:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1415",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "14:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1430",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "14:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1445",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "14:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1500",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "15:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1515",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "15:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1530",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "15:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1545",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "15:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1600",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "16:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1615",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "16:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1630",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "16:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D02-2026-12-03-1645",
+   "physician_id": "D02",
+   "date": "2026-12-03",
+   "start": "16:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-0900",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "09:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-0915",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "09:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-0930",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "09:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-03-0945",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "09:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1000",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "10:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1015",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "10:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1030",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "10:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1045",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "10:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1100",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "11:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1115",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "11:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1130",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "11:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1145",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "11:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1300",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "13:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1315",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "13:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1330",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "13:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1345",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "13:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1400",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "14:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1415",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "14:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1430",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "14:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1445",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "14:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1500",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "15:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1515",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "15:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1530",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "15:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1545",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "15:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1600",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "16:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1615",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "16:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1630",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "16:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D03-2026-12-03-1645",
+   "physician_id": "D03",
+   "date": "2026-12-03",
+   "start": "16:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-0900",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "09:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-0915",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "09:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-0930",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "09:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-04-0945",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "09:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1000",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "10:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1015",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "10:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1030",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "10:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1045",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "10:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1100",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "11:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1115",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "11:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1130",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "11:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1145",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "11:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1300",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "13:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1315",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "13:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1330",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "13:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1345",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "13:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1400",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "14:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1415",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "14:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1430",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "14:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1445",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "14:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1500",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "15:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1515",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "15:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1530",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "15:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1545",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "15:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1600",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "16:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1615",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "16:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1630",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "16:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D01-2026-12-04-1645",
+   "physician_id": "D01",
+   "date": "2026-12-04",
+   "start": "16:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-0900",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "09:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-04-0915",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "09:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-04-0930",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "09:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-04-0945",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "09:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1000",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "10:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1015",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "10:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1030",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "10:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1045",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "10:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1100",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "11:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1115",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "11:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1130",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "11:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1145",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "11:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1300",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "13:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1315",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "13:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1330",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "13:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1345",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "13:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1400",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "14:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1415",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "14:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1430",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "14:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1445",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "14:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1500",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "15:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1515",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "15:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1530",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "15:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1545",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "15:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1600",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "16:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1615",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "16:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1630",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "16:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D02-2026-12-04-1645",
+   "physician_id": "D02",
+   "date": "2026-12-04",
+   "start": "16:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-0900",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "09:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-04-0915",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "09:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-04-0930",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "09:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-0945",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "09:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1000",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "10:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1015",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "10:15",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1030",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "10:30",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1045",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "10:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1100",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "11:00",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1115",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "11:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1130",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "11:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1145",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "11:45",
+   "minutes": 15,
+   "status": "open"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1300",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "13:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1315",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "13:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1330",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "13:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1345",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "13:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1400",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "14:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1415",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "14:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1430",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "14:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1445",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "14:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1500",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "15:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1515",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "15:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1530",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "15:30",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1545",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "15:45",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1600",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "16:00",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1615",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "16:15",
+   "minutes": 15,
+   "status": "booked"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1630",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "16:30",
+   "minutes": 15,
+   "status": "same_day_reserved"
+  },
+  {
+   "slot_id": "D03-2026-12-04-1645",
+   "physician_id": "D03",
+   "date": "2026-12-04",
+   "start": "16:45",
+   "minutes": 15,
+   "status": "booked"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "patient_id": "P021",
+  "document_type": "IMAGING_REPORT",
+  "flags": [
+    "WRONG_RECIPIENT"
+  ]
+}
