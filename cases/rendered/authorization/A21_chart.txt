@@ -1,1 +1,1 @@
-Patient: Gloria Ramirez (P013), 65, capable. Last labs: 2026-11-20 (lipids, HbA1c). No other consents on file.
+Patient: Gloria Ramirez (P013), 65, capable. Labs on file: 2026-04-15 (CBC, ferritin); 2026-11-20 (lipids, HbA1c). No other consents on file.
