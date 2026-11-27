@@ -72,6 +72,11 @@ grading, summaries with uncertainty, secondary metrics, and the analyses added a
 (`harness/POSTHOC.md`). It makes no model calls and needs no API key. All steps use fixed seeds; at the end it
 reports whether any data file differs from the saved version.
 
+## Code style
+
+Python follows `ruff.toml` (`ruff format .` and `ruff check .`). The website's R code follows the tidyverse style,
+checked with `styler::style_dir("website")` and `lintr`.
+
 ## Rules
 
 - Never commit API keys. Put them in `.env` (already in `.gitignore`).

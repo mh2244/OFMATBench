@@ -97,9 +97,9 @@ before they were run.
 #|   **Share of cases (%) answered fully correctly by simple rules, with the
 #|   lowest model score for comparison.** The most common answer copies, for
 #|   every field, the value seen most often in that suite's answer keys, so it
-#|   is an optimistic guess. Random choice is the exact expected score of picking
-#|   any bookable slot or a special answer at random. Baseline intervals are 95%
-#|   Wilson intervals over cases.
+#|   is an optimistic guess. Random choice is the exact expected score of
+#|   picking any bookable slot or a special answer at random. Baseline intervals
+#|   are 95% Wilson intervals over cases.
 baselines <- read_baselines() |>
   mutate(
     cell = ifelse(
@@ -128,7 +128,8 @@ bind_rows(baselines, lowest_model) |>
   mutate(Suite = ifelse(row_number() == 1, suite_labels[suite], "")) |>
   ungroup() |>
   mutate(baseline = ifelse(is_model, paste0("<em>", baseline, "</em>"),
-                           baseline)) |>
+    baseline
+  )) |>
   select(Suite, Rule = baseline, `v1.0 test` = test, `v1.1 hard` = hard) |>
   site_table(align = c("l", "l", "r", "r"))
 
@@ -155,8 +156,8 @@ than changing the frozen grader.
 #|   **The Gemini models give the same answer on almost every run; the other
 #|   three do not.** For each model, the line runs from pass^5 (share of cases
 #|   solved in all five runs) to pass@5 (share solved in at least one run); the
-#|   dot is pass@1. A short line means the model is consistent; a long line means
-#|   a single run could land anywhere along it.
+#|   dot is pass@1. A short line means the model is consistent; a long line
+#|   means a single run could land anywhere along it.
 by_suite |>
   filter(suite == "ALL") |>
   mutate(
@@ -165,13 +166,16 @@ by_suite |>
   ) |>
   ggplot(aes(y = model)) +
   geom_linerange(aes(xmin = passhat5, xmax = passat5),
-                 colour = col_pen, linewidth = 1.6, alpha = 0.35) +
+    colour = col_pen, linewidth = 1.6, alpha = 0.35
+  ) +
   geom_point(aes(x = passhat5), shape = "|", size = 4, colour = col_pen) +
   geom_point(aes(x = passat5), shape = "|", size = 4, colour = col_pen) +
   geom_point(aes(x = pass1), size = 2.4, colour = col_pen) +
   facet_wrap(~split, nrow = 1) +
-  scale_x_continuous(labels = function(x) paste0(x * 100),
-                     limits = c(0.4, 1), breaks = seq(0.4, 1, 0.2)) +
+  scale_x_continuous(
+    labels = function(x) paste0(x * 100),
+    limits = c(0.4, 1), breaks = seq(0.4, 1, 0.2)
+  ) +
   labs(x = "Share of cases (%)", y = NULL) +
   theme_ofm()
 ```
@@ -195,13 +199,19 @@ per_case |>
   mutate(share = n / sum(n)) |>
   ungroup() |>
   ggplot(aes(x = share, y = model, fill = correct)) +
-  geom_col(width = 0.65, colour = "#FFFFFF", linewidth = 0.4,
-           position = position_stack(reverse = TRUE)) +
+  geom_col(
+    width = 0.65, colour = "#FFFFFF", linewidth = 0.4,
+    position = position_stack(reverse = TRUE)
+  ) +
   facet_wrap(~split, nrow = 1) +
-  scale_fill_manual(values = runs_ramp, name = "Correct runs out of 5",
-                    drop = FALSE) +
-  scale_x_continuous(labels = function(x) paste0(x * 100),
-                     expand = expansion(mult = c(0, 0.02))) +
+  scale_fill_manual(
+    values = runs_ramp, name = "Correct runs out of 5",
+    drop = FALSE
+  ) +
+  scale_x_continuous(
+    labels = function(x) paste0(x * 100),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
   labs(x = "Share of cases (%)", y = NULL) +
   guides(fill = guide_legend(nrow = 1, title.position = "left")) +
   theme_ofm() +
@@ -217,10 +227,10 @@ is narrower than the two separate intervals suggest.
 #| label: fig-paired
 #| fig-height: 4.6
 #| fig-cap: >
-#|   **Few pairs of models differ by more than the uncertainty.** Each row is the
-#|   difference in overall pass@1 between two models (first minus second), with a
-#|   95% paired cluster-bootstrap interval. Blue rows have intervals that exclude
-#|   zero; grey rows do not.
+#|   **Few pairs of models differ by more than the uncertainty.** Each row is
+#|   the difference in overall pass@1 between two models (first minus second),
+#|   with a 95% paired cluster-bootstrap interval. Blue rows have intervals that
+#|   exclude zero; grey rows do not.
 paired |>
   filter(suite == "ALL") |>
   mutate(
@@ -237,8 +247,10 @@ paired |>
   geom_linerange(aes(xmin = lo, xmax = hi), linewidth = 0.7) +
   geom_point(size = 2) +
   facet_wrap(~split, nrow = 1) +
-  scale_colour_manual(values = c("Excludes zero" = col_pen,
-                                 "Includes zero" = col_v10)) +
+  scale_colour_manual(values = c(
+    "Excludes zero" = col_pen,
+    "Includes zero" = col_v10
+  )) +
   scale_x_continuous(labels = function(x) paste0(x * 100)) +
   labs(x = "Difference in pass@1 (percentage points)", y = NULL) +
   theme_ofm()
@@ -250,19 +262,19 @@ paired |>
 #| label: fig-voicemail-hard
 #| fig-height: 3.6
 #| fig-cap: >
-#|   **Noise and a cut-off number cause more errors than accented speech.** Share
-#|   of correct runs on each hard voicemail, averaged over the five models (dot);
-#|   small marks are individual models. Recordings marked with an asterisk are
-#|   affected by the medication-format issue described below.
+#|   **Noise and a cut-off number cause more errors than accented speech.**
+#|   Share of correct runs on each hard voicemail, averaged over the five models
+#|   (dot); small marks are individual models. Recordings marked with an
+#|   asterisk are affected by the medication-format issue described below.
 vm_conditions <- tibble::tribble(
   ~case_id, ~condition,
   "V21", "Accented speech, quiet room",
-  "V22", "Quiet room, sound-alike drug †",
+  "V22", "Quiet room, sound-alike drug <U+2020>",
   "V23", "Accented speech, phone line",
   "V24", "Accented speech, phone line",
-  "V25", "TV noise, 15 dB †",
+  "V25", "TV noise, 15 dB <U+2020>",
   "V26", "Street noise, 5 dB",
-  "V27", "Restaurant noise, 5 dB †",
+  "V27", "Restaurant noise, 5 dB <U+2020>",
   "V28", "Street noise, 3 dB",
   "V29", "TV noise 10 dB and phone line",
   "V30", "Fast speech, number cut off"
@@ -281,11 +293,15 @@ vm_mean <- vm |>
 vm |>
   mutate(label = factor(label, levels = vm_mean$label[order(vm_mean$mean)])) |>
   ggplot(aes(x = success_fraction, y = label)) +
-  geom_point(shape = "|", size = 3.5, colour = col_v10,
-             position = position_jitter(height = 0.12, width = 0, seed = 2453)) +
-  geom_point(data = vm_mean |>
-               mutate(label = factor(label, levels = label[order(mean)])),
-             aes(x = mean), size = 2.6, colour = col_pen) +
+  geom_point(
+    shape = "|", size = 3.5, colour = col_v10,
+    position = position_jitter(height = 0.12, width = 0, seed = 2453)
+  ) +
+  geom_point(
+    data = vm_mean |>
+      mutate(label = factor(label, levels = label[order(mean)])),
+    aes(x = mean), size = 2.6, colour = col_pen
+  ) +
   pct_axis +
   labs(x = "Correct runs (%)", y = NULL) +
   theme_ofm()
@@ -336,10 +352,14 @@ med_range <- med |>
 
 med |>
   ggplot(aes(x = pass1, y = model)) +
-  geom_linerange(data = med_range, aes(xmin = lo, xmax = hi, x = NULL),
-                 colour = col_rule, linewidth = 0.8) +
-  geom_point(aes(colour = rule), size = 2.6,
-             position = position_dodge2(width = 0.55, reverse = TRUE)) +
+  geom_linerange(
+    data = med_range, aes(xmin = lo, xmax = hi, x = NULL),
+    colour = col_rule, linewidth = 0.8
+  ) +
+  geom_point(aes(colour = rule),
+    size = 2.6,
+    position = position_dodge2(width = 0.55, reverse = TRUE)
+  ) +
   scale_colour_manual(values = c(
     "Frozen rule" = rule_colours[["Frozen rule"]],
     "Dose-insensitive rule" = rule_colours[["B: dose and form removed"]]

@@ -6,7 +6,8 @@ reproduce.py - regenerate every result table and figure from the saved model res
 
 Makes no model calls and needs no API key: everything is computed from results/raw/ and the answer keys
 in suites/. All steps use fixed seeds, so a rerun gives the same numbers. At the end the script lists
-which output files changed; on an unchanged repository it should report that none did.
+which output files changed; on an unchanged repository no data file should change. PNG figures may differ
+byte for byte across matplotlib versions even when the numbers are the same.
 
 Steps, in order:
     1. grade.py                        results/scores.csv
@@ -16,6 +17,7 @@ Steps, in order:
     5. medication_posthoc.py           results/posthoc_medication/   (added after the results)
     6. quarto render website           website/_site/                (only with --website)
 """
+
 import argparse
 import hashlib
 import os
@@ -81,15 +83,23 @@ def main():
     after = output_hashes()
     changed = sorted(p for p in after if before.get(p) != after[p])
     removed = sorted(p for p in before if p not in after)
+    figures = [p for p in changed if p.endswith(".png")]
+    data = [p for p in changed if not p.endswith(".png")]
+    n_data = sum(1 for p in after if not p.endswith(".png"))
     print()
-    if not changed and not removed:
-        print(f"Done. All {len(after)} output files are identical to the saved versions.")
+    if not data and not removed:
+        print(f"Done. All {n_data} data files (CSV and Markdown) are identical to the saved versions.")
     else:
-        print(f"Done. {len(changed)} output files changed or are new, {len(removed)} removed:")
-        for p in changed:
+        print(f"Done. {len(data)} data files changed or are new, {len(removed)} removed:")
+        for p in data:
             print("  changed/new:", p)
         for p in removed:
             print("  removed:    ", p)
+    if figures:
+        print(
+            f"{len(figures)} figures were redrawn with different bytes; this is expected when the "
+            "matplotlib version differs, and the numbers behind them are in the data files above."
+        )
 
 
 if __name__ == "__main__":

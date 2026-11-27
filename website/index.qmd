@@ -12,10 +12,8 @@ hard <- read_by_suite("hard")
 both <- bind_rows(test, hard)
 
 overall <- both |> filter(suite == "ALL")
-rng <- function(split_name, col = "pass1") {
-  x <- overall[[col]][overall$split == split_name]
-  paste0(fmt_pct(min(x), 0), " to ", fmt_pct(max(x), 0), "%")
-}
+range_test <- fmt_range(overall$pass1[overall$split == "test"])
+range_hard <- fmt_range(overall$pass1[overall$split == "hard"])
 vm_test <- test |> filter(suite == "voicemail")
 # Case counts are repeated for every model, so take them from one model.
 n_cases <- both |>
@@ -116,10 +114,10 @@ both |>
 
 <!-- TODO(team): these four findings are the headline; keep them short. -->
 
-- On the 90 v1.0 test cases, overall pass@1 ranges from `r rng("test")`.
+- On the 90 v1.0 test cases, overall pass@1 ranges from `r range_test`.
   Most of the spread comes from voicemail
   (`r fmt_pct(min(vm_test$pass1), 0)` to `r fmt_pct(max(vm_test$pass1), 0)`%).
-- The hard split lowers scores and widens the spread (`r rng("hard")`). Background
+- The hard split lowers scores and widens the spread (`r range_hard`). Background
   noise and a cut-off phone number cause more voicemail errors than accented
   speech does.
 - Only a few differences between models are larger than the uncertainty. We do

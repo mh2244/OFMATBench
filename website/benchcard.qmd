@@ -262,7 +262,7 @@ tibble::tribble(
   "Design", "Validated automatic grading", "Met", "Benchmark",
   "Design", "Differences from related benchmarks", "Met", "This card",
   "Implementation", "Evaluation code available", "Partly", "Private repository",
-  "Implementation", "Script to replicate results", "Partly", "Repository README",
+  "Implementation", "Script to replicate results", "Met", "Repository README",
   "Implementation", "Evaluation data available", "Partly", "Private repository",
   "Implementation", "API models supported", "Met", "Benchmark",
   "Implementation", "Canary string", "Met", "Released suites",

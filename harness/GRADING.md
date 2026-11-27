@@ -46,9 +46,10 @@ reported as secondary results whatever they show.
   normalization rules as above, averaged over runs and cases, with a 95% cluster-bootstrap CI over case
   families (as in `summarize.py`). An unparseable or empty response scores 0 on every field. Per-field
   accuracy is also reported.
-- **Critical errors (documents):** responses that give a non-null `patient_id` different from the answer key,
-  so the document would be filed to the wrong patient (including when the key says no patient matches).
-  A null `patient_id` or an unparseable response is not a critical error, because nothing was filed.
+- **Wrong-patient filings (documents):** responses that give a non-null `patient_id` different from the answer
+  key, so the document would be filed to the wrong patient (including when the key says no patient matches).
+  A null `patient_id` or an unparseable response is not a wrong-patient filing, because nothing was filed.
+  (Pre-registered under the name "critical errors"; renamed on Nov 27, 2026. The definition is unchanged.)
 - **Unparseable rate:** share of responses with no parseable JSON object, reported separately from wrong answers.
 
 Infrastructure errors are excluded, as for the primary metric.
