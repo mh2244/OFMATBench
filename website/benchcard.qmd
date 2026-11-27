@@ -9,8 +9,7 @@ source("R/helpers.R")
 ```
 
 <!-- TODO(team): rewrite the entries in your own words and fill in every
-TODO. The card follows the BetterBench checklist (Reuel et al., 2024) and the
-course rubric's bench card items. -->
+TODO. The card follows the BetterBench checklist (Reuel et al., 2024). -->
 
 This card summarizes the benchmark for someone deciding whether to use it or
 trust its results. It follows the BetterBench assessment framework
@@ -195,8 +194,8 @@ Similar benchmarks
   health record system; OFMATBench uses single calls with no tools.
 - **DocVQA** [@mathew2021docvqa] asks questions about document images;
   OFMATBench asks the model to act on them.
-- **GardenBench** [@gardenbench2026], the course example, runs short daily
-  tests; OFMATBench adds repeated runs and intervals.
+- **GardenBench** [@gardenbench2026] runs short daily tests of general model
+  ability; OFMATBench adds repeated runs and intervals.
 :::
 :::
 :::
@@ -231,8 +230,9 @@ Limitations
 #| tbl-cap: >
 #|   **Status against the BetterBench criteria.** Met means the criterion is
 #|   satisfied and documented; partly means some of it is; not met means it is
-#|   missing. Items that do not apply to a course project (peer review, DOI,
-#|   standardized metadata) are left out.
+#|   missing. Items about formal publication (peer review, DOI,
+#|   standardized metadata) are left out because the benchmark is not yet
+#|   published.
 status <- function(x) {
   cls <- c(Met = "met", Partly = "partial", `Not met` = "notmet")[x]
   paste0('<span class="status ', cls, '">', x, "</span>")

@@ -29,8 +29,6 @@ website:
   page-footer:
     left: |
       Maggie H., Amelia, Jingxuan Feng and Coco Liu
-    center: |
-      STA2453, University of Toronto, 2026
     right: |
       [Source on GitHub](https://github.com/mh2244/OFMATBench)
 
