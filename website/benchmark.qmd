@@ -56,15 +56,36 @@ splits are reported separately.
 #|   are written into the suite's prompt.
 suite_desc <- tibble::tribble(
   ~suite, ~input, ~output,
-  "voicemail", "One recorded voicemail (MP3); no transcript",
-  "Intents, caller name, patient name, date of birth, callback number, medications, priority",
-  "documents", "A scanned page, multi-page fax or phone photo of a handwritten form; the patient list is in the prompt",
+  "voicemail",
+  "One recorded voicemail (MP3); no transcript",
+  paste(
+    "Intents, caller name, patient name, date of birth, callback number,",
+    "medications, priority"
+  ),
+  "documents",
+  paste(
+    "A scanned page, multi-page fax or phone photo of a handwritten form;",
+    "the patient list is in the prompt"
+  ),
   "Patient ID, document type, flags",
-  "authorization", "Access-request and authorization forms (typed or handwritten), messages and a chart extract; the records policy (clauses R0 to R9) is in the prompt",
+  "authorization",
+  paste(
+    "Access-request and authorization forms (typed or handwritten), messages",
+    "and a chart extract; the records policy (clauses R0 to R9) is in the",
+    "prompt"
+  ),
   "Release decision and the policy clauses it rests on",
-  "forms", "Chart extract and the physician's order",
-  "Ten Ontario Laboratory Requisition fields, including insured and uninsured tests",
-  "scheduling", "The patient's request and the clinic schedule (JSON); booking rules are in the prompt",
+  "forms",
+  "Chart extract and the physician's order",
+  paste(
+    "Ten Ontario Laboratory Requisition fields, including insured and",
+    "uninsured tests"
+  ),
+  "scheduling",
+  paste(
+    "The patient's request and the clinic schedule (JSON); booking rules are",
+    "in the prompt"
+  ),
   "The earliest valid slot, or no slot, or not enough information"
 )
 
@@ -74,15 +95,19 @@ suite_desc |>
     by = "suite"
   ) |>
   mutate(suite = suite_labels[suite]) |>
-  select(Suite = suite, `Model input` = input, `Answer fields` = output,
-         `v1.0 test` = test, `v1.1 hard` = hard) |>
+  select(
+    Suite = suite, `Model input` = input, `Answer fields` = output,
+    `v1.0 test` = test, `v1.1 hard` = hard
+  ) |>
   site_table(align = c("l", "l", "l", "r", "r"))
 ```
 
-Where a real Ontario template exists, cases use it: the Information and Privacy
-Commissioner's access request form, the Ontario Health atHome authorization form,
-the Ontario Laboratory Requisition [@ontario2026olr], the PHQ-9 and GAD-7
-questionnaires [@kroenke2001phq9; @spitzer2006gad7] and the MedsCheck record.
+Where a real Ontario template exists, cases use it: the Information and
+Privacy Commissioner's access request form [@ipc2004access], the Ontario Health
+atHome authorization form [@ohah2024authorization], the Ontario Laboratory
+Requisition [@ontario2026olr], the PHQ-9 and GAD-7 questionnaires
+[@kroenke2001phq9; @spitzer2006gad7] and the MedsCheck Personal Medication
+Record [@ontario2022medscheck].
 The records policy is a simplified version of the Personal Health Information
 Protection Act [@phipa2004].
 
@@ -98,8 +123,8 @@ Protection Act [@phipa2004].
   the ceiling, we wrote ten harder cases per suite. Difficulty comes from named
   types chosen in advance: date arithmetic, superseded documents, multi-page
   faxes, multi-constraint booking, and, for voicemail, accented speech,
-  phone-line audio, background noise at set signal-to-noise ratios, self-
-  corrections and a cut-off phone number. Cases were not selected or dropped by
+  phone-line audio, background noise at set signal-to-noise ratios,
+  self-corrections and a cut-off phone number. Cases were not selected or dropped by
   whether models failed them.
 - **Voices and handwriting.** Voicemails were recorded by team members and
   family members, with their consent. Handwritten forms were filled in by hand
@@ -121,12 +146,14 @@ a response and compares each field with the answer key after normalization:
 #|   errors are retried and never scored.
 tibble::tribble(
   ~`Field type`, ~Rule, ~`Treated as equal`,
-  "Names", "Case, punctuation and extra spaces ignored", "Okafor-Reid = okafor reid",
+  "Names", "Case, punctuation and extra spaces ignored",
+  "Okafor-Reid = okafor reid",
   "Codes and IDs", "Case and surrounding spaces ignored", "escalate = ESCALATE",
   "Phone and health numbers", "Digits only", "(905) 555 0177 = 905-555-0177",
   "Dates", "Exact YYYY-MM-DD", "",
   "Lists", "Order ignored; must be the same set", "[A, B] = [B, A]",
-  "Policy clauses", "Must include every clause in the key; extra clauses allowed", ""
+  "Policy clauses",
+  "Must include every clause in the key; extra clauses allowed", ""
 ) |>
   site_table(align = c("l", "l", "l"))
 ```
@@ -158,8 +185,10 @@ model_info |>
   mutate(
     model = factor(model, levels = model_order),
     label = model_labels[as.character(model)],
-    price = paste0("$", formatC(price_in, format = "fg", digits = 3), " / $",
-                   formatC(price_out, format = "fg", digits = 3))
+    price = paste0(
+      "$", formatC(price_in, format = "fg", digits = 3), " / $",
+      formatC(price_out, format = "fg", digits = 3)
+    )
   ) |>
   arrange(model) |>
   transmute(

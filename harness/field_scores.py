@@ -13,20 +13,22 @@ Writes to results/summary/ (test split) or results/summary_<split>/ (dev, hard, 
     field_scores.md            tables for the write-up
     field_accuracy.csv         per model x suite: field-level accuracy with 95% CI, unparseable rate
     field_accuracy_by_field.csv  per model x suite x field: share of responses with that field correct
-    critical_errors.csv        documents suite: responses that filed the document to the wrong patient
+    wrong_patient_filings.csv  documents suite: responses that filed the document to the wrong patient
 
 Definitions (pre-registered in harness/GRADING.md, "Secondary metrics"):
 - Field-level accuracy: share of a suite's graded fields that are correct in one response, averaged over
   runs and cases. An unparseable or empty response scores 0 on every field.
-- Critical error (documents): the response gives a non-null patient_id that differs from the answer key,
+- Wrong-patient filing (documents): the response gives a non-null patient_id that differs from the answer key,
   i.e. the document would be filed to the wrong patient (including when the key says no patient matches).
-  An unparseable response or a null patient_id is not a critical error (nothing was filed).
+  An unparseable response or a null patient_id is not a wrong-patient filing (nothing was filed).
+  (Pre-registered as "critical errors"; renamed Nov 27, 2026 with the definition unchanged.)
 - Unparseable rate: share of responses with no parseable JSON object.
 Infrastructure errors (status other than ok / empty_response) are excluded, as in grade.py.
 
 Uncertainty: 95% CI from a cluster bootstrap over case families (10,000 resamples, fixed seed), the same
 scheme as summarize.py: runs of a case stay together, linked cases move together.
 """
+
 import argparse
 import csv
 import glob
@@ -89,10 +91,10 @@ def main():
 
     # per (model, suite): case -> list of per-response field accuracy
     acc = defaultdict(lambda: defaultdict(list))
-    by_field = defaultdict(lambda: defaultdict(list))        # (model, suite) -> field -> [0/1]
-    unparseable = defaultdict(lambda: [0, 0])                 # (model, suite) -> [unparseable, responses]
-    critical = defaultdict(lambda: [0, 0])                    # model -> [critical, documents responses]
-    critical_rows = []
+    by_field = defaultdict(lambda: defaultdict(list))  # (model, suite) -> field -> [0/1]
+    unparseable = defaultdict(lambda: [0, 0])  # (model, suite) -> [unparseable, responses]
+    wrong_patient = defaultdict(lambda: [0, 0])  # model -> [wrong-patient filings, documents responses]
+    wrong_patient_rows = []
 
     for path in sorted(glob.glob(os.path.join(RAW, "*", "*", "*", "run_[0-9][0-9].json"))):
         with open(path, encoding="utf-8") as fh:
@@ -115,12 +117,12 @@ def main():
         unparseable[key][1] += 1
 
         if suite == "documents":
-            critical[model][1] += 1
+            wrong_patient[model][1] += 1
             if pred is not None:
                 p, e = code(pred.get("patient_id")), code(answers[cid].get("patient_id"))
                 if p not in (None, "NONE") and p != (e if e != "NONE" else None):
-                    critical[model][0] += 1
-                    critical_rows.append({"model": model, "case_id": cid, "run": rec["run"]})
+                    wrong_patient[model][0] += 1
+                    wrong_patient_rows.append({"model": model, "case_id": cid, "run": rec["run"]})
 
     if not acc:
         raise SystemExit(f"no graded responses for split '{args.split}'. Run run.py first.")
@@ -137,21 +139,46 @@ def main():
         mean = float(np.mean(list(case_means.values())))
         lo, hi = cluster_ci(case_means, family, rng)
         u, n = unparseable[key]
-        acc_rows.append({"model": model, "suite": suite, "split": args.split, "cases": len(case_means),
-                         "responses": n, "fields_per_response": len(RULES[suite]),
-                         "field_accuracy": round(mean, 4), "ci_low": round(lo, 4), "ci_high": round(hi, 4),
-                         "unparseable": u, "unparseable_rate": round(u / n, 4) if n else ""})
+        acc_rows.append(
+            {
+                "model": model,
+                "suite": suite,
+                "split": args.split,
+                "cases": len(case_means),
+                "responses": n,
+                "fields_per_response": len(RULES[suite]),
+                "field_accuracy": round(mean, 4),
+                "ci_low": round(lo, 4),
+                "ci_high": round(hi, 4),
+                "unparseable": u,
+                "unparseable_rate": round(u / n, 4) if n else "",
+            }
+        )
 
     field_rows = []
     for key in sorted(by_field, key=order):
         for f in RULES[key[1]]:
             vals = by_field[key][f]
-            field_rows.append({"model": key[0], "suite": key[1], "split": args.split, "field": f,
-                               "responses": len(vals), "accuracy": round(float(np.mean(vals)), 4)})
+            field_rows.append(
+                {
+                    "model": key[0],
+                    "suite": key[1],
+                    "split": args.split,
+                    "field": f,
+                    "responses": len(vals),
+                    "accuracy": round(float(np.mean(vals)), 4),
+                }
+            )
 
-    crit_summary = [{"model": m, "documents_responses": n, "critical_errors": c,
-                     "critical_error_rate": round(c / n, 4) if n else ""}
-                    for m, (c, n) in sorted(critical.items())]
+    wp_summary = [
+        {
+            "model": m,
+            "documents_responses": n,
+            "wrong_patient_filings": c,
+            "wrong_patient_rate": round(c / n, 4) if n else "",
+        }
+        for m, (c, n) in sorted(wrong_patient.items())
+    ]
 
     def write(name, rows, cols):
         with open(os.path.join(out_dir, name), "w", newline="", encoding="utf-8") as fh:
@@ -161,28 +188,43 @@ def main():
 
     write("field_accuracy.csv", acc_rows, list(acc_rows[0].keys()))
     write("field_accuracy_by_field.csv", field_rows, list(field_rows[0].keys()))
-    write("critical_errors.csv", critical_rows, ["model", "case_id", "run"])
+    write("wrong_patient_filings.csv", wrong_patient_rows, ["model", "case_id", "run"])
 
-    md = [f"# Secondary metrics ({args.split} split)", "",
-          "Field-level accuracy = share of fields correct per response (unparseable = 0 on every field), "
-          "averaged over runs and cases. 95% CI from a cluster bootstrap over case families "
-          f"({N_BOOT:,} resamples). Values in %. Primary metric (all fields correct) is in summary.md.", "",
-          "| Model | Suite | Cases | Responses | Field accuracy [95% CI] | Unparseable rate |",
-          "|---|---|---|---|---|---|"]
+    md = [
+        f"# Secondary metrics ({args.split} split)",
+        "",
+        "Field-level accuracy = share of fields correct per response (unparseable = 0 on every field), "
+        "averaged over runs and cases. 95% CI from a cluster bootstrap over case families "
+        f"({N_BOOT:,} resamples). Values in %. Primary metric (all fields correct) is in summary.md.",
+        "",
+        "| Model | Suite | Cases | Responses | Field accuracy [95% CI] | Unparseable rate |",
+        "|---|---|---|---|---|---|",
+    ]
     for r in acc_rows:
-        md.append(f"| {r['model']} | {r['suite']} | {r['cases']} | {r['responses']} | "
-                  f"{pct(r['field_accuracy'])} [{pct(r['ci_low'])}, {pct(r['ci_high'])}] | "
-                  f"{pct(r['unparseable_rate'])} |")
-    md += ["", "## Critical errors (documents filed to the wrong patient)", "",
-           "| Model | Documents responses | Critical errors | Rate (%) |", "|---|---|---|---|"]
-    for r in crit_summary:
-        md.append(f"| {r['model']} | {r['documents_responses']} | {r['critical_errors']} | "
-                  f"{pct(r['critical_error_rate'])} |")
-    md += ["", "Per-field accuracy: field_accuracy_by_field.csv. Critical error cases: critical_errors.csv.", ""]
+        md.append(
+            f"| {r['model']} | {r['suite']} | {r['cases']} | {r['responses']} | "
+            f"{pct(r['field_accuracy'])} [{pct(r['ci_low'])}, {pct(r['ci_high'])}] | "
+            f"{pct(r['unparseable_rate'])} |"
+        )
+    md += [
+        "",
+        "## Wrong-patient filings (documents filed to the wrong patient)",
+        "",
+        "| Model | Documents responses | Wrong-patient filings | Rate (%) |",
+        "|---|---|---|---|",
+    ]
+    for r in wp_summary:
+        md.append(
+            f"| {r['model']} | {r['documents_responses']} | {r['wrong_patient_filings']} | "
+            f"{pct(r['wrong_patient_rate'])} |"
+        )
+    md += ["", "Per-field accuracy: field_accuracy_by_field.csv. Wrong-patient filings: wrong_patient_filings.csv.", ""]
     with open(os.path.join(out_dir, "field_scores.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(md))
-    print(f"secondary metrics for {sum(r['responses'] for r in acc_rows)} responses -> "
-          f"{os.path.relpath(out_dir)}/field_scores.md")
+    print(
+        f"secondary metrics for {sum(r['responses'] for r in acc_rows)} responses -> "
+        f"{os.path.relpath(out_dir)}/field_scores.md"
+    )
 
 
 if __name__ == "__main__":

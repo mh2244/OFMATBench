@@ -1,4 +1,5 @@
 """Shared helpers for run.py, grade.py and summarize.py."""
+
 import csv
 import hashlib
 import os
@@ -28,6 +29,7 @@ def load_env(path=os.path.join(ROOT, ".env")):
 
 def load_config(path=os.path.join(ROOT, "harness", "models.yaml")):
     import yaml
+
     with open(path, encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
     for m in cfg["models"]:

@@ -6,8 +6,10 @@
 # Outputs: website/packages.bib (generated; do not edit by hand).
 # Requires: knitr.
 
-pkgs <- c("base", "dplyr", "tidyr", "readr", "ggplot2", "scales", "knitr",
-          "rmarkdown")
+pkgs <- c(
+  "base", "dplyr", "tidyr", "readr", "ggplot2", "scales", "knitr",
+  "rmarkdown"
+)
 
 out <- "packages.bib"
 knitr::write_bib(pkgs, file = out)

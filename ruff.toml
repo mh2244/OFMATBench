@@ -1,0 +1,13 @@
+# Python style for the harness and case-building tools.
+# Format: ruff format .   Lint: ruff check .
+line-length = 120
+extend-exclude = [".venv", "suites", "results"]
+
+[lint]
+select = ["E", "F", "W", "I"]
+# E731: small rule factories in grade.py are clearer as lambdas.
+ignore = ["E731"]
+
+[lint.per-file-ignores]
+# Long lines here are text and HTML templates that become case files; splitting them adds risk and no clarity.
+"cases/tools/build_cases.py" = ["E501"]

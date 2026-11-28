@@ -82,6 +82,71 @@ by_suite |>
   site_table(align = c("l", "l", rep("r", 5)))
 ```
 
+## How far above guessing {#baselines}
+
+To show where the floor is, we scored answers that need no understanding of
+the case: the most common answer in each suite, and for two suites a simple
+rule. These baselines were added after the model results; the rules were written
+down in
+[`harness/POSTHOC.md`](https://github.com/mh2244/OFMATBench/blob/main/harness/POSTHOC.md)
+before they were run.
+
+```{r}
+#| label: tbl-baselines
+#| tbl-cap: >
+#|   **Share of cases (%) answered fully correctly by simple rules, with the
+#|   lowest model score for comparison.** The most common answer copies, for
+#|   every field, the value seen most often in that suite's answer keys, so it
+#|   is an optimistic guess. Random choice is the exact expected score of
+#|   picking any bookable slot or a special answer at random. Baseline intervals
+#|   are 95% Wilson intervals over cases.
+baselines <- read_baselines() |>
+  mutate(
+    cell = ifelse(
+      is.na(lo),
+      fmt_pct(score),
+      paste0(fmt_pct(score), " [", fmt_pct(lo), ", ", fmt_pct(hi), "]")
+    )
+  ) |>
+  select(suite, baseline, split, cell)
+
+lowest_model <- by_suite |>
+  filter(suite != "ALL") |>
+  group_by(suite, split) |>
+  summarise(score = min(pass1), .groups = "drop") |>
+  mutate(baseline = "Lowest-scoring model", cell = fmt_pct(score)) |>
+  select(suite, baseline, split, cell)
+
+bind_rows(baselines, lowest_model) |>
+  pivot_wider(names_from = split, values_from = cell) |>
+  mutate(
+    suite_order = match(suite, names(suite_labels)),
+    is_model = baseline == "Lowest-scoring model"
+  ) |>
+  arrange(suite_order, is_model) |>
+  group_by(suite) |>
+  mutate(Suite = ifelse(row_number() == 1, suite_labels[suite], "")) |>
+  ungroup() |>
+  mutate(baseline = ifelse(is_model, paste0("<em>", baseline, "</em>"),
+    baseline
+  )) |>
+  select(Suite, Rule = baseline, `v1.0 test` = test, `v1.1 hard` = hard) |>
+  site_table(align = c("l", "l", "r", "r"))
+
+auth_every <- read_baselines() |>
+  filter(baseline == "Most common decision, every clause")
+```
+
+Every model is far above every simple rule, including in the four suites where
+models are near the ceiling. The records-release baseline exposes one weakness
+of our grading: the grader accepts extra policy clauses, so an answer that lists
+every clause always passes that field, and guessing the most common decision
+then scores `r fmt_pct(min(auth_every$score), 0)` to
+`r fmt_pct(max(auth_every$score), 0)`%. We report this as a limitation rather
+than changing the frozen grader.
+
+<!-- TODO(team): consider reporting how many model answers list every clause. -->
+
 ## Run-to-run stability
 
 ```{r}
@@ -91,8 +156,8 @@ by_suite |>
 #|   **The Gemini models give the same answer on almost every run; the other
 #|   three do not.** For each model, the line runs from pass^5 (share of cases
 #|   solved in all five runs) to pass@5 (share solved in at least one run); the
-#|   dot is pass@1. A short line means the model is consistent; a long line means
-#|   a single run could land anywhere along it.
+#|   dot is pass@1. A short line means the model is consistent; a long line
+#|   means a single run could land anywhere along it.
 by_suite |>
   filter(suite == "ALL") |>
   mutate(
@@ -101,13 +166,16 @@ by_suite |>
   ) |>
   ggplot(aes(y = model)) +
   geom_linerange(aes(xmin = passhat5, xmax = passat5),
-                 colour = col_pen, linewidth = 1.6, alpha = 0.35) +
+    colour = col_pen, linewidth = 1.6, alpha = 0.35
+  ) +
   geom_point(aes(x = passhat5), shape = "|", size = 4, colour = col_pen) +
   geom_point(aes(x = passat5), shape = "|", size = 4, colour = col_pen) +
   geom_point(aes(x = pass1), size = 2.4, colour = col_pen) +
   facet_wrap(~split, nrow = 1) +
-  scale_x_continuous(labels = function(x) paste0(x * 100),
-                     limits = c(0.4, 1), breaks = seq(0.4, 1, 0.2)) +
+  scale_x_continuous(
+    labels = function(x) paste0(x * 100),
+    limits = c(0.4, 1), breaks = seq(0.4, 1, 0.2)
+  ) +
   labs(x = "Share of cases (%)", y = NULL) +
   theme_ofm()
 ```
@@ -131,13 +199,19 @@ per_case |>
   mutate(share = n / sum(n)) |>
   ungroup() |>
   ggplot(aes(x = share, y = model, fill = correct)) +
-  geom_col(width = 0.65, colour = "#FFFFFF", linewidth = 0.4,
-           position = position_stack(reverse = TRUE)) +
+  geom_col(
+    width = 0.65, colour = "#FFFFFF", linewidth = 0.4,
+    position = position_stack(reverse = TRUE)
+  ) +
   facet_wrap(~split, nrow = 1) +
-  scale_fill_manual(values = runs_ramp, name = "Correct runs out of 5",
-                    drop = FALSE) +
-  scale_x_continuous(labels = function(x) paste0(x * 100),
-                     expand = expansion(mult = c(0, 0.02))) +
+  scale_fill_manual(
+    values = runs_ramp, name = "Correct runs out of 5",
+    drop = FALSE
+  ) +
+  scale_x_continuous(
+    labels = function(x) paste0(x * 100),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
   labs(x = "Share of cases (%)", y = NULL) +
   guides(fill = guide_legend(nrow = 1, title.position = "left")) +
   theme_ofm() +
@@ -153,10 +227,10 @@ is narrower than the two separate intervals suggest.
 #| label: fig-paired
 #| fig-height: 4.6
 #| fig-cap: >
-#|   **Few pairs of models differ by more than the uncertainty.** Each row is the
-#|   difference in overall pass@1 between two models (first minus second), with a
-#|   95% paired cluster-bootstrap interval. Blue rows have intervals that exclude
-#|   zero; grey rows do not.
+#|   **Few pairs of models differ by more than the uncertainty.** Each row is
+#|   the difference in overall pass@1 between two models (first minus second),
+#|   with a 95% paired cluster-bootstrap interval. Blue rows have intervals that
+#|   exclude zero; grey rows do not.
 paired |>
   filter(suite == "ALL") |>
   mutate(
@@ -173,8 +247,10 @@ paired |>
   geom_linerange(aes(xmin = lo, xmax = hi), linewidth = 0.7) +
   geom_point(size = 2) +
   facet_wrap(~split, nrow = 1) +
-  scale_colour_manual(values = c("Excludes zero" = col_pen,
-                                 "Includes zero" = col_v10)) +
+  scale_colour_manual(values = c(
+    "Excludes zero" = col_pen,
+    "Includes zero" = col_v10
+  )) +
   scale_x_continuous(labels = function(x) paste0(x * 100)) +
   labs(x = "Difference in pass@1 (percentage points)", y = NULL) +
   theme_ofm()
@@ -186,24 +262,28 @@ paired |>
 #| label: fig-voicemail-hard
 #| fig-height: 3.6
 #| fig-cap: >
-#|   **Noise and a cut-off number cause more errors than accented speech.** Share
-#|   of correct runs on each hard voicemail, averaged over the five models (dot);
-#|   small marks are individual models. Recordings marked with an asterisk are
-#|   affected by the medication-format issue described below.
+#|   **Noise and a cut-off number cause more errors than accented speech.**
+#|   Share of correct runs on each hard voicemail, averaged over the five models
+#|   (dot); small marks are individual models. Strong accent: Chinese-English
+#|   speakers; mild accent: a slow speaker with a light accent. Noise levels are
+#|   signal-to-noise ratios. Recordings marked with an asterisk are affected by
+#|   the medication-format issue described below.
+# Speaker accent and audio condition for each hard voicemail, from
+# suites/manifest.csv and cases/hard_split_drafts/recordings/processed/
+# conditions.json. An asterisk marks the medication-format issue.
 vm_conditions <- tibble::tribble(
   ~case_id, ~condition,
-  "V21", "Accented speech, quiet room",
-  "V22", "Quiet room, sound-alike drug †",
-  "V23", "Accented speech, phone line",
-  "V24", "Accented speech, phone line",
-  "V25", "TV noise, 15 dB †",
-  "V26", "Street noise, 5 dB",
-  "V27", "Restaurant noise, 5 dB †",
+  "V21", "Strong accent, quiet room",
+  "V22", "Strong accent, quiet room, sound-alike drug *",
+  "V23", "Strong accent, phone line",
+  "V24", "Strong accent, phone line",
+  "V25", "TV noise, 15 dB *",
+  "V26", "Mild accent, street noise, 5 dB",
+  "V27", "Mild accent, restaurant noise, 5 dB *",
   "V28", "Street noise, 3 dB",
-  "V29", "TV noise 10 dB and phone line",
+  "V29", "TV noise 10 dB, then phone line",
   "V30", "Fast speech, number cut off"
 )
-# TODO(team): check these descriptions against conditions.json and the scripts.
 
 vm <- per_case |>
   filter(split == "hard", suite == "voicemail") |>
@@ -217,11 +297,15 @@ vm_mean <- vm |>
 vm |>
   mutate(label = factor(label, levels = vm_mean$label[order(vm_mean$mean)])) |>
   ggplot(aes(x = success_fraction, y = label)) +
-  geom_point(shape = "|", size = 3.5, colour = col_v10,
-             position = position_jitter(height = 0.12, width = 0, seed = 2453)) +
-  geom_point(data = vm_mean |>
-               mutate(label = factor(label, levels = label[order(mean)])),
-             aes(x = mean), size = 2.6, colour = col_pen) +
+  geom_point(
+    shape = "|", size = 3.5, colour = col_v10,
+    position = position_jitter(height = 0.12, width = 0, seed = 2453)
+  ) +
+  geom_point(
+    data = vm_mean |>
+      mutate(label = factor(label, levels = label[order(mean)])),
+    aes(x = mean), size = 2.6, colour = col_pen
+  ) +
   pct_axis +
   labs(x = "Correct runs (%)", y = NULL) +
   theme_ofm()
@@ -231,13 +315,85 @@ vm |>
 Several hard voicemails say a dose aloud ("twenty milligrams"). Models often
 include it in the medication field ("Celexa 20 mg"), which the frozen grader
 scores as wrong, and the prompt does not say whether doses belong in that field.
-Most hard-split medication errors are of this kind. We keep the frozen score as
-the primary result. A dose-insensitive rescoring will be reported here as a
-post-hoc, exploratory analysis.
+The frozen score stays the primary result; the rescoring below shows how much
+of the hard-split voicemail drop this explains.
 :::
 
-<!-- TODO(team): add the dose-insensitive comparison (new script, grade.py
-unchanged), clearly labelled post hoc. -->
+### Medication answers without the dose {#medication-posthoc}
+
+We rescored every saved response with a looser medication rule that ignores
+doses, frequencies and dosage forms, so "Ventolin inhaler" and "Celexa 20 mg"
+match keys of "Ventolin" and "Celexa". All other fields are graded as before.
+Two versions were written down before they were run: one removing doses only
+(rule A) and one also removing dosage forms (rule B). After seeing the results we
+chose rule B, because a dosage form names the same medication; rule A is kept in
+the output files. This analysis was added after the results and is exploratory;
+the frozen score is still the primary result.
+
+```{r}
+#| label: fig-medication-posthoc
+#| fig-height: 3
+#| fig-cap: >
+#|   **Ignoring doses and dosage forms raises hard-split voicemail scores for
+#|   every model, most for the two Gemini models.** pass@1 on the ten hard
+#|   voicemails under the frozen rule (dark) and the dose-insensitive rule
+#|   (light). The v1.0 test scores do not change, because none of the v1.0
+#|   medication errors involve a dose.
+med <- read_medication_posthoc() |>
+  filter(
+    split == "hard", scope == "voicemail",
+    rule %in% c("Frozen rule", "B: dose and form removed")
+  ) |>
+  mutate(
+    rule = ifelse(rule == "Frozen rule", rule, "Dose-insensitive rule"),
+    model = label_model(model),
+    rule = factor(rule, levels = c("Frozen rule", "Dose-insensitive rule"))
+  )
+
+med_range <- med |>
+  group_by(model) |>
+  summarise(lo = min(pass1), hi = max(pass1), .groups = "drop")
+
+med |>
+  ggplot(aes(x = pass1, y = model)) +
+  geom_linerange(
+    data = med_range, aes(xmin = lo, xmax = hi, x = NULL),
+    colour = col_rule, linewidth = 0.8
+  ) +
+  geom_point(aes(colour = rule),
+    size = 2.6,
+    position = position_dodge2(width = 0.55, reverse = TRUE)
+  ) +
+  scale_colour_manual(values = c(
+    "Frozen rule" = rule_colours[["Frozen rule"]],
+    "Dose-insensitive rule" = rule_colours[["B: dose and form removed"]]
+  )) +
+  pct_axis +
+  labs(x = "pass@1 on hard voicemails (%)", y = NULL) +
+  theme_ofm()
+
+med_err <- read_medication_errors() |>
+  filter(split == "hard")
+err <- function(r) {
+  x <- med_err[med_err$rule == r, ]
+  paste0(x$medication_errors, " of ", x$parsed_voicemail_responses)
+}
+med_test <- read_medication_posthoc() |>
+  filter(split == "test", scope == "voicemail") |>
+  group_by(model) |>
+  summarise(change = max(pass1) - min(pass1), .groups = "drop")
+```
+
+On the hard split, voicemail responses with a wrong medication field fall from
+`r err("Frozen rule")` under the frozen rule to `r err("B: dose and form removed")`
+under the dose-insensitive rule (`r err("A: dose removed")` if only doses are
+removed). The remaining errors are wrong or missing drug names. The looser rule
+has its own weakness: because the answer keys hold no doses, a wrong dose
+("Celexa 40 mg" for a spoken "twenty milligrams") also counts as correct. A
+future version should say in the prompt whether doses belong in the field, or put
+them in the key. On the v1.0 test split `r if (max(med_test$change) == 0) "no model's score changes" else paste0("the largest change for any model is ", fmt_pct(max(med_test$change)), " points")`,
+so the v1.0 results are not affected. Intervals for every model, rule and split are in
+`results/posthoc_medication/`.
 
 ## Secondary metrics {#secondary-metrics}
 

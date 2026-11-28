@@ -18,6 +18,7 @@ this is recorded in conditions.json. A fixed random seed chooses where each nois
 Phone-line audio = 300-3400 Hz band-pass and 8 kHz sample rate, like a telephone voicemail.
 Requires ffmpeg and numpy. The clean recordings are never modified.
 """
+
 import argparse
 import json
 import os
@@ -38,12 +39,12 @@ CONFIG = {
     "V22": {},
     "V23": {"phone": True},
     "V24": {"phone": True},
-    "V25": {"noise": "tv", "snr": 15},                     # mild
-    "V26": {"noise": "street", "snr": 5},                  # strong
-    "V27": {"noise": "restaurant", "snr": 5},              # strong
-    "V28": {"noise": "street", "snr": 3},                  # strong
-    "V29": {"noise": "tv", "snr": 10, "phone": True},      # moderate noise, then phone line
-    "V30": {},                                             # recording already ends mid-number; use --cut V30=<s> to trim
+    "V25": {"noise": "tv", "snr": 15},  # mild
+    "V26": {"noise": "street", "snr": 5},  # strong
+    "V27": {"noise": "restaurant", "snr": 5},  # strong
+    "V28": {"noise": "street", "snr": 3},  # strong
+    "V29": {"noise": "tv", "snr": 10, "phone": True},  # moderate noise, then phone line
+    "V30": {},  # recording already ends mid-number; use --cut V30=<s> to trim
 }
 EXTS = (".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg")
 
@@ -58,8 +59,11 @@ def find(folder, stem):
 
 def decode(path):
     """Any audio file -> mono float32 array at SR."""
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
-                         check=True, capture_output=True).stdout
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+        check=True,
+        capture_output=True,
+    ).stdout
     return np.frombuffer(raw, dtype=np.float32).copy()
 
 
@@ -68,7 +72,7 @@ def synth_noise(kind, n, rng):
     spec = np.fft.rfft(white)
     f = np.fft.rfftfreq(n, 1 / SR)
     f[0] = f[1]
-    spec /= f if kind == "brown" else np.sqrt(f)          # brown: 1/f^2 power, pink: 1/f power
+    spec /= f if kind == "brown" else np.sqrt(f)  # brown: 1/f^2 power, pink: 1/f power
     x = np.fft.irfft(spec, n)
     return (x / np.max(np.abs(x))).astype(np.float32)
 
@@ -79,8 +83,13 @@ def rms(x):
 
 def encode(x, path, phone):
     af = ["-af", "highpass=f=300,lowpass=f=3400", "-ar", "8000"] if phone else []
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-"]
-                   + af + ["-c:a", "pcm_s16le", path], input=x.astype(np.float32).tobytes(), check=True)
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-"]
+        + af
+        + ["-c:a", "pcm_s16le", path],
+        input=x.astype(np.float32).tobytes(),
+        check=True,
+    )
 
 
 def main():
@@ -118,7 +127,7 @@ def main():
                 reps = int(np.ceil((len(x) + SR) / len(n))) + 1
                 n = np.tile(n, reps)
                 start = int(rng.integers(0, len(n) - len(x)))
-                n = n[start:start + len(x)]
+                n = n[start : start + len(x)]
                 entry["noise"] = {"file": os.path.basename(npath), "start_seconds": round(start / SR, 2)}
             else:
                 n = synth_noise("brown" if kind == "street" else "pink", len(x), rng)

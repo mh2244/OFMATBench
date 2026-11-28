@@ -10,8 +10,12 @@ Run everything from the **repository root**.
 | `run.py` | Sends `suites/<suite>/prompt.txt` plus the files in `suites/<suite>/inputs/<case>/` to each model; saves every raw response to `results/raw/`. Never reads `answers/` or `reference/` |
 | `grade.py` | Compares saved responses with `suites/<suite>/answers/`; writes `results/scores.csv`. Rules: `GRADING.md` |
 | `summarize.py` | pass@1 with 95% cluster-bootstrap CIs, pass^k / pass@k, per-case distributions, paired model comparisons, cost → `results/summary/` |
-| `field_scores.py` | Secondary metrics (field-level accuracy, critical patient-matching errors, unparseable rate) → `results/summary/field_scores.md`. Pre-registered in `GRADING.md`; does not change the primary grading |
+| `field_scores.py` | Secondary metrics (field-level accuracy, wrong-patient filings, unparseable rate) → `results/summary/field_scores.md`. Pre-registered in `GRADING.md`; does not change the primary grading |
 | `selftest.py` | Checks the whole pipeline against a fake local model. Costs nothing |
+| `reproduce.py` | Regenerates every result file from `results/raw/` in one command; `--check` fails if anything differs (used by CI) |
+| `baselines.py` | Simple-rule baselines (most common answer, first open slot, random choice) → `results/baselines/`. Added after the results |
+| `medication_posthoc.py` | Rescores voicemail medications without doses → `results/posthoc_medication/`. Added after the results |
+| `POSTHOC.md` | The rules for the two analyses above, written before they were run |
 | `render_chart.py` | Renders EHR-style chart images from the patient roster (used while building cases) |
 
 ## One-time setup

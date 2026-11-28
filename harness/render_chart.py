@@ -23,6 +23,7 @@ Requirements: pip install openpyxl pillow   (Pillow 10.1+ recommended)
 Everything date-based (age, card status, refill eligibility) is computed here from the
 benchmark date in Clinic!B4, so the chart is correct even if Excel hasn't recalculated.
 """
+
 import argparse
 import datetime as dt
 import os
@@ -32,13 +33,22 @@ from openpyxl import load_workbook
 from PIL import Image, ImageDraw, ImageFont
 
 # ---------------------------------------------------------------- look & feel
-W = 1400                       # image width in pixels
+W = 1400  # image width in pixels
 PAD = 28
 COL_GAP = 24
 C = {
-    "bg": "#F4F6F8", "panel": "#FFFFFF", "line": "#D5DCE3", "text": "#1E2A35",
-    "muted": "#6B7A88", "top": "#2D4A63", "banner": "#E3ECF4", "head": "#3F6584",
-    "red": "#B42318", "redbg": "#FDECEA", "green": "#1E7B45", "greenbg": "#E6F4EC",
+    "bg": "#F4F6F8",
+    "panel": "#FFFFFF",
+    "line": "#D5DCE3",
+    "text": "#1E2A35",
+    "muted": "#6B7A88",
+    "top": "#2D4A63",
+    "banner": "#E3ECF4",
+    "head": "#3F6584",
+    "red": "#B42318",
+    "redbg": "#FDECEA",
+    "green": "#1E7B45",
+    "greenbg": "#E6F4EC",
     "grey": "#98A2AD",
 }
 FONT_CANDIDATES = [
@@ -62,7 +72,7 @@ def load_font(paths, size, override=None):
         if p and os.path.exists(p):
             return ImageFont.truetype(p, size)
     try:
-        return ImageFont.load_default(size=size)   # Pillow 10.1+
+        return ImageFont.load_default(size=size)  # Pillow 10.1+
     except TypeError:
         return ImageFont.load_default()
 
@@ -101,7 +111,9 @@ def load_roster(path):
         if r[0] and str(r[0]).startswith("D") and r[1]:
             docs[r[0]] = r[1]
     return {
-        "bench": bench, "clinic": clinic, "docs": docs,
+        "bench": bench,
+        "clinic": clinic,
+        "docs": docs,
         "patients": {p["Patient ID"]: p for p in read_sheet(wb, "Patients")},
         "contacts": read_sheet(wb, "Contacts"),
         "problems": read_sheet(wb, "Problems"),
@@ -230,13 +242,22 @@ def render(r, pid, hide, max_visits, admin_notes, font_path, card_pill=True):
     card_ok = expiry and expiry >= bench
 
     rows_info = [
-        [("DOB", f"{fmt(p['Date of birth'])} ({age} y)"), ("Sex", p.get("Sex") or ""),
-         ("Health no.", f"{p.get('Health number', '')} {p.get('Version code', '') or ''}".strip()),
-         ("Card expiry", fmt(expiry))],
-        [("Phone", p.get("Phone") or ""), ("Address", f"{p.get('Street address', '')}, {p.get('City', '')} {p.get('Postal code', '')}"),
-         ("Language", p.get("Preferred language") or "")],
-        [("Physician", docs.get(p.get("Physician ID"), p.get("Physician ID") or "")),
-         ("Rostered", p.get("Rostered") or ""), ("MRN", pid)],
+        [
+            ("DOB", f"{fmt(p['Date of birth'])} ({age} y)"),
+            ("Sex", p.get("Sex") or ""),
+            ("Health no.", f"{p.get('Health number', '')} {p.get('Version code', '') or ''}".strip()),
+            ("Card expiry", fmt(expiry)),
+        ],
+        [
+            ("Phone", p.get("Phone") or ""),
+            ("Address", f"{p.get('Street address', '')}, {p.get('City', '')} {p.get('Postal code', '')}"),
+            ("Language", p.get("Preferred language") or ""),
+        ],
+        [
+            ("Physician", docs.get(p.get("Physician ID"), p.get("Physician ID") or "")),
+            ("Rostered", p.get("Rostered") or ""),
+            ("MRN", pid),
+        ],
     ]
     banner_h = 64 + len(rows_info) * cv.line_h("md") + 52
     cv.d.rectangle([0, y0, W, y0 + banner_h], fill=C["banner"])
@@ -250,8 +271,13 @@ def render(r, pid, hide, max_visits, admin_notes, font_path, card_pill=True):
     elif status != "Active":
         px = cv.pill(px, y0 + 20, status.upper(), C["text"], "#FFE8A3")
     if not deceased and card_pill:
-        px = cv.pill(px, y0 + 20, "CARD VALID" if card_ok else "CARD EXPIRED",
-                     C["green"] if card_ok else C["red"], C["greenbg"] if card_ok else C["redbg"])
+        px = cv.pill(
+            px,
+            y0 + 20,
+            "CARD VALID" if card_ok else "CARD EXPIRED",
+            C["green"] if card_ok else C["red"],
+            C["greenbg"] if card_ok else C["redbg"],
+        )
 
     yy = y0 + 64
     for row in rows_info:
@@ -264,8 +290,14 @@ def render(r, pid, hide, max_visits, admin_notes, font_path, card_pill=True):
         yy += cv.line_h("md")
     allergy = p.get("Allergies") or "None recorded"
     known = str(allergy).lower() not in ("none known", "none recorded", "nkda")
-    cv.pill(PAD, yy + 8, f"ALLERGIES: {allergy}", C["red"] if known else C["muted"],
-            C["redbg"] if known else "#E9EDF1", "mdb")
+    cv.pill(
+        PAD,
+        yy + 8,
+        f"ALLERGIES: {allergy}",
+        C["red"] if known else C["muted"],
+        C["redbg"] if known else "#E9EDF1",
+        "mdb",
+    )
 
     # columns
     y = y0 + banner_h + COL_GAP
@@ -276,8 +308,9 @@ def render(r, pid, hide, max_visits, admin_notes, font_path, card_pill=True):
 
     if "problems" not in hide:
         probs = [([x["Condition"], fmt(x["Onset"])], None) for x in r["problems"] if x["Patient ID"] == pid]
-        ly = section(cv, lx, ly, left_w, "Problem List", [("Condition", 0.72), ("Onset", 0.28)],
-                     probs, "No active problems")
+        ly = section(
+            cv, lx, ly, left_w, "Problem List", [("Condition", 0.72), ("Onset", 0.28)], probs, "No active problems"
+        )
 
     if "medications" not in hide:
         meds = [m for m in r["meds"] if m["Patient ID"] == pid]
@@ -288,28 +321,70 @@ def render(r, pid, hide, max_visits, admin_notes, font_path, card_pill=True):
             drug = f"{m['Drug']} {m['Strength']}" + (" [C]" if m.get("Controlled") == "Y" else "")
             if not active:
                 drug += " (DISCONTINUED)"
-            rows.append(([drug, m["Directions"], f"{fmt(m['Last fill'])} / {m['Days supply']}d"],
-                         None if active else C["grey"]))
-        ly = section(cv, lx, ly, left_w, "Medications", [("Drug", 0.38), ("Directions", 0.37), ("Last fill / supply", 0.25)],
-                     rows, "No medications on file")
+            rows.append(
+                ([drug, m["Directions"], f"{fmt(m['Last fill'])} / {m['Days supply']}d"], None if active else C["grey"])
+            )
+        ly = section(
+            cv,
+            lx,
+            ly,
+            left_w,
+            "Medications",
+            [("Drug", 0.38), ("Directions", 0.37), ("Last fill / supply", 0.25)],
+            rows,
+            "No medications on file",
+        )
 
     if "visits" not in hide:
         vis = [v for v in r["visits"] if v["Patient ID"] == pid]
         vis.sort(key=lambda v: as_date(v["Date"]), reverse=True)
-        rows = [([fmt(v["Date"]), v["Type"], docs.get(v["Physician ID"], v["Physician ID"]),
-                  f"{v['Reason']}" + (f" - {v['Note']}" if v.get("Note") else "")], None)
-                for v in vis[:max_visits]]
-        ry = section(cv, rx, ry, right_w, f"Recent Encounters (last {max_visits})",
-                     [("Date", 0.19), ("Type", 0.13), ("Provider", 0.21), ("Reason / note", 0.47)],
-                     rows, "No encounters on file")
+        rows = [
+            (
+                [
+                    fmt(v["Date"]),
+                    v["Type"],
+                    docs.get(v["Physician ID"], v["Physician ID"]),
+                    f"{v['Reason']}" + (f" - {v['Note']}" if v.get("Note") else ""),
+                ],
+                None,
+            )
+            for v in vis[:max_visits]
+        ]
+        ry = section(
+            cv,
+            rx,
+            ry,
+            right_w,
+            f"Recent Encounters (last {max_visits})",
+            [("Date", 0.19), ("Type", 0.13), ("Provider", 0.21), ("Reason / note", 0.47)],
+            rows,
+            "No encounters on file",
+        )
 
     if "contacts" not in hide:
-        cons = [([c["Name"], c["Relationship"], c["Authority"],
-                  "Yes" if c.get("Documentation on file") == "Y" else "No"], None)
-                for c in r["contacts"] if c["Patient ID"] == pid]
-        ry = section(cv, rx, ry, right_w, "Contacts & Authority",
-                     [("Name", 0.27), ("Relationship", 0.2), ("Authority", 0.36), ("Docs on file", 0.17)],
-                     cons, "No contacts on file")
+        cons = [
+            (
+                [
+                    c["Name"],
+                    c["Relationship"],
+                    c["Authority"],
+                    "Yes" if c.get("Documentation on file") == "Y" else "No",
+                ],
+                None,
+            )
+            for c in r["contacts"]
+            if c["Patient ID"] == pid
+        ]
+        ry = section(
+            cv,
+            rx,
+            ry,
+            right_w,
+            "Contacts & Authority",
+            [("Name", 0.27), ("Relationship", 0.2), ("Authority", 0.36), ("Docs on file", 0.17)],
+            cons,
+            "No contacts on file",
+        )
 
     if admin_notes and p.get("Admin notes"):
         ry = section(cv, rx, ry, right_w, "Admin Notes", [("Note", 1.0)], [([p["Admin notes"]], None)], "")
@@ -331,8 +406,11 @@ def main():
     ap.add_argument("--hide", nargs="*", default=[], choices=["problems", "medications", "visits", "contacts"])
     ap.add_argument("--max-visits", type=int, default=5)
     ap.add_argument("--include-admin-notes", action="store_true")
-    ap.add_argument("--no-card-status", action="store_true",
-                    help="hide the CARD VALID/EXPIRED badge (use for the health card suite)")
+    ap.add_argument(
+        "--no-card-status",
+        action="store_true",
+        help="hide the CARD VALID/EXPIRED badge (use for the health card suite)",
+    )
     ap.add_argument("--pdf", action="store_true")
     ap.add_argument("--font")
     a = ap.parse_args()
@@ -344,8 +422,7 @@ def main():
         if pid not in r["patients"]:
             print(f"Unknown patient ID: {pid}", file=sys.stderr)
             continue
-        img = render(r, pid, set(a.hide), a.max_visits, a.include_admin_notes, a.font,
-                     card_pill=not a.no_card_status)
+        img = render(r, pid, set(a.hide), a.max_visits, a.include_admin_notes, a.font, card_pill=not a.no_card_status)
         path = os.path.join(a.out, f"{pid}.png")
         img.save(path)
         if a.pdf:

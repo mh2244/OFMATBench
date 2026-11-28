@@ -35,6 +35,7 @@ Input handling
 
 The runner must read only suites/<suite>/prompt.txt and suites/<suite>/inputs/<case>/.
 """
+
 import argparse
 import csv
 import glob
@@ -85,8 +86,27 @@ def photo(src_path, dst_path, rotate=0):
 
 def audio(src_path, dst_path):
     os.makedirs(os.path.dirname(dst_path), exist_ok=True)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src_path, "-map_metadata", "-1",
-                    "-vn", "-ac", "1", "-ar", "44100", "-b:a", "128k", dst_path], check=True)
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            src_path,
+            "-map_metadata",
+            "-1",
+            "-vn",
+            "-ac",
+            "1",
+            "-ar",
+            "44100",
+            "-b:a",
+            "128k",
+            dst_path,
+        ],
+        check=True,
+    )
 
 
 def find_handwritten(folder, key):
@@ -125,8 +145,9 @@ def main():
             if m["split"] == "hard":
                 d = os.path.join(OUT, m["suite"])
                 shutil.rmtree(os.path.join(d, "inputs", m["case_id"]), ignore_errors=True)
-                for f in glob.glob(os.path.join(d, "answers", m["case_id"] + ".json")) + \
-                        glob.glob(os.path.join(d, "reference", m["case_id"] + "_*")):
+                for f in glob.glob(os.path.join(d, "answers", m["case_id"] + ".json")) + glob.glob(
+                    os.path.join(d, "reference", m["case_id"] + "_*")
+                ):
                     os.remove(f)
     else:
         if os.path.exists(OUT):
@@ -170,11 +191,13 @@ def main():
             pages = [f for f in r["inputs"].split("|") if f.endswith(".png")]
             for n, f in enumerate(pages, 1):
                 hand = find_handwritten("documents", f"{cid}-{n}") or (
-                    find_handwritten("documents", cid) if len(pages) == 1 else None)
+                    find_handwritten("documents", cid) if len(pages) == 1 else None
+                )
                 if paged[cid].get("fax"):
                     header = f"RECEIVED BY FAX    P.{n}/{len(pages)}"
                     fax(Image.open(hand or src(f)), seed=sum(map(ord, f"{cid}-{n}")), header=header).save(
-                        os.path.join(inp, f"{cid}_{n}.png"))
+                        os.path.join(inp, f"{cid}_{n}.png")
+                    )
                 elif hand:
                     photo(hand, os.path.join(inp, f"{cid}_{n}.jpg"))
                 else:
@@ -199,8 +222,15 @@ def main():
                     continue
                 # a filled form: use the handwritten photo if there is one
                 n = base.split("_")[1]
-                hand = (find_handwritten("authorization", f"{cid}-{n}") or find_handwritten("authorization", cid)
-                        or (find_handwritten("authorization", SHARED_HANDWRITTEN[base]) if base in SHARED_HANDWRITTEN else None))
+                hand = (
+                    find_handwritten("authorization", f"{cid}-{n}")
+                    or find_handwritten("authorization", cid)
+                    or (
+                        find_handwritten("authorization", SHARED_HANDWRITTEN[base])
+                        if base in SHARED_HANDWRITTEN
+                        else None
+                    )
+                )
                 if hand:
                     photo(hand, os.path.join(inp, base + ".jpg"))
                 else:
@@ -211,7 +241,10 @@ def main():
         elif suite == "forms":
             shutil.copy(src(r["inputs"]), os.path.join(inp, f"{cid}.txt"))
             os.makedirs(ref, exist_ok=True)
-            shutil.copy(src("rendered", "forms", "answer_keys", f"{cid}_answer.png"), os.path.join(ref, f"{cid}_answer_on_form.png"))
+            shutil.copy(
+                src("rendered", "forms", "answer_keys", f"{cid}_answer.png"),
+                os.path.join(ref, f"{cid}_answer_on_form.png"),
+            )
 
         elif suite == "scheduling":
             write(os.path.join(inp, f"{cid}_request.txt"), requests[cid])
@@ -220,12 +253,26 @@ def main():
         else:
             sys.exit(f"unknown suite {suite}")
 
-        write(os.path.join(d, "answers", f"{cid}.json"), json.dumps(json.loads(r["expected"]), ensure_ascii=False, indent=2))
+        write(
+            os.path.join(d, "answers", f"{cid}.json"),
+            json.dumps(json.loads(r["expected"]), ensure_ascii=False, indent=2),
+        )
         files = sorted(os.path.relpath(p, OUT).replace(os.sep, "/") for p in glob.glob(os.path.join(inp, "*")))
-        manifest.append({"case_id": cid, "suite": suite, "split": r["suggested_split"], "title": r["title"],
-                         "family_id": r["family_id"], "patients": r["patients"], "inputs": "|".join(files),
-                         "coverage": r["coverage"], "author": r["author"], "reviewer": r["reviewer"],
-                         "comments": r.get("comments", "")})
+        manifest.append(
+            {
+                "case_id": cid,
+                "suite": suite,
+                "split": r["suggested_split"],
+                "title": r["title"],
+                "family_id": r["family_id"],
+                "patients": r["patients"],
+                "inputs": "|".join(files),
+                "coverage": r["coverage"],
+                "author": r["author"],
+                "reviewer": r["reviewer"],
+                "comments": r.get("comments", ""),
+            }
+        )
 
     manifest = kept + manifest
     if not manifest:
@@ -245,6 +292,7 @@ def main():
     write(os.path.join(OUT, "checksums.sha256"), "\n".join(lines))
 
     from collections import Counter
+
     print("released", len(manifest), "cases:", dict(Counter((m["suite"], m["split"]) for m in manifest)))
 
 

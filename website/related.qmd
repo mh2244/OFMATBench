@@ -1,0 +1,129 @@
+---
+title: "Related work"
+subtitle: "What came before OFMATBench, and how each piece shaped it."
+---
+
+<!-- TODO(team): read every point, rewrite in your own words, and add works you
+find. Each entry says what the work is and what it means for OFMATBench. -->
+
+OFMATBench sits where three lines of work meet: studies of how much
+administrative work family doctors carry, benchmarks for medical AI, and
+benchmarks for reading documents and listening to speech. The argument in one
+sentence: clinics are starting to hand front-desk work to AI tools, but the
+existing medical benchmarks mostly test what a model knows, not whether it can
+carry out routine clinic tasks on messy audio and paper by following the
+clinic's own rules.
+
+## Why front-desk work matters
+
+- **Ontario family doctors' administrative load** [@ocfp2023adminburden]
+  - An Ontario College of Family Physicians survey found family doctors spend
+    about 19 hours a week on administrative work.
+  - This is the gap OFMATBench targets: routine tasks such as forms,
+    records requests and messages, rather than diagnosis.
+- **Patients before Paperwork** [@cfib2023patients]
+  - Estimates that Canadian doctors spend about 18.5 million hours a year on
+    unnecessary paperwork.
+  - Much of this work does not need a doctor, which makes it a natural
+    candidate for automation, and a natural place to test whether AI can
+    do it correctly.
+- **OntarioMD AI scribe evaluation** [@ontariomd2024aiscribe]
+  - A province-funded study of AI scribes and automation bots in Ontario primary
+    care, with family doctors reporting less time on paperwork.
+  - Shows that AI tools are already entering Ontario clinics. OFMATBench asks
+    the next question: can these models handle the front-desk tasks around the
+    visit, and how often do they get them wrong?
+- **Time and motion in ambulatory practice** [@sinsky2016allocation]
+  - A US study that timed physicians' work and found that desk and record work
+    takes a large share of the day.
+  - Supports the same point outside Ontario: administrative work is a large,
+    measurable part of clinic time.
+
+## Medical AI benchmarks
+
+- **MedQA** [@jin2021medqa]
+  - Multiple-choice questions from medical licensing exams.
+  - Tests what a model remembers. OFMATBench gives every rule in the prompt and
+    tests whether the model applies it, so a model cannot pass by recall alone.
+- **MultiMedQA and Med-PaLM** [@singhal2023clinical]
+  - Medical question answering, including long answers judged by clinicians.
+  - Same focus on knowledge. We kept answers short and structured so they can
+    be graded without a human or model judge.
+- **HealthBench** [@arora2025healthbench]
+  - Open-ended health conversations scored against physician-written rubrics,
+    with a model doing the scoring.
+  - We chose fixed answer keys and exact-match grading instead, so the score
+    does not depend on another model's judgement.
+- **MedHELM** [@bedi2025medhelm]
+  - A broad set of medical tasks, including an administration and workflow
+    category, where models scored lowest.
+  - This is direct motivation: administrative work is where models struggle,
+    yet it was tested mostly on text. OFMATBench adds audio, scanned and
+    handwritten forms, and Ontario-specific rules.
+  - Code: [stanford-crfm/helm](https://github.com/stanford-crfm/helm).
+- **MedAgentBench** [@jiang2025medagentbench]
+  - Tests AI agents that act inside a simulated health record system using
+    tools.
+  - Complementary to OFMATBench: we test single calls with no tools, which
+    isolates whether the model reads the input and applies the rule correctly.
+
+## Reading documents and listening to speech
+
+- **DocVQA** [@mathew2021docvqa]
+  - Questions about document images.
+  - OFMATBench asks the model to act on a document (file it under the right
+    patient) rather than answer a question about it.
+- **FUNSD** [@jaume2019funsd]
+  - A dataset of real, noisy scanned forms for extracting form contents.
+  - Showed that noisy scans are much harder than clean text. We used real
+    Ontario forms, phone photos of handwriting and degraded faxes for the same
+    reason.
+  - Data: [guillaumejaume.github.io/FUNSD](https://guillaumejaume.github.io/FUNSD/).
+- **VoiceBench** [@chen2026voicebench]
+  - Tests voice assistants under different speakers, accents and background
+    conditions.
+  - The closest audio benchmark to our voicemail suite. Our hard voicemails test
+    the same kinds of variation (accented speakers, phone-line audio and
+    background noise at set levels), but with a clinic task and a fixed answer
+    key.
+  - Code: [MatthewCYM/VoiceBench](https://github.com/MatthewCYM/VoiceBench).
+- **Racial disparities in speech recognition** [@koenecke2020racial]
+  - Found that commercial speech recognition made many more errors for some
+    groups of speakers than others.
+  - One reason to include accented speakers in a clinic benchmark, since
+    patients do not all sound alike. Our hard-split results suggest that, for
+    these models, background noise and cut-off numbers cause more errors than
+    accent.
+
+## Following rules and measuring carefully
+
+- **IFEval** [@zhou2023ifeval]
+  - Tests whether models follow instructions that a program can check.
+  - Same idea as our grading: every answer is checked by fixed rules, with no
+    judge model.
+- **BetterBench** [@reuel2024betterbench]
+  - A checklist of good practice for building and documenting benchmarks.
+  - We used it to plan the benchmark and to write the
+    [bench card](benchcard.qmd), including what we have not yet done.
+- **GardenBench** [@cumminsmburu2026gardenbench]
+  - A lightweight benchmark that reruns models daily and shows results on a live
+    dashboard.
+  - Our starting point for measuring run-to-run variation. OFMATBench adds five
+    runs per case, intervals for every score and paired model comparisons, in a
+    specific work setting rather than general tasks.
+  - Dashboard: [gardenbench.ai](https://gardenbench.ai).
+- **Error bars for evaluations** [@miller2024errorbars]
+  - Argues that benchmark scores need confidence intervals, clustered when
+    questions are related.
+  - Basis for our cluster bootstrap over case families.
+- **pass@k and pass^k** [@chen2021codex; @yao2024taubench]
+  - pass@k asks whether a model gets a task right at least once in k tries;
+    pass^k asks whether it gets it right every time.
+  - For front-desk work, being right every time matters, so we report both.
+- **Prompt sensitivity** [@sclar2024prompt]
+  - Showed that small formatting changes in a prompt can change scores a lot.
+  - We used one fixed prompt per suite, so we list this as a limitation.
+- **BIG-bench canary string** [@srivastava2023bigbench]
+  - Introduced a unique string that marks benchmark files, so they can be
+    filtered out of training data.
+  - We put a canary string in the released suites for the same reason.

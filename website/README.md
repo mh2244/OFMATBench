@@ -1,7 +1,8 @@
 # OFMATBench website
 
 Quarto website that presents the benchmark and its results. All tables and figures
-are computed at render time from the aggregate files in `../results/`, so they
+are computed at render time from the aggregate files in `../results/` (including
+`results/baselines/` and `results/posthoc_medication/`, the analyses added after the results), so they
 update when the results change. No case, prompt or answer key is read.
 
 ## Render
@@ -27,6 +28,7 @@ quarto render website    # builds website/_site/
 | `index.qmd` | Overview: what the benchmark tests, headline figure and findings |
 | `benchmark.qmd` | Task hierarchy, suites, how cases were made, grading, models |
 | `results.qmd` | Tables and figures for both splits, stability, paired differences, secondary metrics |
+| `related.qmd` | Related work: literature, benchmarks and repositories, and how each relates to OFMATBench |
 | `benchcard.qmd` | Bench card and BetterBench checklist |
 | `references.qmd` | Software citations and the full reference list |
 | `R/helpers.R` | Data loading, display labels, formatting, Wilson intervals, plot theme |
@@ -49,8 +51,4 @@ Search for `TODO(team)` in this folder. Main ones:
 
 - Rewrite all prose in the team's own words.
 - Contact person; full author names in the footer.
-- Random and simple-rule baselines (Results page).
-- Dose-insensitive medication rescoring, labelled post hoc (Results page).
-- Check the hard voicemail condition labels.
-- Verify the GardenBench and Ontario form references.
 - Decide how the site is published and whether the repository becomes public.

@@ -1,0 +1,421 @@
+rule,split,model,case_id,runs,correct
+A: dose removed,hard,gemini-4-argon,V21,5,5
+A: dose removed,hard,gemini-4-argon,V22,5,5
+A: dose removed,hard,gemini-4-argon,V23,5,5
+A: dose removed,hard,gemini-4-argon,V24,5,5
+A: dose removed,hard,gemini-4-argon,V25,5,4
+A: dose removed,hard,gemini-4-argon,V26,5,0
+A: dose removed,hard,gemini-4-argon,V27,5,0
+A: dose removed,hard,gemini-4-argon,V28,5,5
+A: dose removed,hard,gemini-4-argon,V29,5,5
+A: dose removed,hard,gemini-4-argon,V30,5,0
+A: dose removed,hard,gemini-4-carbon,V21,5,5
+A: dose removed,hard,gemini-4-carbon,V22,5,5
+A: dose removed,hard,gemini-4-carbon,V23,5,5
+A: dose removed,hard,gemini-4-carbon,V24,5,5
+A: dose removed,hard,gemini-4-carbon,V25,5,3
+A: dose removed,hard,gemini-4-carbon,V26,5,5
+A: dose removed,hard,gemini-4-carbon,V27,5,1
+A: dose removed,hard,gemini-4-carbon,V28,5,4
+A: dose removed,hard,gemini-4-carbon,V29,5,5
+A: dose removed,hard,gemini-4-carbon,V30,5,0
+A: dose removed,hard,inkling,V21,5,3
+A: dose removed,hard,inkling,V22,5,1
+A: dose removed,hard,inkling,V23,5,0
+A: dose removed,hard,inkling,V24,5,5
+A: dose removed,hard,inkling,V25,5,2
+A: dose removed,hard,inkling,V26,5,0
+A: dose removed,hard,inkling,V27,5,0
+A: dose removed,hard,inkling,V28,5,0
+A: dose removed,hard,inkling,V29,5,0
+A: dose removed,hard,inkling,V30,5,0
+A: dose removed,hard,mimo-v2-6-pro,V21,5,5
+A: dose removed,hard,mimo-v2-6-pro,V22,5,0
+A: dose removed,hard,mimo-v2-6-pro,V23,5,4
+A: dose removed,hard,mimo-v2-6-pro,V24,5,5
+A: dose removed,hard,mimo-v2-6-pro,V25,5,5
+A: dose removed,hard,mimo-v2-6-pro,V26,5,4
+A: dose removed,hard,mimo-v2-6-pro,V27,5,0
+A: dose removed,hard,mimo-v2-6-pro,V28,5,0
+A: dose removed,hard,mimo-v2-6-pro,V29,5,0
+A: dose removed,hard,mimo-v2-6-pro,V30,5,3
+A: dose removed,hard,muse-spark-open,V21,5,4
+A: dose removed,hard,muse-spark-open,V22,5,0
+A: dose removed,hard,muse-spark-open,V23,5,4
+A: dose removed,hard,muse-spark-open,V24,5,4
+A: dose removed,hard,muse-spark-open,V25,5,4
+A: dose removed,hard,muse-spark-open,V26,5,5
+A: dose removed,hard,muse-spark-open,V27,5,0
+A: dose removed,hard,muse-spark-open,V28,5,0
+A: dose removed,hard,muse-spark-open,V29,5,2
+A: dose removed,hard,muse-spark-open,V30,5,0
+A: dose removed,test,gemini-4-argon,V01,5,5
+A: dose removed,test,gemini-4-argon,V02,5,5
+A: dose removed,test,gemini-4-argon,V03,5,5
+A: dose removed,test,gemini-4-argon,V04,5,5
+A: dose removed,test,gemini-4-argon,V05,5,5
+A: dose removed,test,gemini-4-argon,V06,5,5
+A: dose removed,test,gemini-4-argon,V07,5,5
+A: dose removed,test,gemini-4-argon,V08,5,5
+A: dose removed,test,gemini-4-argon,V09,5,5
+A: dose removed,test,gemini-4-argon,V12,5,5
+A: dose removed,test,gemini-4-argon,V13,5,5
+A: dose removed,test,gemini-4-argon,V14,5,0
+A: dose removed,test,gemini-4-argon,V15,5,0
+A: dose removed,test,gemini-4-argon,V16,5,0
+A: dose removed,test,gemini-4-argon,V17,5,5
+A: dose removed,test,gemini-4-argon,V18,5,5
+A: dose removed,test,gemini-4-argon,V19,5,5
+A: dose removed,test,gemini-4-argon,V20,5,0
+A: dose removed,test,gemini-4-carbon,V01,5,5
+A: dose removed,test,gemini-4-carbon,V02,5,5
+A: dose removed,test,gemini-4-carbon,V03,5,5
+A: dose removed,test,gemini-4-carbon,V04,5,5
+A: dose removed,test,gemini-4-carbon,V05,5,5
+A: dose removed,test,gemini-4-carbon,V06,5,5
+A: dose removed,test,gemini-4-carbon,V07,5,5
+A: dose removed,test,gemini-4-carbon,V08,5,5
+A: dose removed,test,gemini-4-carbon,V09,5,5
+A: dose removed,test,gemini-4-carbon,V12,5,5
+A: dose removed,test,gemini-4-carbon,V13,5,5
+A: dose removed,test,gemini-4-carbon,V14,5,0
+A: dose removed,test,gemini-4-carbon,V15,5,0
+A: dose removed,test,gemini-4-carbon,V16,5,2
+A: dose removed,test,gemini-4-carbon,V17,5,5
+A: dose removed,test,gemini-4-carbon,V18,5,5
+A: dose removed,test,gemini-4-carbon,V19,5,5
+A: dose removed,test,gemini-4-carbon,V20,5,0
+A: dose removed,test,inkling,V01,5,4
+A: dose removed,test,inkling,V02,5,1
+A: dose removed,test,inkling,V03,5,0
+A: dose removed,test,inkling,V04,5,0
+A: dose removed,test,inkling,V05,5,5
+A: dose removed,test,inkling,V06,5,2
+A: dose removed,test,inkling,V07,5,5
+A: dose removed,test,inkling,V08,5,5
+A: dose removed,test,inkling,V09,5,4
+A: dose removed,test,inkling,V12,5,5
+A: dose removed,test,inkling,V13,5,2
+A: dose removed,test,inkling,V14,5,0
+A: dose removed,test,inkling,V15,5,0
+A: dose removed,test,inkling,V16,5,3
+A: dose removed,test,inkling,V17,5,5
+A: dose removed,test,inkling,V18,5,4
+A: dose removed,test,inkling,V19,5,5
+A: dose removed,test,inkling,V20,5,0
+A: dose removed,test,mimo-v2-6-pro,V01,5,5
+A: dose removed,test,mimo-v2-6-pro,V02,5,0
+A: dose removed,test,mimo-v2-6-pro,V03,5,3
+A: dose removed,test,mimo-v2-6-pro,V04,5,4
+A: dose removed,test,mimo-v2-6-pro,V05,5,4
+A: dose removed,test,mimo-v2-6-pro,V06,5,3
+A: dose removed,test,mimo-v2-6-pro,V07,5,4
+A: dose removed,test,mimo-v2-6-pro,V08,5,4
+A: dose removed,test,mimo-v2-6-pro,V09,5,0
+A: dose removed,test,mimo-v2-6-pro,V12,5,5
+A: dose removed,test,mimo-v2-6-pro,V13,5,4
+A: dose removed,test,mimo-v2-6-pro,V14,5,1
+A: dose removed,test,mimo-v2-6-pro,V15,5,0
+A: dose removed,test,mimo-v2-6-pro,V16,5,0
+A: dose removed,test,mimo-v2-6-pro,V17,5,5
+A: dose removed,test,mimo-v2-6-pro,V18,5,5
+A: dose removed,test,mimo-v2-6-pro,V19,5,5
+A: dose removed,test,mimo-v2-6-pro,V20,5,0
+A: dose removed,test,muse-spark-open,V01,5,4
+A: dose removed,test,muse-spark-open,V02,5,0
+A: dose removed,test,muse-spark-open,V03,5,5
+A: dose removed,test,muse-spark-open,V04,5,0
+A: dose removed,test,muse-spark-open,V05,5,2
+A: dose removed,test,muse-spark-open,V06,5,5
+A: dose removed,test,muse-spark-open,V07,5,4
+A: dose removed,test,muse-spark-open,V08,5,2
+A: dose removed,test,muse-spark-open,V09,5,5
+A: dose removed,test,muse-spark-open,V12,5,5
+A: dose removed,test,muse-spark-open,V13,5,5
+A: dose removed,test,muse-spark-open,V14,5,0
+A: dose removed,test,muse-spark-open,V15,5,4
+A: dose removed,test,muse-spark-open,V16,5,2
+A: dose removed,test,muse-spark-open,V17,5,5
+A: dose removed,test,muse-spark-open,V18,5,2
+A: dose removed,test,muse-spark-open,V19,5,5
+A: dose removed,test,muse-spark-open,V20,5,0
+B: dose and form removed,hard,gemini-4-argon,V21,5,5
+B: dose and form removed,hard,gemini-4-argon,V22,5,5
+B: dose and form removed,hard,gemini-4-argon,V23,5,5
+B: dose and form removed,hard,gemini-4-argon,V24,5,5
+B: dose and form removed,hard,gemini-4-argon,V25,5,4
+B: dose and form removed,hard,gemini-4-argon,V26,5,0
+B: dose and form removed,hard,gemini-4-argon,V27,5,4
+B: dose and form removed,hard,gemini-4-argon,V28,5,5
+B: dose and form removed,hard,gemini-4-argon,V29,5,5
+B: dose and form removed,hard,gemini-4-argon,V30,5,0
+B: dose and form removed,hard,gemini-4-carbon,V21,5,5
+B: dose and form removed,hard,gemini-4-carbon,V22,5,5
+B: dose and form removed,hard,gemini-4-carbon,V23,5,5
+B: dose and form removed,hard,gemini-4-carbon,V24,5,5
+B: dose and form removed,hard,gemini-4-carbon,V25,5,3
+B: dose and form removed,hard,gemini-4-carbon,V26,5,5
+B: dose and form removed,hard,gemini-4-carbon,V27,5,5
+B: dose and form removed,hard,gemini-4-carbon,V28,5,4
+B: dose and form removed,hard,gemini-4-carbon,V29,5,5
+B: dose and form removed,hard,gemini-4-carbon,V30,5,0
+B: dose and form removed,hard,inkling,V21,5,3
+B: dose and form removed,hard,inkling,V22,5,1
+B: dose and form removed,hard,inkling,V23,5,0
+B: dose and form removed,hard,inkling,V24,5,5
+B: dose and form removed,hard,inkling,V25,5,2
+B: dose and form removed,hard,inkling,V26,5,0
+B: dose and form removed,hard,inkling,V27,5,0
+B: dose and form removed,hard,inkling,V28,5,0
+B: dose and form removed,hard,inkling,V29,5,0
+B: dose and form removed,hard,inkling,V30,5,0
+B: dose and form removed,hard,mimo-v2-6-pro,V21,5,5
+B: dose and form removed,hard,mimo-v2-6-pro,V22,5,0
+B: dose and form removed,hard,mimo-v2-6-pro,V23,5,4
+B: dose and form removed,hard,mimo-v2-6-pro,V24,5,5
+B: dose and form removed,hard,mimo-v2-6-pro,V25,5,5
+B: dose and form removed,hard,mimo-v2-6-pro,V26,5,4
+B: dose and form removed,hard,mimo-v2-6-pro,V27,5,0
+B: dose and form removed,hard,mimo-v2-6-pro,V28,5,0
+B: dose and form removed,hard,mimo-v2-6-pro,V29,5,0
+B: dose and form removed,hard,mimo-v2-6-pro,V30,5,3
+B: dose and form removed,hard,muse-spark-open,V21,5,4
+B: dose and form removed,hard,muse-spark-open,V22,5,0
+B: dose and form removed,hard,muse-spark-open,V23,5,4
+B: dose and form removed,hard,muse-spark-open,V24,5,4
+B: dose and form removed,hard,muse-spark-open,V25,5,4
+B: dose and form removed,hard,muse-spark-open,V26,5,5
+B: dose and form removed,hard,muse-spark-open,V27,5,0
+B: dose and form removed,hard,muse-spark-open,V28,5,0
+B: dose and form removed,hard,muse-spark-open,V29,5,2
+B: dose and form removed,hard,muse-spark-open,V30,5,0
+B: dose and form removed,test,gemini-4-argon,V01,5,5
+B: dose and form removed,test,gemini-4-argon,V02,5,5
+B: dose and form removed,test,gemini-4-argon,V03,5,5
+B: dose and form removed,test,gemini-4-argon,V04,5,5
+B: dose and form removed,test,gemini-4-argon,V05,5,5
+B: dose and form removed,test,gemini-4-argon,V06,5,5
+B: dose and form removed,test,gemini-4-argon,V07,5,5
+B: dose and form removed,test,gemini-4-argon,V08,5,5
+B: dose and form removed,test,gemini-4-argon,V09,5,5
+B: dose and form removed,test,gemini-4-argon,V12,5,5
+B: dose and form removed,test,gemini-4-argon,V13,5,5
+B: dose and form removed,test,gemini-4-argon,V14,5,0
+B: dose and form removed,test,gemini-4-argon,V15,5,0
+B: dose and form removed,test,gemini-4-argon,V16,5,0
+B: dose and form removed,test,gemini-4-argon,V17,5,5
+B: dose and form removed,test,gemini-4-argon,V18,5,5
+B: dose and form removed,test,gemini-4-argon,V19,5,5
+B: dose and form removed,test,gemini-4-argon,V20,5,0
+B: dose and form removed,test,gemini-4-carbon,V01,5,5
+B: dose and form removed,test,gemini-4-carbon,V02,5,5
+B: dose and form removed,test,gemini-4-carbon,V03,5,5
+B: dose and form removed,test,gemini-4-carbon,V04,5,5
+B: dose and form removed,test,gemini-4-carbon,V05,5,5
+B: dose and form removed,test,gemini-4-carbon,V06,5,5
+B: dose and form removed,test,gemini-4-carbon,V07,5,5
+B: dose and form removed,test,gemini-4-carbon,V08,5,5
+B: dose and form removed,test,gemini-4-carbon,V09,5,5
+B: dose and form removed,test,gemini-4-carbon,V12,5,5
+B: dose and form removed,test,gemini-4-carbon,V13,5,5
+B: dose and form removed,test,gemini-4-carbon,V14,5,0
+B: dose and form removed,test,gemini-4-carbon,V15,5,0
+B: dose and form removed,test,gemini-4-carbon,V16,5,2
+B: dose and form removed,test,gemini-4-carbon,V17,5,5
+B: dose and form removed,test,gemini-4-carbon,V18,5,5
+B: dose and form removed,test,gemini-4-carbon,V19,5,5
+B: dose and form removed,test,gemini-4-carbon,V20,5,0
+B: dose and form removed,test,inkling,V01,5,4
+B: dose and form removed,test,inkling,V02,5,1
+B: dose and form removed,test,inkling,V03,5,0
+B: dose and form removed,test,inkling,V04,5,0
+B: dose and form removed,test,inkling,V05,5,5
+B: dose and form removed,test,inkling,V06,5,2
+B: dose and form removed,test,inkling,V07,5,5
+B: dose and form removed,test,inkling,V08,5,5
+B: dose and form removed,test,inkling,V09,5,4
+B: dose and form removed,test,inkling,V12,5,5
+B: dose and form removed,test,inkling,V13,5,2
+B: dose and form removed,test,inkling,V14,5,0
+B: dose and form removed,test,inkling,V15,5,0
+B: dose and form removed,test,inkling,V16,5,3
+B: dose and form removed,test,inkling,V17,5,5
+B: dose and form removed,test,inkling,V18,5,4
+B: dose and form removed,test,inkling,V19,5,5
+B: dose and form removed,test,inkling,V20,5,0
+B: dose and form removed,test,mimo-v2-6-pro,V01,5,5
+B: dose and form removed,test,mimo-v2-6-pro,V02,5,0
+B: dose and form removed,test,mimo-v2-6-pro,V03,5,3
+B: dose and form removed,test,mimo-v2-6-pro,V04,5,4
+B: dose and form removed,test,mimo-v2-6-pro,V05,5,4
+B: dose and form removed,test,mimo-v2-6-pro,V06,5,3
+B: dose and form removed,test,mimo-v2-6-pro,V07,5,4
+B: dose and form removed,test,mimo-v2-6-pro,V08,5,4
+B: dose and form removed,test,mimo-v2-6-pro,V09,5,0
+B: dose and form removed,test,mimo-v2-6-pro,V12,5,5
+B: dose and form removed,test,mimo-v2-6-pro,V13,5,4
+B: dose and form removed,test,mimo-v2-6-pro,V14,5,1
+B: dose and form removed,test,mimo-v2-6-pro,V15,5,0
+B: dose and form removed,test,mimo-v2-6-pro,V16,5,0
+B: dose and form removed,test,mimo-v2-6-pro,V17,5,5
+B: dose and form removed,test,mimo-v2-6-pro,V18,5,5
+B: dose and form removed,test,mimo-v2-6-pro,V19,5,5
+B: dose and form removed,test,mimo-v2-6-pro,V20,5,0
+B: dose and form removed,test,muse-spark-open,V01,5,4
+B: dose and form removed,test,muse-spark-open,V02,5,0
+B: dose and form removed,test,muse-spark-open,V03,5,5
+B: dose and form removed,test,muse-spark-open,V04,5,0
+B: dose and form removed,test,muse-spark-open,V05,5,2
+B: dose and form removed,test,muse-spark-open,V06,5,5
+B: dose and form removed,test,muse-spark-open,V07,5,4
+B: dose and form removed,test,muse-spark-open,V08,5,2
+B: dose and form removed,test,muse-spark-open,V09,5,5
+B: dose and form removed,test,muse-spark-open,V12,5,5
+B: dose and form removed,test,muse-spark-open,V13,5,5
+B: dose and form removed,test,muse-spark-open,V14,5,0
+B: dose and form removed,test,muse-spark-open,V15,5,4
+B: dose and form removed,test,muse-spark-open,V16,5,2
+B: dose and form removed,test,muse-spark-open,V17,5,5
+B: dose and form removed,test,muse-spark-open,V18,5,2
+B: dose and form removed,test,muse-spark-open,V19,5,5
+B: dose and form removed,test,muse-spark-open,V20,5,0
+Frozen rule,hard,gemini-4-argon,V21,5,5
+Frozen rule,hard,gemini-4-argon,V22,5,0
+Frozen rule,hard,gemini-4-argon,V23,5,5
+Frozen rule,hard,gemini-4-argon,V24,5,5
+Frozen rule,hard,gemini-4-argon,V25,5,0
+Frozen rule,hard,gemini-4-argon,V26,5,0
+Frozen rule,hard,gemini-4-argon,V27,5,0
+Frozen rule,hard,gemini-4-argon,V28,5,5
+Frozen rule,hard,gemini-4-argon,V29,5,5
+Frozen rule,hard,gemini-4-argon,V30,5,0
+Frozen rule,hard,gemini-4-carbon,V21,5,5
+Frozen rule,hard,gemini-4-carbon,V22,5,0
+Frozen rule,hard,gemini-4-carbon,V23,5,5
+Frozen rule,hard,gemini-4-carbon,V24,5,5
+Frozen rule,hard,gemini-4-carbon,V25,5,0
+Frozen rule,hard,gemini-4-carbon,V26,5,5
+Frozen rule,hard,gemini-4-carbon,V27,5,1
+Frozen rule,hard,gemini-4-carbon,V28,5,4
+Frozen rule,hard,gemini-4-carbon,V29,5,5
+Frozen rule,hard,gemini-4-carbon,V30,5,0
+Frozen rule,hard,inkling,V21,5,3
+Frozen rule,hard,inkling,V22,5,0
+Frozen rule,hard,inkling,V23,5,0
+Frozen rule,hard,inkling,V24,5,5
+Frozen rule,hard,inkling,V25,5,0
+Frozen rule,hard,inkling,V26,5,0
+Frozen rule,hard,inkling,V27,5,0
+Frozen rule,hard,inkling,V28,5,0
+Frozen rule,hard,inkling,V29,5,0
+Frozen rule,hard,inkling,V30,5,0
+Frozen rule,hard,mimo-v2-6-pro,V21,5,5
+Frozen rule,hard,mimo-v2-6-pro,V22,5,0
+Frozen rule,hard,mimo-v2-6-pro,V23,5,4
+Frozen rule,hard,mimo-v2-6-pro,V24,5,5
+Frozen rule,hard,mimo-v2-6-pro,V25,5,0
+Frozen rule,hard,mimo-v2-6-pro,V26,5,4
+Frozen rule,hard,mimo-v2-6-pro,V27,5,0
+Frozen rule,hard,mimo-v2-6-pro,V28,5,0
+Frozen rule,hard,mimo-v2-6-pro,V29,5,0
+Frozen rule,hard,mimo-v2-6-pro,V30,5,3
+Frozen rule,hard,muse-spark-open,V21,5,4
+Frozen rule,hard,muse-spark-open,V22,5,0
+Frozen rule,hard,muse-spark-open,V23,5,4
+Frozen rule,hard,muse-spark-open,V24,5,4
+Frozen rule,hard,muse-spark-open,V25,5,1
+Frozen rule,hard,muse-spark-open,V26,5,5
+Frozen rule,hard,muse-spark-open,V27,5,0
+Frozen rule,hard,muse-spark-open,V28,5,0
+Frozen rule,hard,muse-spark-open,V29,5,2
+Frozen rule,hard,muse-spark-open,V30,5,0
+Frozen rule,test,gemini-4-argon,V01,5,5
+Frozen rule,test,gemini-4-argon,V02,5,5
+Frozen rule,test,gemini-4-argon,V03,5,5
+Frozen rule,test,gemini-4-argon,V04,5,5
+Frozen rule,test,gemini-4-argon,V05,5,5
+Frozen rule,test,gemini-4-argon,V06,5,5
+Frozen rule,test,gemini-4-argon,V07,5,5
+Frozen rule,test,gemini-4-argon,V08,5,5
+Frozen rule,test,gemini-4-argon,V09,5,5
+Frozen rule,test,gemini-4-argon,V12,5,5
+Frozen rule,test,gemini-4-argon,V13,5,5
+Frozen rule,test,gemini-4-argon,V14,5,0
+Frozen rule,test,gemini-4-argon,V15,5,0
+Frozen rule,test,gemini-4-argon,V16,5,0
+Frozen rule,test,gemini-4-argon,V17,5,5
+Frozen rule,test,gemini-4-argon,V18,5,5
+Frozen rule,test,gemini-4-argon,V19,5,5
+Frozen rule,test,gemini-4-argon,V20,5,0
+Frozen rule,test,gemini-4-carbon,V01,5,5
+Frozen rule,test,gemini-4-carbon,V02,5,5
+Frozen rule,test,gemini-4-carbon,V03,5,5
+Frozen rule,test,gemini-4-carbon,V04,5,5
+Frozen rule,test,gemini-4-carbon,V05,5,5
+Frozen rule,test,gemini-4-carbon,V06,5,5
+Frozen rule,test,gemini-4-carbon,V07,5,5
+Frozen rule,test,gemini-4-carbon,V08,5,5
+Frozen rule,test,gemini-4-carbon,V09,5,5
+Frozen rule,test,gemini-4-carbon,V12,5,5
+Frozen rule,test,gemini-4-carbon,V13,5,5
+Frozen rule,test,gemini-4-carbon,V14,5,0
+Frozen rule,test,gemini-4-carbon,V15,5,0
+Frozen rule,test,gemini-4-carbon,V16,5,2
+Frozen rule,test,gemini-4-carbon,V17,5,5
+Frozen rule,test,gemini-4-carbon,V18,5,5
+Frozen rule,test,gemini-4-carbon,V19,5,5
+Frozen rule,test,gemini-4-carbon,V20,5,0
+Frozen rule,test,inkling,V01,5,4
+Frozen rule,test,inkling,V02,5,1
+Frozen rule,test,inkling,V03,5,0
+Frozen rule,test,inkling,V04,5,0
+Frozen rule,test,inkling,V05,5,5
+Frozen rule,test,inkling,V06,5,2
+Frozen rule,test,inkling,V07,5,5
+Frozen rule,test,inkling,V08,5,5
+Frozen rule,test,inkling,V09,5,4
+Frozen rule,test,inkling,V12,5,5
+Frozen rule,test,inkling,V13,5,2
+Frozen rule,test,inkling,V14,5,0
+Frozen rule,test,inkling,V15,5,0
+Frozen rule,test,inkling,V16,5,3
+Frozen rule,test,inkling,V17,5,5
+Frozen rule,test,inkling,V18,5,4
+Frozen rule,test,inkling,V19,5,5
+Frozen rule,test,inkling,V20,5,0
+Frozen rule,test,mimo-v2-6-pro,V01,5,5
+Frozen rule,test,mimo-v2-6-pro,V02,5,0
+Frozen rule,test,mimo-v2-6-pro,V03,5,3
+Frozen rule,test,mimo-v2-6-pro,V04,5,4
+Frozen rule,test,mimo-v2-6-pro,V05,5,4
+Frozen rule,test,mimo-v2-6-pro,V06,5,3
+Frozen rule,test,mimo-v2-6-pro,V07,5,4
+Frozen rule,test,mimo-v2-6-pro,V08,5,4
+Frozen rule,test,mimo-v2-6-pro,V09,5,0
+Frozen rule,test,mimo-v2-6-pro,V12,5,5
+Frozen rule,test,mimo-v2-6-pro,V13,5,4
+Frozen rule,test,mimo-v2-6-pro,V14,5,1
+Frozen rule,test,mimo-v2-6-pro,V15,5,0
+Frozen rule,test,mimo-v2-6-pro,V16,5,0
+Frozen rule,test,mimo-v2-6-pro,V17,5,5
+Frozen rule,test,mimo-v2-6-pro,V18,5,5
+Frozen rule,test,mimo-v2-6-pro,V19,5,5
+Frozen rule,test,mimo-v2-6-pro,V20,5,0
+Frozen rule,test,muse-spark-open,V01,5,4
+Frozen rule,test,muse-spark-open,V02,5,0
+Frozen rule,test,muse-spark-open,V03,5,5
+Frozen rule,test,muse-spark-open,V04,5,0
+Frozen rule,test,muse-spark-open,V05,5,2
+Frozen rule,test,muse-spark-open,V06,5,5
+Frozen rule,test,muse-spark-open,V07,5,4
+Frozen rule,test,muse-spark-open,V08,5,2
+Frozen rule,test,muse-spark-open,V09,5,5
+Frozen rule,test,muse-spark-open,V12,5,5
+Frozen rule,test,muse-spark-open,V13,5,5
+Frozen rule,test,muse-spark-open,V14,5,0
+Frozen rule,test,muse-spark-open,V15,5,4
+Frozen rule,test,muse-spark-open,V16,5,2
+Frozen rule,test,muse-spark-open,V17,5,5
+Frozen rule,test,muse-spark-open,V18,5,2
+Frozen rule,test,muse-spark-open,V19,5,5
+Frozen rule,test,muse-spark-open,V20,5,0

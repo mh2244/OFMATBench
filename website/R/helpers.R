@@ -98,6 +98,13 @@ col_pen <- "#2346A0"
 col_v10 <- "#8A989D"
 split_colours <- c("v1.0 test" = col_v10, "v1.1 hard" = col_pen)
 
+# Ordinal shades for the three medication scoring rules (frozen = darkest).
+rule_colours <- c(
+  "Frozen rule" = "#0F4A96",
+  "A: dose removed" = "#257DE0",
+  "B: dose and form removed" = "#84B9F3"
+)
+
 # Ordinal ramp for "runs correct out of 5" (0 = lightest, 5 = darkest).
 runs_ramp <- c(
   "#84B9F3", "#519CED", "#257DE0", "#1B64BE", "#0F4A96", "#0E3D7E"
@@ -113,6 +120,11 @@ fmt_ci <- function(est, lo, hi, digits = 1) {
     fmt_pct(est, digits), " [", fmt_pct(lo, digits), ", ",
     fmt_pct(hi, digits), "]"
   )
+}
+
+# "85 to 93%": the range of a set of shares, as whole percentages.
+fmt_range <- function(x) {
+  paste0(fmt_pct(min(x), 0), " to ", fmt_pct(max(x), 0), "%")
 }
 
 fmt_int <- function(x) {
@@ -153,8 +165,8 @@ read_by_suite <- function(split) {
     show_col_types = FALSE
   ) |>
     rename(
-      pass1 = `pass@1`, pass1_lo = `pass@1_lo`, pass1_hi = `pass@1_hi`,
-      passhat5 = `pass^5`, passat5 = `pass@5`
+      pass1 = "pass@1", pass1_lo = "pass@1_lo", pass1_hi = "pass@1_hi",
+      passhat5 = "pass^5", passat5 = "pass@5"
     ) |>
     fix_degenerate_ci("pass1", "pass1_lo", "pass1_hi", "cases") |>
     mutate(split = split)
@@ -165,7 +177,7 @@ read_paired <- function(split) {
     file.path(summary_dir(split), "paired.csv"),
     show_col_types = FALSE
   ) |>
-    rename(diff = `diff_pass@1`) |>
+    rename(diff = "diff_pass@1") |>
     mutate(split = split)
 }
 
@@ -194,10 +206,35 @@ read_field_by_field <- function(split) {
 # One row per document response filed to the wrong patient.
 read_wrong_patient <- function(split) {
   read_csv(
-    file.path(summary_dir(split), "critical_errors.csv"),
+    file.path(summary_dir(split), "wrong_patient_filings.csv"),
     show_col_types = FALSE
   ) |>
     mutate(split = split)
+}
+
+# Simple-rule baselines (harness/baselines.py; added after the results).
+read_baselines <- function() {
+  read_csv(
+    file.path(results_dir, "baselines", "baselines.csv"),
+    show_col_types = FALSE
+  )
+}
+
+# Dose-insensitive medication rescoring (harness/medication_posthoc.py;
+# added after the results).
+read_medication_posthoc <- function() {
+  read_csv(
+    file.path(results_dir, "posthoc_medication", "by_model.csv"),
+    show_col_types = FALSE
+  ) |>
+    rename(pass1 = "pass@1")
+}
+
+read_medication_errors <- function() {
+  read_csv(
+    file.path(results_dir, "posthoc_medication", "medication_errors.csv"),
+    show_col_types = FALSE
+  )
 }
 
 read_scores <- function() {
@@ -210,8 +247,10 @@ site_table <- function(df, align = NULL, ...) {
   if (is.null(align)) {
     align <- c("l", rep("r", ncol(df) - 1))
   }
-  kable(df, format = "html", align = align, escape = FALSE,
-        table.attr = 'class="ofm-table"', ...)
+  kable(df,
+    format = "html", align = align, escape = FALSE,
+    table.attr = 'class="ofm-table"', ...
+  )
 }
 
 #### Plot theme ####

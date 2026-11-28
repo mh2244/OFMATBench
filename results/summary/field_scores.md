@@ -30,9 +30,9 @@ Field-level accuracy = share of fields correct per response (unparseable = 0 on 
 | muse-spark-open | forms | 18 | 90 | 97.9 [96.4, 99.1] | 0.0 |
 | muse-spark-open | scheduling | 18 | 90 | 97.8 [93.3, 100.0] | 0.0 |
 
-## Critical errors (documents filed to the wrong patient)
+## Wrong-patient filings (documents filed to the wrong patient)
 
-| Model | Documents responses | Critical errors | Rate (%) |
+| Model | Documents responses | Wrong-patient filings | Rate (%) |
 |---|---|---|---|
 | gemini-4-argon | 90 | 0 | 0.0 |
 | gemini-4-carbon | 90 | 0 | 0.0 |
@@ -40,4 +40,4 @@ Field-level accuracy = share of fields correct per response (unparseable = 0 on 
 | mimo-v2-6-pro | 90 | 0 | 0.0 |
 | muse-spark-open | 90 | 0 | 0.0 |
 
-Per-field accuracy: field_accuracy_by_field.csv. Critical error cases: critical_errors.csv.
+Per-field accuracy: field_accuracy_by_field.csv. Wrong-patient filings: wrong_patient_filings.csv.

@@ -7,6 +7,7 @@ Steps: grayscale, small rotation (skew), downsample to fax resolution and back, 
 1-bit threshold with speckle noise, a few faint horizontal streaks, and a fax header line.
 Deterministic for a given seed, so a rebuild produces the same image.
 """
+
 import argparse
 import random
 
@@ -28,6 +29,7 @@ def flatten(im):
     bg = im.resize((max(1, im.width // 16), max(1, im.height // 16))).filter(ImageFilter.GaussianBlur(6))
     bg = bg.resize(im.size, Image.BILINEAR)
     import numpy as np
+
     arr = np.asarray(im, dtype=np.float32) / np.maximum(np.asarray(bg, dtype=np.float32), 1.0) * 255.0
     out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
     return ImageOps.autocontrast(out, cutoff=1)

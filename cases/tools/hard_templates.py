@@ -7,6 +7,7 @@ hard_templates.py - two simple blank forms used by the hard set, and typed fille
 Both organizations are fictional. make_blank() writes the empty form (for handwriting); fill() writes a
 typed placeholder at the same positions, used until a handwritten photo replaces it.
 """
+
 import os
 import textwrap
 
@@ -19,22 +20,39 @@ W, H = letter
 # field name -> (label, x, y, line length). Values are written just above the line at (x + label width, y).
 LAYOUTS = {
     "fax_cover": {
-        "header": ["ST. BRIGID HOSPITAL", "Diagnostic Imaging  |  1 Brigid Way, Hamilton ON  |  Fax 905-555-0300",
-                   "FAX COVER SHEET"],
-        "fields": [("date", "Date:", 60, 640, 200), ("pages", "Pages:", 330, 640, 170),
-                   ("to", "To:", 60, 600, 440), ("to_clinic", "Clinic:", 60, 565, 440),
-                   ("to_fax", "Fax:", 60, 530, 200), ("from", "From:", 60, 495, 440),
-                   ("from_fax", "Fax:", 60, 460, 200), ("re", "Re:", 60, 425, 440)],
+        "header": [
+            "ST. BRIGID HOSPITAL",
+            "Diagnostic Imaging  |  1 Brigid Way, Hamilton ON  |  Fax 905-555-0300",
+            "FAX COVER SHEET",
+        ],
+        "fields": [
+            ("date", "Date:", 60, 640, 200),
+            ("pages", "Pages:", 330, 640, 170),
+            ("to", "To:", 60, 600, 440),
+            ("to_clinic", "Clinic:", 60, 565, 440),
+            ("to_fax", "Fax:", 60, 530, 200),
+            ("from", "From:", 60, 495, 440),
+            ("from_fax", "Fax:", 60, 460, 200),
+            ("re", "Re:", 60, 425, 440),
+        ],
         "box": ("message", "Message:", 60, 390, 300, 6),
         "footer": "CONFIDENTIAL: intended only for the named recipient. If received in error, notify the sender "
-                  "and destroy all copies.",
+        "and destroy all copies.",
     },
     "consult_note": {
-        "header": ["LAKESHORE GERIATRIC CLINIC", "450 Lakeshore Rd, Burlington ON  |  Tel 905-555-0410  |  Fax 905-555-0411",
-                   "CONSULTATION NOTE"],
-        "fields": [("date", "Date:", 60, 640, 200), ("to", "To:", 60, 605, 440),
-                   ("patient", "Patient:", 60, 570, 440), ("dob", "Date of birth:", 60, 535, 200),
-                   ("health_card", "Health card:", 300, 535, 200), ("reason", "Reason:", 60, 500, 440)],
+        "header": [
+            "LAKESHORE GERIATRIC CLINIC",
+            "450 Lakeshore Rd, Burlington ON  |  Tel 905-555-0410  |  Fax 905-555-0411",
+            "CONSULTATION NOTE",
+        ],
+        "fields": [
+            ("date", "Date:", 60, 640, 200),
+            ("to", "To:", 60, 605, 440),
+            ("patient", "Patient:", 60, 570, 440),
+            ("dob", "Date of birth:", 60, 535, 200),
+            ("health_card", "Health card:", 300, 535, 200),
+            ("reason", "Reason:", 60, 500, 440),
+        ],
         "box": ("note", "Assessment / plan:", 60, 465, 330, 11),
         "signature": ("signature", "Signature:", 60, 110, 250),
         "footer": "",
