@@ -158,7 +158,9 @@ resolving Git issues and merge conflicts, publishing the website to GitHub Pages
 and pull-request descriptions.
 
 **Explanations and writing.** Explaining the benchmarks and papers we compared against and the methods we then
-chose between (pass@k and pass^k, cluster-bootstrap intervals, the BetterBench checklist); checking that
-figures, tables and saved results agree; outlining website sections and drafting or editing some website
-paragraphs; and drafting this README, the planning notes and this statement. We reviewed and edited the drafted
-prose; the choice of tasks, the scenarios, the answer keys and the interpretation of the results are ours.
+chose between (pass@k and pass^k, cluster-bootstrap intervals, the BetterBench checklist); checking that figures,
+tables and saved results agree; and drafting this README, the planning notes and this statement. On the website,
+we wrote the introduction on the Overview page, which Claude edited lightly. Claude Opus 5.5 drafted the argument
+at the top of the Related work page and the Discussion page from our notes, and we reviewed them. We reviewed and
+edited all drafted prose; the choice of tasks, the scenarios, the answer keys and the interpretation of the
+results are ours.

@@ -6,13 +6,27 @@ subtitle: "What came before OFMATBench, and how each piece shaped it."
 <!-- TODO(team): read every point, rewrite in your own words, and add works you
 find. Each entry says what the work is and what it means for OFMATBench. -->
 
-OFMATBench sits where three lines of work meet: studies of how much
-administrative work family doctors carry, benchmarks for medical AI, and
-benchmarks for reading documents and listening to speech. The argument in one
-sentence: clinics are starting to hand front-desk work to AI tools, but the
-existing medical benchmarks mostly test what a model knows, not whether it can
-carry out routine clinic tasks on messy audio and paper by following the
-clinic's own rules.
+Most existing healthcare AI benchmarks test clinical knowledge or clinical
+decisions, such as answering licensing exam questions [@jin2021medqa],
+responding to health conversations [@arora2025healthbench], or completing
+physician workflows [@liu2026physicianbench]. The benchmarks that test work
+inside a health system are based in the United States: PhysicianBench and
+MedAgentBench use Stanford patient records [@liu2026physicianbench;
+@jiang2025medagentbench], and HealthAdminBench uses United States insurer
+portals and Medi-Cal policy [@bedi2026healthadminbench]. None of them test
+provincial rules such as OHIP billing or PHIPA. HealthAdminBench describes
+itself as the first benchmark for AI agents doing healthcare administration,
+and the administration category in MedHELM is text only, yet it is where models
+scored lowest [@bedi2025medhelm]. This work is also far from saturated: the
+best agent on HealthAdminBench completed 36.3% of its tasks.
+
+We borrowed three design choices from these benchmarks. First, grading is
+deterministic and a case passes only if every field is correct, as in
+HealthAdminBench; this differs from HealthBench, where a model grades each
+response against a physician-written rubric. Second, cases were drafted with AI
+and then reviewed by people, as in PhysicianBench and HealthBench. Third, every
+case is run several times and we report pass^k, the share of cases a model gets
+right on every run, following PhysicianBench.
 
 ## Why front-desk work matters
 
@@ -52,38 +66,27 @@ clinic's own rules.
 - **HealthBench** [@arora2025healthbench]
   - Open-ended health conversations scored against physician-written rubrics,
     with a model doing the scoring.
-  - We chose fixed answer keys and exact-match grading instead, so the score
-    does not depend on another model's judgement.
 - **MedHELM** [@bedi2025medhelm]
   - A broad set of medical tasks, including an administration and workflow
     category, where models scored lowest.
-  - This is direct motivation: administrative work is where models struggle,
-    yet it was tested mostly on text. OFMATBench adds audio, scanned and
-    handwritten forms, and Ontario-specific rules.
+  - OFMATBench adds audio, scanned and handwritten inputs to this kind of task.
   - Code: [stanford-crfm/helm](https://github.com/stanford-crfm/helm).
 - **HealthAdminBench** [@bedi2026healthadminbench]
   - The closest benchmark to ours: 135 administrative tasks (prior
     authorization, appeals and denials, equipment orders) for agents working in
-    simulated health record, insurer and fax websites. The best agent finished
-    36.3% of tasks.
-  - Like OFMATBench, a task counts only if every part is right. It differs in
-    setting and inputs: United States insurer workflows through a browser,
-    where OFMATBench covers an Ontario front desk in single calls, with
-    voicemails and handwritten forms as inputs.
+    simulated health record, insurer and fax websites. We compare it with
+    OFMATBench in the [Discussion](discussion.qmd).
 - **MedAgentBench** [@jiang2025medagentbench]
   - Tests AI agents that act inside a simulated health record system using
     tools.
   - Complementary to OFMATBench: we test single calls with no tools, which
     isolates whether the model reads the input and applies the rule correctly.
-
 - **PhysicianBench** [@liu2026physicianbench]
   - 100 long physician tasks built from real specialist consultations and
     run in a health record system; every task was reviewed by physicians.
     The best model completed 46% of tasks, and 28% in all three runs.
-  - It tests clinical work rather than front-desk work, but shares our focus on
-    repeated runs: it reports pass^k, as we do with five runs per case. Its
-    physician review is something OFMATBench does not have (see the
-    [bench card](benchcard.qmd)).
+  - It tests clinical work rather than front-desk work. Its physician review is
+    something OFMATBench does not have (see the [Discussion](discussion.qmd)).
 
 ## Reading documents and listening to speech
 

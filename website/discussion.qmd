@@ -1,0 +1,37 @@
+---
+title: "Discussion"
+subtitle: "What the results mean next to other healthcare benchmarks, and what we could not do."
+---
+
+## Why our results are close to the ceiling
+
+Four of the five suites are close to the ceiling (see [Results](results.qmd)).
+The suites that gave the model text only were close to
+the ceiling: scheduling (90% to 100%) and lab requisition forms (79% to 94% on
+v1.0, and 98% to 100% on the hard split). Documents, which models received as
+images, were also near the ceiling (94% to 100%). Voicemail was the exception,
+especially on the hard split (16% to 60%), where callers had accents and the
+audio was noisier. Current models appear well
+equipped for routine front-desk tasks when the input is clean text or a printed
+page, and less so when they have to listen.
+
+## How OFMATBench differs from other healthcare benchmarks
+
+Compared to HealthAdminBench [@bedi2026healthadminbench] and PhysicianBench
+[@liu2026physicianbench], our cases are fairly simple. PhysicianBench tasks
+require an average of 27 tool calls in a simulated health record, and
+HealthAdminBench agents work across simulated health record, insurer and fax
+websites. Our cases are single calls with the rules given in the prompt. We
+built fictional patient profiles and rendered documents and handwritten forms
+as images, but we did not build sandboxed versions of the software an Ontario
+clinic uses.
+
+## Limitations and next steps
+
+We did not include multi-step tasks because of cost and time. Ambiguous cases
+would be difficult to write and grade without input and review from
+clinicians, so we kept every case to one answer that a careful reviewer would
+agree on. A next version would bring in family physicians and clinic staff to
+review the cases and to describe ambiguous situations they have handled, which
+could be turned into plausible scenarios. Other limitations are listed in the
+[bench card](benchcard.qmd).

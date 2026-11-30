@@ -18,6 +18,8 @@ website:
         href: benchmark.qmd
       - text: "Results"
         href: results.qmd
+      - text: "Discussion"
+        href: discussion.qmd
       - text: "Related work"
         href: related.qmd
       - text: "Bench card"
