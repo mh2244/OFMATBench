@@ -126,6 +126,19 @@ checked with `styler::style_dir("website")` and `lintr`.
 
 ## Use of AI
 
-Case drafts, build scripts and documentation were produced with help from Claude (Anthropic). Every case was
-then edited and reviewed by a team member (see the `author` and `reviewer` columns). Results for Claude
-models should be read with this in mind.
+We used one AI model, **Claude Opus 5.5** (Anthropic; API identifier `claude-opus-5-5`), between November 23
+and November 30, 2026. It was used through a coding agent (Claude Code, in the Claude app), which read and
+changed files in this repository and made commits; those commits carry a `Co-Authored-By: Claude Opus 5.5` line.
+It was used for:
+
+- **Case drafts.** First drafts of the cases, written from scenarios planned by Maggie Huang and Jingxuan
+  (Amelia) Feng. Every case was then edited by one team member and reviewed by another (`author` and
+  `reviewer` columns in `cases/case_manifest.csv`).
+- **Code.** The case build and release scripts (`cases/tools/`) and the evaluation harness (`harness/`: run,
+  grade, summarize, self-test).
+- **Documentation.** Planning notes, model-choice notes (`harness/MODELS.md`) and README sections.
+- **Publishing (Nov 30).** The GitHub Pages workflow, and edits to the website recording authorship, the
+  review process and the contact.
+
+Claude was not one of the evaluated models and was not used to grade model responses; grading is the
+deterministic code in `harness/grade.py`.
