@@ -21,8 +21,8 @@ Record each decision with a date so the group can see what is settled.
 
 ## To decide
 
-- [ ] Benchmark name (repo says OFMATBench, paper says CAMBench)
-- [ ] Paper vs. website
+- [ ] Benchmark name (repo and website say OFMATBench; the dropped paper draft said CAMBench)
+- [x] Paper vs. website: website only (see Nov 30)
 - [x] Which models: 5 via OpenRouter (see `harness/MODELS.md`); 5 runs per case (see Nov 25)
 - [x] Tests per suite: 20 (see Nov 24)
 - [x] Transcribe-then-reason condition: dropped (see Nov 24)
@@ -124,3 +124,10 @@ costs below are from `results/scores.csv`; times are Toronto time.
   change; hard-split voicemail scores rise for every model. After seeing the rescoring, the team decided that
   dosage forms name the same medication ("Ventolin inhaler" = "Ventolin"), so rule B is the dose-insensitive
   score reported on the website; rule A stays in the output files. The frozen rule is still primary.
+
+## Website only (Nov 30, 2026)
+
+- **The write-up is the website** (`website/`); the paper was dropped. Notes that said "record in the paper"
+  now say "on the website".
+- **Repository made public** and the site published with GitHub Pages at https://mh2244.github.io/OFMATBench/.
+  `.github/workflows/website.yml` rebuilds it on every push to `main` that changes `website/` or `results/`.

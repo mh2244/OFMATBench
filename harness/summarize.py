@@ -1,7 +1,7 @@
 """
 summarize.py - scores with uncertainty, from results/scores.csv.
 
-    python harness/summarize.py                 # test split (what goes in the paper)
+    python harness/summarize.py                 # test split (what goes on the website)
     python harness/summarize.py --split dev     # pilot / debugging
     python harness/summarize.py --split hard    # v1.1 hard split, reported separately
 

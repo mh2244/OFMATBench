@@ -2,7 +2,7 @@
 field_scores.py - secondary metrics, computed from the saved responses. Does not change grade.py
 or the primary metric (a case is correct only if every field matches).
 
-    python harness/field_scores.py                 # test split (what goes in the paper)
+    python harness/field_scores.py                 # test split (what goes on the website)
     python harness/field_scores.py --split dev     # pilot / debugging
     python harness/field_scores.py --split hard    # v1.1 hard split, reported separately
 
