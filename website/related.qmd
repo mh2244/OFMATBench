@@ -69,7 +69,7 @@ right on every run, following PhysicianBench.
 - **MedHELM** [@bedi2025medhelm]
   - A broad set of medical tasks, including an administration and workflow
     category, where models scored lowest.
-  - OFMATBench adds audio, scanned and handwritten inputs to this kind of task.
+  - OFMATBench adds audio, scanned and handwritten inputs to these tasks.
   - Code: [stanford-crfm/helm](https://github.com/stanford-crfm/helm).
 - **HealthAdminBench** [@bedi2026healthadminbench]
   - The closest benchmark to ours: 135 administrative tasks (prior
