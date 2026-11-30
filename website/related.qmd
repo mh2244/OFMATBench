@@ -61,11 +61,29 @@ clinic's own rules.
     yet it was tested mostly on text. OFMATBench adds audio, scanned and
     handwritten forms, and Ontario-specific rules.
   - Code: [stanford-crfm/helm](https://github.com/stanford-crfm/helm).
+- **HealthAdminBench** [@bedi2026healthadminbench]
+  - The closest benchmark to ours: 135 administrative tasks (prior
+    authorization, appeals and denials, equipment orders) for agents working in
+    simulated health record, insurer and fax websites. The best agent finished
+    36.3% of tasks.
+  - Like OFMATBench, a task counts only if every part is right. It differs in
+    setting and inputs: United States insurer workflows through a browser,
+    where OFMATBench covers an Ontario front desk in single calls, with
+    voicemails and handwritten forms as inputs.
 - **MedAgentBench** [@jiang2025medagentbench]
   - Tests AI agents that act inside a simulated health record system using
     tools.
   - Complementary to OFMATBench: we test single calls with no tools, which
     isolates whether the model reads the input and applies the rule correctly.
+
+- **PhysicianBench** [@liu2026physicianbench]
+  - 100 long physician tasks built from real specialist consultations and
+    run in a health record system; every task was reviewed by physicians.
+    The best model completed 46% of tasks, and 28% in all three runs.
+  - It tests clinical work rather than front-desk work, but shares our focus on
+    repeated runs: it reports pass^k, as we do with five runs per case. Its
+    physician review is something OFMATBench does not have (see the
+    [bench card](benchcard.qmd)).
 
 ## Reading documents and listening to speech
 
@@ -112,6 +130,17 @@ clinic's own rules.
     runs per case, intervals for every score and paired model comparisons, in a
     specific work setting rather than general tasks.
   - Dashboard: [gardenbench.ai](https://gardenbench.ai).
+- **Lessons from the trenches** [@biderman2024lessons]
+  - Shows that small details, such as prompt wording or how an answer is pulled
+    from the response, can change scores and even rankings, and asks
+    benchmark authors to release prompts, code and model outputs.
+  - We release all three: the prompt for each suite, the harness and grader,
+    and every saved response, from which all result tables can be rebuilt.
+- **Emerging trends in AI agent evaluation** [@chen2026emerging]
+  - A survey of how evaluation is changing, recommending repeated runs, a
+    measure of consistency alongside accuracy, and care about contamination.
+  - We follow these points with five runs per case, pass^k, and a canary
+    string in the released files.
 - **Error bars for evaluations** [@miller2024errorbars]
   - Argues that benchmark scores need confidence intervals, clustered when
     questions are related.

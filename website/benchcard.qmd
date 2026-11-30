@@ -193,6 +193,11 @@ Similar benchmarks
   audio and image inputs.
 - **MedAgentBench** [@jiang2025medagentbench] tests agents acting in a simulated
   health record system; OFMATBench uses single calls with no tools.
+- **HealthAdminBench** [@bedi2026healthadminbench] tests agents on United
+  States insurer paperwork through simulated websites; OFMATBench covers an
+  Ontario front desk with audio and handwritten inputs, one call per case.
+- **PhysicianBench** [@liu2026physicianbench] tests physician tasks reviewed by
+  physicians in a health record system; OFMATBench tests administrative tasks.
 - **DocVQA** [@mathew2021docvqa] asks questions about document images;
   OFMATBench asks the model to act on them.
 - **GardenBench** [@cumminsmburu2026gardenbench] runs short daily tests of general model
