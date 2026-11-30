@@ -126,19 +126,39 @@ checked with `styler::style_dir("website")` and `lintr`.
 
 ## Use of AI
 
-We used one AI model, **Claude Opus 5.5** (Anthropic; API identifier `claude-opus-5-5`), between November 23
-and November 30, 2026. It was used through a coding agent (Claude Code, in the Claude app), which read and
-changed files in this repository and made commits; those commits carry a `Co-Authored-By: Claude Opus 5.5` line.
-It was used for:
+This covers AI used to build the project. The five models the benchmark evaluates are part of the method and
+are listed in `harness/MODELS.md` and on the website. We used AI throughout November 2026. The following tools
+were used interchangeably for all the purposes listed below, which include drafting cases, coding, debugging,
+repository work, explanations and writing.
 
-- **Case drafts.** First drafts of the cases, written from scenarios planned by Maggie Huang and Jingxuan
-  (Amelia) Feng. Every case was then edited by one team member and reviewed by another (`author` and
-  `reviewer` columns in `cases/case_manifest.csv`).
-- **Code.** The case build and release scripts (`cases/tools/`) and the evaluation harness (`harness/`: run,
-  grade, summarize, self-test).
-- **Documentation.** Planning notes, model-choice notes (`harness/MODELS.md`) and README sections.
-- **Publishing (Nov 30).** The GitHub Pages workflow, and edits to the website recording authorship, the
-  review process and the contact.
+**Tools.**
 
-Claude was not one of the evaluated models and was not used to grade model responses; grading is the
+- Claude Opus 5.5 (`claude-opus-5-5`), through Claude Code (Anthropic's coding agent) and in the Claude app.
+- GPT-6.1 Sol (`gpt-6.1-sol`), used through OpenAI Codex (a coding agent), and GPT-6, used through the ChatGPT
+  web app.
+
+None of these models is among the models evaluated, and none was used to grade model responses; grading is the
 deterministic code in `harness/grade.py`.
+
+**Cases.** Claude Opus 5.5 wrote first drafts of the cases from scenarios the team planned together. Each case
+was then edited by one team member and reviewed by another who was not its author (`author` and `reviewer`
+columns in `cases/case_manifest.csv`). Editing included checking the case against the original idea, varying
+the wording and the order in which callers give details, and adding filler words. The voicemails were recorded
+and the handwritten forms were filled in by people, not generated.
+
+**Code.** These tools wrote first versions of most scripts and later revisions of them: the case build,
+release and fax-degradation tools (`cases/tools/`); the evaluation harness (`harness/`: running models,
+grading, summaries with uncertainty, the self-test and reproduction check, field-level scores, the simple-rule
+baselines and the dose-insensitive medication rescoring); the GitHub Actions workflows (`checks.yml`,
+`website.yml`); and the website's data loading, theme and settings (`website/R/`, `assets/theme.scss`,
+`_quarto.yml`). We reviewed, ran, tested and edited all of the code before it was merged.
+
+**Debugging and repository work.** Retrying the API calls that failed when the OpenRouter budget limit was hit,
+resolving Git issues and merge conflicts, publishing the website to GitHub Pages, and drafting commit messages
+and pull-request descriptions.
+
+**Explanations and writing.** Explaining the benchmarks and papers we compared against and the methods we then
+chose between (pass@k and pass^k, cluster-bootstrap intervals, the BetterBench checklist); checking that
+figures, tables and saved results agree; outlining website sections and drafting or editing some website
+paragraphs; and drafting this README, the planning notes and this statement. We reviewed and edited the drafted
+prose; the choice of tasks, the scenarios, the answer keys and the interpretation of the results are ours.
