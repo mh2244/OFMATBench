@@ -30,7 +30,7 @@ website:
         aria-label: "Source code on GitHub"
   page-footer:
     left: |
-      Maggie H., Amelia, Jingxuan Feng and Coco Liu
+      Maggie Huang, Jingxuan (Amelia) Feng and Coco Liu
     right: |
       [Source on GitHub](https://github.com/mh2244/OFMATBench)
 

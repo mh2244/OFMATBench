@@ -113,7 +113,7 @@ Protection Act [@phipa2004].
 
 ## How the cases were made
 
-- **Ideas and plans.** Maggie and Amelia chose the suites, including the use of
+- **Ideas and plans.** Maggie Huang and Jingxuan (Amelia) Feng chose the suites, including the use of
   voicemails and real forms such as the mental health questionnaires, and
   planned the scenarios for each suite.
 - **Drafting and editing.** Claude Opus 5.5 wrote first drafts of the cases
