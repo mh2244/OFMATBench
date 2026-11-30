@@ -167,8 +167,9 @@ new version.
 [License and contact]{.field-label}
 
 ::: {.field-entry}
-Code under the MIT License. Contact: TODO(team) name and email. Issues on the
-GitHub repository.
+Code under the MIT License. Contact: Maggie Huang
+([maggieh.huang@mail.utoronto.ca](mailto:maggieh.huang@mail.utoronto.ca)).
+Issues on the GitHub repository.
 :::
 :::
 :::
@@ -208,9 +209,11 @@ Limitations
 [Known limitations]{.field-label}
 
 ::: {.field-entry}
-<!-- TODO(team): confirm the domain-expert point. -->
-- Fictional, simulated data written by the team; no clinic staff or physician
-  reviewed the cases.
+- Fictional, simulated data written by the team. The medical content was
+  checked by a team member who worked as a pharmacy assistant in a pharmacy
+  that shared space with a family practice, and who volunteered in the
+  emergency department at SickKids. No physician, nurse or clinic
+  administrator reviewed the cases.
 - A few speakers and a few people's handwriting.
 - 18 test and 10 hard cases per suite, so per-suite intervals are wide.
 - Lab requisition is still near the ceiling on the hard split.
@@ -251,7 +254,7 @@ tibble::tribble(
   "Design", "Capability linked to tasks", "Met", "Benchmark",
   "Design", "Real-world relevance", "Met", "This card",
   "Design", "Use cases and users", "Met", "Overview, this card",
-  "Design", "Domain experts involved", "Not met", "Limitations",
+  "Design", "Domain experts involved", "Partly", "Limitations",
   "Design", "Domain literature used", "Met", "Related work",
   "Design", "How to read scores", "Met", "Overview",
   "Design", "Metric choice explained", "Met", "Benchmark",

@@ -114,7 +114,8 @@ checked with `styler::style_dir("website")` and `lintr`.
 ## Rules
 
 - Never commit API keys. Put them in `.env` (already in `.gitignore`).
-- Keep the repository **private** until the benchmark is finished, to prevent answer leakage.
+- The repository was private while the benchmark was built and was made public on Nov 30, 2026, after all runs.
+  The released suites carry a canary string (`suites/README.md`); do not train on them.
 - Do not upload or paste any benchmark file (roster, cases, prompts, answer keys) into a chatbot app
   (ChatGPT, Gemini, Claude, etc.). Models see cases only through the API, run by the harness, with tools
   and web search off.
