@@ -17,7 +17,7 @@ Record each decision with a date so the group can see what is settled.
 - **Time available:** ten days.
 - **Five suites:** voicemail understanding, document routing, records access authorization, form completion, and appointment scheduling.
 - **Audio priority:** retain voicemail evaluation. Audio/transcript and scan/text inputs are conditions within suites, not separate suites.
-- **Working plan:** see [workflow.md](workflow.md) for the proposed ten-day schedule. Dataset sizes, model counts, and assignments remain proposals.
+- **Working plan:** see [archive/workflow.md](archive/workflow.md) for the proposed ten-day schedule. Dataset sizes, model counts, and assignments remain proposals.
 
 ## To decide
 

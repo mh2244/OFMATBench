@@ -77,7 +77,7 @@ and grading. It is run and reported separately (`python harness/run.py --split h
 | `results/summary/`, `results/summary_hard/` | Scores with uncertainty and secondary metrics for the v1.0 test and v1.1 hard splits |
 | `results/baselines/`, `results/posthoc_medication/` | Analyses added after the results (`harness/POSTHOC.md`) |
 | `website/` | Quarto website that presents the benchmark and results (see `website/README.md`) |
-| `planning/` | Decision log (`decisions.md`) and planning history |
+| `planning/` | Decision log (`decisions.md`), hard-split tracker, and early plans in `archive/` |
 | `.github/workflows/` | Automatic checks on every push: code style, self-test, reproducibility |
 
 ## Rebuilding the benchmark

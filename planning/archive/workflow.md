@@ -1,4 +1,4 @@
-s# OFMATBench Ten Day Delivery Plan Draft
+# OFMATBench Ten Day Delivery Plan Draft
 
 Updated November 20, 2026. The project has ten days. Retain five suites: voicemail understanding, document routing, records access authorization, form completion, and appointment scheduling. Audio is a priority. This plan replaces the previous six-week proposal. Dataset sizes, model counts, and assignments below are proposed defaults, not locked decisions.
 
