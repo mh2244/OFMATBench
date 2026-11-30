@@ -17,6 +17,7 @@ field_acc <- read_field_accuracy("test") |>
   bind_rows(read_field_accuracy("hard"))
 field_by_field <- read_field_by_field("test") |>
   bind_rows(read_field_by_field("hard"))
+scores <- read_scores()
 ```
 
 <!-- TODO(team): rewrite prose in your own words. Every number on this page is
@@ -454,6 +455,42 @@ field_by_field |>
   rename_with(\(x) model_labels[x], any_of(model_order)) |>
   rename(Field = field) |>
   site_table()
+```
+
+## Cost and response time {#cost}
+
+The reported runs cost `r fmt_usd(sum(scores$cost_usd[scores$split %in% c("test", "hard")]))`
+in total. With the `r fmt_int(sum(scores$split == "dev"))`-call pilot used only
+to test the harness, every run of the benchmark cost
+`r fmt_usd(sum(scores$cost_usd))`.
+
+```{r}
+#| label: tbl-cost
+#| tbl-cap: >
+#|   **Cost and response time per model.** Cost is what OpenRouter charged, in
+#|   US dollars. Cost per 1,000 calls makes models with different numbers of
+#|   calls comparable. Response time is the median time from sending a request
+#|   to receiving the full answer, in seconds.
+scores |>
+  filter(split %in% c("test", "hard")) |>
+  group_by(split, model) |>
+  summarise(
+    calls = n(),
+    cost = sum(cost_usd, na.rm = TRUE),
+    latency = median(latency_s, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  mutate(model = factor(model, levels = model_order)) |>
+  arrange(desc(split), model) |>
+  transmute(
+    Split = ifelse(model == model_order[1], split_labels[split], ""),
+    Model = model_labels[as.character(model)],
+    Calls = fmt_int(calls),
+    Cost = fmt_usd(cost),
+    `Cost per 1,000 calls` = fmt_usd(1000 * cost / calls),
+    `Median response time (s)` = formatC(latency, format = "f", digits = 1)
+  ) |>
+  site_table(align = c("l", "l", "r", "r", "r", "r"))
 ```
 
 <!-- TODO(team): add random and simple-rule baselines as reference rows
