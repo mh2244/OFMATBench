@@ -17,12 +17,12 @@ Record each decision with a date so the group can see what is settled.
 - **Time available:** ten days.
 - **Five suites:** voicemail understanding, document routing, records access authorization, form completion, and appointment scheduling.
 - **Audio priority:** retain voicemail evaluation. Audio/transcript and scan/text inputs are conditions within suites, not separate suites.
-- **Working plan:** see [workflow.md](workflow.md) for the proposed ten-day schedule. Dataset sizes, model counts, and assignments remain proposals.
+- **Working plan:** see [archive/workflow.md](archive/workflow.md) for the proposed ten-day schedule. Dataset sizes, model counts, and assignments remain proposals.
 
 ## To decide
 
-- [ ] Benchmark name (repo says OFMATBench, paper says CAMBench)
-- [ ] Paper vs. website
+- [x] Benchmark name: OFMATBench (see Nov 30)
+- [x] Paper vs. website: website only (see Nov 30)
 - [x] Which models: 5 via OpenRouter (see `harness/MODELS.md`); 5 runs per case (see Nov 25)
 - [x] Tests per suite: 20 (see Nov 24)
 - [x] Transcribe-then-reason condition: dropped (see Nov 24)
@@ -124,3 +124,11 @@ costs below are from `results/scores.csv`; times are Toronto time.
   change; hard-split voicemail scores rise for every model. After seeing the rescoring, the team decided that
   dosage forms name the same medication ("Ventolin inhaler" = "Ventolin"), so rule B is the dose-insensitive
   score reported on the website; rule A stays in the output files. The frozen rule is still primary.
+
+## Website only (Nov 30, 2026)
+
+- **Name:** OFMATBench.
+- **The write-up is the website** (`website/`); the paper was dropped. Notes that said "record in the paper"
+  now say "on the website".
+- **Repository made public** and the site published with GitHub Pages at https://mh2244.github.io/OFMATBench/.
+  `.github/workflows/website.yml` rebuilds it on every push to `main` that changes `website/` or `results/`.

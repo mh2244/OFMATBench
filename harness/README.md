@@ -61,7 +61,7 @@ provider reports it), latency, UTC timestamp, the exact request settings, the mo
 the call, and SHA-256 hashes of the prompt and of every input file, plus `benchmark_version` (hash of
 `suites/checksums.sha256`). The base64 images and audio are not stored.
 
-## Settings to record in the paper
+## Settings to record on the website
 
 - Exact model IDs and providers, and the dates of the runs.
 - Temperature: by default none is sent, so each provider's default sampling is used. That is intended. Repeated

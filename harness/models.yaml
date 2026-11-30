@@ -1,4 +1,4 @@
-# Models to evaluate. Record the exact model IDs and settings in the paper.
+# Models to evaluate. Record the exact model IDs and settings on the website.
 #
 # Each model needs:
 #   name       short label used in results/ (letters, digits, - and _ only)

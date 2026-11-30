@@ -77,7 +77,7 @@ and grading. It is run and reported separately (`python harness/run.py --split h
 | `results/summary/`, `results/summary_hard/` | Scores with uncertainty and secondary metrics for the v1.0 test and v1.1 hard splits |
 | `results/baselines/`, `results/posthoc_medication/` | Analyses added after the results (`harness/POSTHOC.md`) |
 | `website/` | Quarto website that presents the benchmark and results (see `website/README.md`) |
-| `planning/` | Decision log (`decisions.md`) and planning history |
+| `planning/` | Decision log (`decisions.md`), hard-split tracker, and early plans in `archive/` |
 | `.github/workflows/` | Automatic checks on every push: code style, self-test, reproducibility |
 
 ## Rebuilding the benchmark
@@ -114,7 +114,8 @@ checked with `styler::style_dir("website")` and `lintr`.
 ## Rules
 
 - Never commit API keys. Put them in `.env` (already in `.gitignore`).
-- Keep the repository **private** until the benchmark is finished, to prevent answer leakage.
+- The repository was private while the benchmark was built and was made public on Nov 30, 2026, after all runs.
+  The released suites carry a canary string (`suites/README.md`); do not train on them.
 - Do not upload or paste any benchmark file (roster, cases, prompts, answer keys) into a chatbot app
   (ChatGPT, Gemini, Claude, etc.). Models see cases only through the API, run by the harness, with tools
   and web search off.
@@ -125,6 +126,41 @@ checked with `styler::style_dir("website")` and `lintr`.
 
 ## Use of AI
 
-Case drafts, build scripts and documentation were produced with help from Claude (Anthropic). Every case was
-then edited and reviewed by a team member (see the `author` and `reviewer` columns). Results for Claude
-models should be read with this in mind.
+This covers AI used to build the project. The five models the benchmark evaluates are part of the method and
+are listed in `harness/MODELS.md` and on the website. We used AI throughout November 2026. The following tools
+were used interchangeably for all the purposes listed below, which include drafting cases, coding, debugging,
+repository work, explanations and writing.
+
+**Tools.**
+
+- Claude Opus 5.5 (`claude-opus-5-5`), through Claude Code (Anthropic's coding agent) and in the Claude app.
+- GPT-6.1 Sol (`gpt-6.1-sol`), used through OpenAI Codex (a coding agent), and GPT-6, used through the ChatGPT
+  web app.
+
+None of these models is among the models evaluated, and none was used to grade model responses; grading is the
+deterministic code in `harness/grade.py`.
+
+**Cases.** Claude Opus 5.5 wrote first drafts of the cases from scenarios the team planned together. Each case
+was then edited by one team member and reviewed by another who was not its author (`author` and `reviewer`
+columns in `cases/case_manifest.csv`). Editing included checking the case against the original idea, varying
+the wording and the order in which callers give details, and adding filler words. The voicemails were recorded
+and the handwritten forms were filled in by people, not generated.
+
+**Code.** These tools wrote first versions of most scripts and later revisions of them: the case build,
+release and fax-degradation tools (`cases/tools/`); the evaluation harness (`harness/`: running models,
+grading, summaries with uncertainty, the self-test and reproduction check, field-level scores, the simple-rule
+baselines and the dose-insensitive medication rescoring); the GitHub Actions workflows (`checks.yml`,
+`website.yml`); and the website's data loading, theme and settings (`website/R/`, `assets/theme.scss`,
+`_quarto.yml`). We reviewed, ran, tested and edited all of the code before it was merged.
+
+**Debugging and repository work.** Retrying the API calls that failed when the OpenRouter budget limit was hit,
+resolving Git issues and merge conflicts, publishing the website to GitHub Pages, and drafting commit messages
+and pull-request descriptions.
+
+**Explanations and writing.** Explaining the benchmarks and papers we compared against and the methods we then
+chose between (pass@k and pass^k, cluster-bootstrap intervals, the BetterBench checklist); checking that figures,
+tables and saved results agree; and drafting this README, the planning notes and this statement. On the website,
+we wrote the introduction on the Overview page, which Claude edited lightly. Claude Opus 5.5 drafted the argument
+at the top of the Related work page and the Discussion page from our notes, and we reviewed them. We reviewed and
+edited all drafted prose; the choice of tasks, the scenarios, the answer keys and the interpretation of the
+results are ours.

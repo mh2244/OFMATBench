@@ -113,19 +113,33 @@ Protection Act [@phipa2004].
 
 ## How the cases were made
 
-<!-- TODO(team): add who wrote which suite, and the review process in your words. -->
-
-- **v1.0 (100 cases).** Two team members wrote 50 cases each and reviewed the
-  other's. A case was released only after a reviewer other than its author marked
-  it final. Two cases per suite were set aside as dev cases for testing the
-  harness; the remaining 90 are the test split.
+- **Ideas and plans.** The team (Maggie Huang, Jingxuan (Amelia) Feng and
+  Coco Liu) chose the suites, including the use of
+  voicemails and real forms such as the mental health questionnaires, and
+  planned the scenarios for each suite together.
+- **Drafting and editing.** Claude Opus 5.5 wrote first drafts of the cases
+  from these plans. Maggie edited the odd-numbered cases in every suite and
+  Amelia the even-numbered ones. Each checked that the case matched the
+  original idea and made the cases sound more human and more varied: in the
+  first drafts, callers gave their details in the same order with the same
+  sentence structure, so we changed the order and wording and added filler
+  words.
+- **Review.** Maggie and Amelia then reviewed each other's cases, reading the
+  prompt, the scenario and the answer key. A case was released only after a
+  reviewer other than its author marked it final. Maggie checked the medical
+  content (see the limitations in the [bench card](benchcard.qmd)).
+- **v1.0 (100 cases).** Two cases per suite were set aside as dev cases for
+  testing the harness; the remaining 90 are the test split.
 - **v1.1 hard split (50 cases).** After the v1.0 results showed four suites near
   the ceiling, we wrote ten harder cases per suite. Difficulty comes from named
   types chosen in advance: date arithmetic, superseded documents, multi-page
   faxes, multi-constraint booking, and, for voicemail, accented speech,
   phone-line audio, background noise at set signal-to-noise ratios,
   self-corrections and a cut-off phone number. Cases were not selected or dropped by
-  whether models failed them.
+  whether models failed them. Coco wrote the hard voicemail cases and Maggie
+  reviewed them. Maggie wrote cases 21 to 25 in the other four suites, reviewed
+  by Coco, and Amelia wrote cases 26 to 30, reviewed by Maggie. Reviewers of
+  cases 21 to 25 answered each case before looking at its key.
 - **Voices and handwriting.** Voicemails were recorded by team members and
   family members, with their consent. Handwritten forms were filled in by hand
   and photographed (rotated upright, at most 2,000 px, metadata removed).

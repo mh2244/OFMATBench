@@ -18,6 +18,8 @@ website:
         href: benchmark.qmd
       - text: "Results"
         href: results.qmd
+      - text: "Discussion"
+        href: discussion.qmd
       - text: "Related work"
         href: related.qmd
       - text: "Bench card"
@@ -30,7 +32,7 @@ website:
         aria-label: "Source code on GitHub"
   page-footer:
     left: |
-      Maggie H., Amelia, Jingxuan Feng and Coco Liu
+      Maggie Huang, Jingxuan (Amelia) Feng and Coco Liu
     right: |
       [Source on GitHub](https://github.com/mh2244/OFMATBench)
 
