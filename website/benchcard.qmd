@@ -269,9 +269,9 @@ tibble::tribble(
   "Design", "Input sensitivity", "Partly", "Results (hard voicemail)",
   "Design", "Validated automatic grading", "Met", "Benchmark",
   "Design", "Differences from related benchmarks", "Met", "This card",
-  "Implementation", "Evaluation code available", "Partly", "Private repository",
+  "Implementation", "Evaluation code available", "Met", "Public repository",
   "Implementation", "Script to replicate results", "Met", "Repository README",
-  "Implementation", "Evaluation data available", "Partly", "Private repository",
+  "Implementation", "Evaluation data available", "Met", "Public repository",
   "Implementation", "API models supported", "Met", "Benchmark",
   "Implementation", "Canary string", "Met", "Released suites",
   "Implementation", "Sensitive content stated", "Met", "This card",
@@ -282,8 +282,8 @@ tibble::tribble(
   "Documentation", "Normative assumptions", "Partly", "This card",
   "Documentation", "Limitations", "Met", "This card",
   "Documentation", "License", "Met", "Repository",
-  "Maintenance", "Feedback channel", "Partly", "GitHub issues",
-  "Maintenance", "Contact person", "Not met", ""
+  "Maintenance", "Feedback channel", "Met", "GitHub issues",
+  "Maintenance", "Contact person", "Met", "This card (Maggie Huang)"
 ) |>
   mutate(Status = status(Status)) |>
   site_table(align = c("l", "l", "l", "l"))

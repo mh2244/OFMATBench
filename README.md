@@ -127,13 +127,15 @@ checked with `styler::style_dir("website")` and `lintr`.
 ## Use of AI
 
 This covers AI used to build the project. The five models the benchmark evaluates are part of the method and
-are listed in `harness/MODELS.md` and on the website. We used AI throughout November 2026. The following tools
+are listed in `harness/MODELS.md` and on the website. We used AI from November to early December 2026. The following tools
 were used interchangeably for all the purposes listed below, which include drafting cases, coding, debugging,
 repository work, explanations and writing.
 
 **Tools.**
 
 - Claude Opus 5.5 (`claude-opus-5-5`), through Claude Code (Anthropic's coding agent) and in the Claude app.
+- Claude Fable 5.2 (`claude-fable-5-2`), in the Claude app working as a coding agent on the repository, in
+  December 2026.
 - GPT-6.1 Sol (`gpt-6.1-sol`), used through OpenAI Codex (a coding agent), and GPT-6, used through the ChatGPT
   web app.
 
@@ -155,7 +157,8 @@ baselines and the dose-insensitive medication rescoring); the GitHub Actions wor
 
 **Debugging and repository work.** Retrying the API calls that failed when the OpenRouter budget limit was hit,
 resolving Git issues and merge conflicts, publishing the website to GitHub Pages, and drafting commit messages
-and pull-request descriptions.
+and pull-request descriptions. In December, Claude Fable 5.2 checked the repository and the published website
+for leftover items and updated the bench card checklist and this statement.
 
 **Explanations and writing.** Explaining the benchmarks and papers we compared against and the methods we then
 chose between (pass@k and pass^k, cluster-bootstrap intervals, the BetterBench checklist); checking that figures,
