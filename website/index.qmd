@@ -170,9 +170,9 @@ and most of this spread came from voicemail
 (`r suite_range(test, "voicemail", "test")`).
 Second, the hard split lowered scores and widened the spread
 (`r range_hard`). Background noise and a cut-off phone number caused more
-voicemail errors than accented speech did. Third, few differences between
-models exceeded the uncertainty. We compared all `r n_pairs` pairs of models,
-and the interval for the difference in overall score excluded zero for only
+voicemail errors than accented speech did. Third, most pairs of models did
+not differ significantly. We compared all `r n_pairs` pairs of models, and the
+interval for the difference in overall score excluded zero for only
 `r pairs_apart("test")` pairs on the test split and `r pairs_apart("hard")`
 pairs on the hard split. Therefore, we do not rank the models (see
 [Results](results.qmd#paired-differences)).
