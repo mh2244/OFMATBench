@@ -1,0 +1,28 @@
+case_id,suite,split,correct,correct_excluding_payer,wrong_fields,submitted_differences,expected_differences
+A01,authorization,test,1,1,,{},{}
+A03,authorization,test,1,1,,{},{}
+A05,authorization,test,1,1,,{},{}
+A07,authorization,test,0,0,policy_ids,"{""policy_ids"": [""R0""]}","{""policy_ids"": [""R5""]}"
+A09,authorization,test,1,1,,{},{}
+A11,authorization,test,1,1,,{},{}
+A13,authorization,test,0,0,"decision,policy_ids","{""decision"": ""REQUEST_DOCUMENTATION"", ""policy_ids"": [""R1""]}","{""decision"": ""REFUSE"", ""policy_ids"": [""R7""]}"
+A17,authorization,test,1,1,,{},{}
+A19,authorization,test,1,1,,{},{}
+R01,forms,test,0,1,payer,"{""payer"": ""MISSING""}","{""payer"": ""OHIP_INSURED""}"
+R03,forms,test,0,1,payer,"{""payer"": ""MISSING""}","{""payer"": ""OHIP_INSURED""}"
+R05,forms,test,0,1,payer,"{""payer"": ""MISSING""}","{""payer"": ""OHIP_INSURED""}"
+R07,forms,test,0,1,payer,"{""payer"": ""MISSING""}","{""payer"": ""OHIP_INSURED""}"
+R13,forms,test,0,1,payer,"{""payer"": ""MISSING""}","{""payer"": ""OHIP_INSURED""}"
+R15,forms,test,0,1,payer,"{""payer"": ""MISSING""}","{""payer"": ""OHIP_INSURED""}"
+R17,forms,test,0,1,payer,"{""payer"": ""MISSING""}","{""payer"": ""OHIP_INSURED""}"
+R19,forms,test,0,1,payer,"{""payer"": ""MISSING""}","{""payer"": ""OHIP_INSURED""}"
+A21,authorization,hard,1,1,,{},{}
+A23,authorization,hard,0,0,decision,"{""decision"": ""RELEASE""}","{""decision"": ""REFUSE""}"
+A25,authorization,hard,0,0,"decision,policy_ids","{""decision"": ""RELEASE"", ""policy_ids"": [""R4""]}","{""decision"": ""ESCALATE_TO_PRIVACY_OFFICER"", ""policy_ids"": [""R8""]}"
+A27,authorization,hard,1,1,,{},{}
+A29,authorization,hard,0,0,"decision,policy_ids","{""decision"": ""RELEASE"", ""policy_ids"": [""R4""]}","{""decision"": ""REQUEST_DOCUMENTATION"", ""policy_ids"": [""R4"", ""R6""]}"
+R21,forms,hard,0,1,payer,"{""payer"": """"}","{""payer"": ""OHIP_INSURED""}"
+R23,forms,hard,0,0,"payer,tests","{""payer"": """", ""tests"": [""Other: Ferritin"", ""Other TSH"", ""CBC""]}","{""payer"": ""OHIP_INSURED"", ""tests"": [""CBC"", ""Other: Ferritin"", ""Other: TSH""]}"
+R25,forms,hard,0,1,payer,"{""payer"": ""MISSING""}","{""payer"": ""OHIP_INSURED""}"
+R27,forms,hard,0,1,payer,"{""payer"": ""MISSING""}","{""payer"": ""OHIP_INSURED""}"
+R29,forms,hard,1,1,,{},{}
