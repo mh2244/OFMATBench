@@ -285,7 +285,8 @@ ggplot(mapping = aes(y = label_suite_axis(suite))) +
   scale_shape_manual(values = setNames(c(16, 124), who_levels)) +
   pct_axis +
   labs(x = "Cases fully correct (%)", y = NULL) +
-  theme_ofm()
+  theme_ofm() +
+  theme_tiles()
 ```
 
 ```{r}
@@ -416,7 +417,8 @@ by_suite |>
     limits = c(0.4, 1), breaks = seq(0.4, 1, 0.2)
   ) +
   labs(x = "Share of cases (%)", y = NULL) +
-  theme_ofm()
+  theme_ofm() +
+  theme_tiles()
 ```
 
 @fig-cases shows the same pattern case by case. Cases in the middle shades are
@@ -457,6 +459,7 @@ per_case |>
   labs(x = "Share of cases (%)", y = NULL) +
   guides(fill = guide_legend(nrow = 1, title.position = "left")) +
   theme_ofm() +
+  theme_tiles() +
   theme(legend.title = element_text(colour = col_muted, size = rel(0.9)))
 ```
 
@@ -501,7 +504,8 @@ paired |>
   )) +
   scale_x_continuous(labels = function(x) paste0(x * 100)) +
   labs(x = "Difference in pass@1 (percentage points)", y = NULL) +
-  theme_ofm()
+  theme_ofm() +
+  theme_tiles()
 ```
 
 ## Voicemail on the hard split

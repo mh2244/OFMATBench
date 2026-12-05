@@ -133,7 +133,8 @@ The scores of each model on each suite are presented in @fig-overview.
 
 ```{r}
 #| label: fig-overview
-#| fig-height: 3.6
+#| fig-width: 9
+#| fig-height: 3.9
 #| fig-cap: >
 #|   **Voicemail is the only suite that separates the models; the other four
 #|   sit near the ceiling on the original test split.** Each dot is a model's
@@ -159,7 +160,8 @@ both |>
   scale_colour_manual(values = split_colours) +
   pct_axis +
   labs(x = "pass@1 (%)", y = NULL) +
-  theme_ofm()
+  theme_ofm() +
+  theme_tiles()
 ```
 
 First, voicemail was the only suite that clearly separated the models on the

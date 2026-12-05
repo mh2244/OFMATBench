@@ -346,6 +346,18 @@ theme_ofm <- function(base_size = 11) {
     )
 }
 
+# For figures with several panels side by side: each panel is drawn as its
+# own white tile with a border and a wider gap, so the right edge of one
+# panel cannot be read as part of the next.
+theme_tiles <- function() {
+  theme(
+    panel.background = element_rect(fill = "#FFFFFF", colour = NA),
+    panel.border = element_rect(fill = NA, colour = col_rule, linewidth = 0.5),
+    panel.spacing.x = unit(1.7, "lines"),
+    strip.text = element_text(margin = margin(b = 6))
+  )
+}
+
 pct_axis <- scale_x_continuous(
   labels = function(x) paste0(x * 100),
   breaks = c(0, 0.5, 1),
