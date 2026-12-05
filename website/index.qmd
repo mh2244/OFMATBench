@@ -141,7 +141,8 @@ The scores of each model on each suite are presented in @fig-overview.
 #|   pass@1 (the share of runs answered fully correctly, averaged over cases)
 #|   on one suite. Grey dots are the 90 v1.0 test cases; blue dots are the 50
 #|   v1.1 hard cases. Lines are 95% cluster-bootstrap intervals over case
-#|   families, or Wilson intervals where every case was solved.
+#|   families, or Wilson intervals where every case was solved. They show the
+#|   uncertainty from the choice of cases, not the variation between runs.
 both |>
   filter(suite != "ALL") |>
   mutate(

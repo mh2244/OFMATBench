@@ -129,6 +129,12 @@ checked with `styler::style_dir("website")` and `lintr`.
 - The roster's "Edge cases" tab and "Admin notes" column contain answers. Never send them to a model.
 - Do not use a model being evaluated to write or check answer keys.
 
+## License
+
+The code and the benchmark files that we wrote are released under the MIT License (see [`LICENSE`](LICENSE)).
+The blank forms in `data/templates/` and the Act in `references/` belong to their publishers; their sources are
+listed in the `SOURCES.md` file of each folder. Please do not train models on the released suites.
+
 ## Use of AI
 
 This covers AI used to build the project. The five models the benchmark evaluates are part of the method and
