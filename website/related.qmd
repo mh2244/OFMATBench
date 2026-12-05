@@ -5,22 +5,19 @@ subtitle: "What came before ONMedBench, and how each piece shaped it."
 
 Healthcare benchmarks for large language models (LLMs) mainly measure clinical
 knowledge. ONMedBench follows a smaller group of benchmarks that measure work
-inside a health system, and it addresses two concerns with them. First, few of these
-benchmarks test administrative work. Second, the benchmarks that do are based
-in the United States. This page covers the literature on administrative work in
-family medicine, existing healthcare benchmarks, document and speech
+inside a health system. This page covers the literature on administrative work
+in family medicine, existing healthcare benchmarks, document and speech
 understanding, and measurement practice.
 
 ## Administrative work in family medicine
 
 Administrative work takes a large share of a family doctor's time. A survey by
 the Ontario College of Family Physicians found that family doctors spend about
-19 hours a week on administrative work [@ocfp2023adminburden]. Similarly, the
-Canadian Federation of Independent Business estimates that Canadian doctors
-spend about 18.5 million hours a year on unnecessary paperwork
-[@cfib2023patients]. This pattern is not specific to Canada. A study in the
-United States that timed the work of physicians found that desk and record work
-takes a large share of the day [@sinsky2016allocation].
+19 hours a week on it [@ocfp2023adminburden]. Similarly, the Canadian
+Federation of Independent Business estimates that Canadian doctors spend about
+18.5 million hours a year on unnecessary paperwork [@cfib2023patients]. This
+pattern is not specific to Canada: a study that timed the work of physicians in
+the United States reached the same conclusion [@sinsky2016allocation].
 
 Much of this work does not need a doctor, which makes it a natural candidate
 for automation. AI tools are already entering Ontario clinics. For example, a
@@ -35,16 +32,13 @@ often they get them wrong.
 
 ### Clinical knowledge and clinical decisions
 
-Most healthcare benchmarks test clinical knowledge or clinical decisions. MedQA
-consists of multiple-choice questions from medical licensing exams
+MedQA consists of multiple-choice questions from medical licensing exams
 [@jin2021medqa]. MultiMedQA adds long answers that are judged by clinicians
 [@singhal2023clinical]. HealthBench scores open-ended health conversations
 against rubrics written by physicians, with a model doing the scoring
 [@arora2025healthbench]. These benchmarks test what a model remembers. By
 contrast, ONMedBench gives every rule in the prompt and tests whether the model
-applies it, so a model cannot pass by recall alone. In addition, we kept
-answers short and structured so that they can be graded without a human or
-model judge.
+applies it, so a model cannot pass by recall alone.
 
 Other benchmarks test models that act inside a health record system.
 MedAgentBench evaluates AI agents that use tools in a simulated health record
@@ -52,9 +46,8 @@ MedAgentBench evaluates AI agents that use tools in a simulated health record
 that were built from real specialist consultations and reviewed by physicians
 [@liu2026physicianbench]. The best model completed 46 percent of the
 PhysicianBench tasks, and 28 percent in all three runs. Both benchmarks use
-patient records from Stanford. They test clinical work rather than front-desk
-work, and they complement ONMedBench: we test single calls with no tools, which
-isolates whether a model reads the input and applies the rule correctly.
+patient records from Stanford, and both test clinical work rather than
+front-desk work.
 
 ### Administrative work
 
@@ -67,13 +60,13 @@ describes itself as the first benchmark for AI agents doing healthcare
 administration [@bedi2026healthadminbench]. It consists of 135 administrative
 tasks, such as prior authorization, appeals and denials, and equipment orders,
 for agents that work in simulated health record, insurer, and fax websites.
-This work is far from saturated: the best agent on HealthAdminBench completed
-36.3 percent of its tasks.
+This work is far from saturated: the best agent completed 36.3 percent of the
+tasks.
 
 However, HealthAdminBench uses insurer portals and Medi-Cal policy from the
-United States. None of these benchmarks test provincial rules such as OHIP
+United States, and neither benchmark tests provincial rules such as OHIP
 coverage or PHIPA. Therefore, ONMedBench covers the front desk of an Ontario
-clinic, and it adds audio, scanned, and handwritten input to these tasks.
+clinic, and it adds audio, scanned, and handwritten input.
 
 ## Document and speech understanding
 
@@ -104,7 +97,7 @@ cause more errors than accent.
 Several studies informed how we graded and reported the benchmark. IFEval tests
 whether models follow instructions that a program can check
 [@zhou2023ifeval]. Similarly, every answer in ONMedBench is checked by fixed
-rules, with no judge model. @miller2024errorbars argues that benchmark scores
+rules. @miller2024errorbars argues that benchmark scores
 need confidence intervals, clustered when questions are related. This is the
 basis for our cluster bootstrap over case families.
 
@@ -114,10 +107,10 @@ once in k tries [@chen2021codex], whereas pass^k measures whether it gets the
 task right every time [@yao2024taubench]. For front-desk work, being right
 every time matters, so we report both. A survey of trends in agent evaluation
 recommends repeated runs, a measure of consistency alongside accuracy, and care
-about contamination [@chen2026emerging]. We follow these recommendations with
-five runs per case, pass^k, and a canary string in the released files. The
-canary string was introduced by BIG-bench to mark benchmark files so that they
-can be filtered out of training data [@srivastava2023bigbench].
+about contamination [@chen2026emerging]. Therefore, we ran every case five
+times and placed a canary string in the released files. BIG-bench introduced
+this string to mark benchmark files so that they can be filtered out of
+training data [@srivastava2023bigbench].
 
 Small details can also change scores. @biderman2024lessons show that prompt
 wording, or how an answer is pulled from a response, can change scores and even
@@ -137,22 +130,19 @@ not yet done.
 
 The benchmarks closest to ONMedBench are HealthAdminBench
 [@bedi2026healthadminbench], PhysicianBench [@liu2026physicianbench], and
-GardenBench [@cumminsmburu2026gardenbench]. We follow these benchmarks in three
-design choices. First, grading is deterministic and a case passes only if every
-field is correct, as in HealthAdminBench. This differs from HealthBench, where
-a model grades each response against a rubric written by physicians. Second,
-cases were drafted with AI and then reviewed by people, as in PhysicianBench
-and HealthBench. Third, every case is run several times and we report pass^k,
-following PhysicianBench.
+GardenBench [@cumminsmburu2026gardenbench]. We follow them in three design
+choices. First, a case passes only if every field is correct, as in
+HealthAdminBench, so no human or model judge is needed. Second, cases were
+drafted with AI and then reviewed by people, as in PhysicianBench and
+HealthBench. Third, every case is run several times, following PhysicianBench
+and GardenBench. GardenBench is a lightweight benchmark that reruns models
+daily and publishes results to a live dashboard
+([gardenbench.ai](https://gardenbench.ai)), and it was our starting point for
+measuring run-to-run variation.
 
-GardenBench is a lightweight benchmark that reruns models daily and publishes
-results to a live dashboard ([gardenbench.ai](https://gardenbench.ai)). It was
-our starting point for measuring run-to-run variation. ONMedBench adds five
-runs per case, an interval for every score, and paired comparisons between
-models, in one specific work setting rather than general tasks.
-
-We designed ONMedBench with both the strengths and the shortcomings of these
-benchmarks in mind. Unlike HealthAdminBench and PhysicianBench, our
-cases are single calls rather than multi-step tasks, and they were not reviewed
-by physicians. We compare ONMedBench with these two benchmarks in the
+ONMedBench also differs from these benchmarks. Unlike GardenBench, it tests one
+specific work setting rather than general tasks, and it compares models in
+pairs on the same cases. Unlike HealthAdminBench and PhysicianBench, our cases
+are single calls with no tools rather than multi-step tasks, and they were not
+reviewed by physicians. We compare ONMedBench with these two benchmarks in the
 [Discussion](discussion.qmd).
