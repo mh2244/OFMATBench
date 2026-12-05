@@ -175,7 +175,10 @@ forms and scoring script (`harness/human_packet.py`, `harness/human_scores.py`).
 **Explanations and writing.** Explaining the benchmarks and papers we compared against and the methods we then
 chose between (pass@k and pass^k, cluster-bootstrap intervals, the BetterBench checklist); checking that figures,
 tables and saved results agree; and drafting this README, the planning notes and this statement. On the website,
-we wrote the introduction on the Overview page, which Claude edited lightly. Claude Opus 5.5 drafted the argument
-at the top of the Related work page and the Discussion page from our notes, and we reviewed them. We reviewed and
-edited all drafted prose; the choice of tasks, the scenarios, the answer keys and the interpretation of the
-results are ours.
+Claude assisted in writing the prose of every page, working from our notes and our own drafts of the Introduction,
+Background and Discussion pages. We reviewed and edited all drafted prose; the choice of tasks, the scenarios, the
+answer keys and the interpretation of the results are ours.
+
+**Figures.** Claude Fable 5.2 drew the illustration of the clinic front desk on the website's home page
+(`website/assets/front-desk.svg`) and the memo board that carries the title, as hand-written SVG. The result
+figures are drawn by our R code from the files in `results/`.
