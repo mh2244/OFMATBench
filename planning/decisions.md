@@ -166,3 +166,15 @@ costs below are from `results/scores.csv`; times are Toronto time.
   which wrong fields were left blank. We could not pay participants, so there is one volunteer per suite; stated
   as a limitation.
 
+## Website restructured as a paper; unused files removed (Dec 5, 2026)
+
+- The website pages now follow the order of a paper: Introduction, Background, Data and methods, Results,
+  Discussion (with limitations, future directions and a conclusion). The prose was rewritten in first person plural
+  with past tense for methods and results. No table, figure, number or result changed.
+- The five evaluated models are in the reference list (OpenRouter model pages) and cited on the Data and methods page.
+- Reference and template files from suites that were dropped were removed: the Schedule of Benefits, the three SPARK
+  files, the MHCC toolkit, the Certificate of Disability and the SPARK patient form. `references/SOURCES.md` and
+  `data/templates/SOURCES.md` list what remains. The download pages of the two PHQ template files were not recorded.
+- Wording only: a review note in the authorization cases and two notes about a renamed metric were reworded. No
+  prompt, answer key or grader changed, and `reproduce.py --check` still passes.
+

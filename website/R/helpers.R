@@ -133,9 +133,24 @@ fmt_ci <- function(est, lo, hi, digits = 1) {
   )
 }
 
-# "85 to 93%": the range of a set of shares, as whole percentages.
+# Whole percentage for running text, where "percent" is spelled out: "93".
+pct0 <- function(x) {
+  fmt_pct(x, 0)
+}
+
+# "85 to 93 percent": the range of a set of shares, for running text.
 fmt_range <- function(x) {
-  paste0(fmt_pct(min(x), 0), " to ", fmt_pct(max(x), 0), "%")
+  paste0(pct0(min(x)), " to ", pct0(max(x)), " percent")
+}
+
+# The range of pass@1 across models for one suite and split, for running text.
+suite_range <- function(by_suite, suite, split) {
+  fmt_range(by_suite$pass1[by_suite$suite == suite & by_suite$split == split])
+}
+
+# Display name of a model for running text.
+name_model <- function(x) {
+  unname(model_labels[x])
 }
 
 fmt_int <- function(x) {

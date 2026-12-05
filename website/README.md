@@ -25,10 +25,11 @@ quarto render website    # builds website/_site/
 | File | Contents |
 |---|---|
 | `_quarto.yml` | Site settings, navigation, footer, bibliography |
-| `index.qmd` | Overview: what the benchmark tests, headline figure and findings |
-| `benchmark.qmd` | Task hierarchy, suites, how cases were made, grading, models |
-| `results.qmd` | Tables and figures for both splits, baselines, human baseline, stability, paired differences, secondary metrics, cost |
-| `related.qmd` | Related work: literature, benchmarks and repositories, and how each relates to ONMedBench |
+| `index.qmd` | Introduction: what the benchmark tests, headline figure and main findings |
+| `related.qmd` | Background: literature and existing benchmarks, and how each relates to ONMedBench |
+| `benchmark.qmd` | Data and methods: suites, case construction, models, evaluation metrics, evaluation schedule |
+| `results.qmd` | Results: tables and figures for both splits, baselines, human baseline, reliability, paired differences, secondary metrics, cost |
+| `discussion.qmd` | Discussion, limitations and future directions, conclusion |
 | `benchcard.qmd` | Bench card and BetterBench checklist |
 | `references.qmd` | Software citations and the full reference list |
 | `R/helpers.R` | Data loading, display labels, formatting, Wilson intervals, plot theme |
@@ -41,14 +42,13 @@ quarto render website    # builds website/_site/
   pale green-grey (`#EAF1EF`) for section strips, highlighter only for caveats.
 - Raleway for headings and labels, Source Serif 4 for body text. No all-caps labels.
 - Never show a variable name: use the label maps in `R/helpers.R`.
-- Percentages with one decimal; thousands with commas; every table and figure has a
+- Percentages with one decimal in tables; whole percentages with "percent" spelled out in running text;
+  thousands with commas; every table and figure has a
   caption that explains it without the surrounding text.
 - No boxplots.
 
-## Open items
+## Writing rules
 
-Search for `TODO(team)` in this folder. Main ones:
-
-- Rewrite all prose in the team's own words.
-- Contact person; full author names in the footer.
-- Decide how the site is published and whether the repository becomes public.
+- Pages follow the order of a paper: Introduction, Background, Data and methods, Results, Discussion.
+- First person plural, past tense for methods and results, short declarative sentences.
+- Every number in the running text is computed from `../results/`; do not type results by hand.
