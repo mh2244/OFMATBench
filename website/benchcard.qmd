@@ -17,7 +17,7 @@ records which criteria the benchmark meets.
 ::: {.form-head}
 [ONMedBench bench card]{.form-title}
 [Versions 1.0 (test split) and 1.1 (hard split), November 2026. Formerly
-OFMATBench; the repository and the released files keep that name.]{.form-id}
+OFMATBench.]{.form-id}
 :::
 
 ::: {.form-section}
