@@ -39,7 +39,7 @@ quarto render website    # builds website/_site/
 
 ## Design rules
 
-- Printed-form grammar: slate ink for structure, ballpoint blue (`#2346A0`) for data,
+- Printed-form grammar: slate ink for structure and text, ballpoint blue (`#2346A0`) for data marks and links,
   pale green-grey (`#EAF1EF`) for section strips, highlighter only for caveats.
 - One typeface, Inter: regular weight with tight letter-spacing for titles and headings, bold for labels.
   No all-caps labels.

@@ -1,8 +1,8 @@
 /*-- scss:defaults --*/
 // ONMedBench design grammar
 // The site borrows from the paper forms a clinic front desk handles:
-// printed structure in slate ink on cool paper, filled-in entries and data in
-// ballpoint blue, shaded section strips like an Ontario requisition form, and
+// printed structure and text in slate ink on cool paper, data marks and links
+// in ballpoint blue, shaded section strips like an Ontario requisition form, and
 // highlighter only for caveats. One sans-serif family, Inter, sets everything:
 // large regular-weight titles with tight letter-spacing, bold for labels.
 
@@ -285,7 +285,7 @@ caption, figcaption {
     margin-bottom: 0.2rem;
   }
   .field-entry {
-    color: $pen;
+    color: $ink;
     p, li { max-width: none; margin-bottom: 0.35rem; }
     ul { padding-left: 1.1rem; margin-bottom: 0; }
   }
