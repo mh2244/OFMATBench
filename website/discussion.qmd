@@ -15,7 +15,7 @@ audio was noisier. Current models appear well
 equipped for routine front-desk tasks when the input is clean text or a printed
 page, and less so when they have to listen.
 
-## How OFMATBench differs from other healthcare benchmarks
+## How ONMedBench differs from other healthcare benchmarks
 
 Compared to HealthAdminBench [@bedi2026healthadminbench] and PhysicianBench
 [@liu2026physicianbench], our cases are fairly simple. PhysicianBench tasks
@@ -33,5 +33,17 @@ would be difficult to write and grade without input and review from
 clinicians, so we kept every case to one answer that a careful reviewer would
 agree on. A next version would bring in family physicians and clinic staff to
 review the cases and to describe ambiguous situations they have handled, which
-could be turned into plausible scenarios. Other limitations are listed in the
+could be turned into plausible scenarios.
+
+One team member has worked as a pharmacy assistant in a pharmacy that shared
+space with a family practice and has volunteered in a hospital emergency
+department. Her experience shaped the choice of tasks, and she checked the
+medical content of the cases. That gives the suites a reasonable foundation,
+but it is not a review by a physician, nurse or clinic administrator.
+
+Our human baseline is one volunteer per suite, each a friend of a team member.
+We had no funding to pay participants, so we could not recruit more, and the
+comparison with people is a first look. It was still useful: the volunteers'
+answers pointed to two answer conventions that our prompts leave unstated (see
+[Results](results.qmd#human-baseline)). Other limitations are listed in the
 [bench card](benchcard.qmd).

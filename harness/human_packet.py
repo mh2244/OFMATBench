@@ -179,7 +179,7 @@ def main():
             cases.append({"id": r["case_id"], "inputs": [read_input(os.path.join(SUITES, f)) for f in files]})
         packet = {
             "suite": suite,
-            "title": f"OFMATBench: {TITLES[suite]} ({len(cases)} tasks)",
+            "title": f"ONMedBench: {TITLES[suite]} ({len(cases)} tasks)",
             "benchmark_version": version,
             "prompt": prompt,
             "fields": fields_for(suite, prompt),

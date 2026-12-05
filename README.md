@@ -1,10 +1,14 @@
-# OFMATBench
+# ONMedBench
 
 [![checks](https://github.com/mh2244/OFMATBench/actions/workflows/checks.yml/badge.svg)](https://github.com/mh2244/OFMATBench/actions/workflows/checks.yml)
 
-**Ontario Family Medicine Administrative Tasks Benchmark**
+**A benchmark of front-desk and administrative tasks in Ontario family medicine**
 
-OFMATBench tests whether AI models can handle front-desk and administrative work in an Ontario
+ONMedBench was called OFMATBench until December 5, 2026. The repository address, the released files in `suites/`,
+the canary string and some file names keep the earlier name, so that the released benchmark stays exactly as the
+models saw it.
+
+ONMedBench tests whether AI models can handle front-desk and administrative work in an Ontario
 family medicine clinic: listening to voicemails, filing incoming documents, deciding who may receive
 health records, filling in lab requisitions and booking appointments.
 

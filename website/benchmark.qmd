@@ -26,7 +26,7 @@ splits are reported separately.
 
 ::: {.hierarchy}
 ::: {.level}
-[OFMATBench]{.lvl-name} [frozen at git tags `v1.0` and `v1.1`]{.lvl-note}
+[ONMedBench]{.lvl-name} [frozen at git tags `v1.0` and `v1.1`]{.lvl-note}
 
 ::: {.level}
 [Split]{.lvl-name} [`r n_split("test")` v1.0 test cases and `r n_split("hard")` v1.1 hard cases, reported separately; 10 dev cases used only to debug the harness]{.lvl-note}

@@ -148,6 +148,150 @@ than changing the frozen grader.
 
 <!-- TODO(team): consider reporting how many model answers list every clause. -->
 
+## Compared with people {#human-baseline}
+
+To see how a person does on the same tasks, one volunteer per suite answered the
+odd-numbered cases: 13 or 14 per suite, from both splits. Two volunteers took
+part, each a friend of a team member: one answered voicemail, documents and
+scheduling, and the other answered records release and lab requisition. They
+received the same prompt, word for word, and the same input files as the
+models, with no AI tools, no web search and no time limit. This baseline was collected after the model results, and its rules were
+written down beforehand in
+[`harness/POSTHOC.md`](https://github.com/mh2244/OFMATBench/blob/main/harness/POSTHOC.md).
+
+```{r}
+#| label: fig-human
+#| fig-height: 3.4
+#| fig-cap: >
+#|   **A volunteer matches the models on documents and scheduling and falls well
+#|   below them on voicemail and lab requisition.** Blue dot: share of cases one
+#|   volunteer answered fully correctly, with a 95% Wilson interval. Grey marks:
+#|   pass@1 of each of the five models on the same cases. Each suite has 8 or 9
+#|   v1.0 test cases and 5 hard cases, so the intervals are wide.
+human_cases <- read_human_cases()
+
+human <- human_cases |>
+  group_by(suite, split) |>
+  summarise(cases = n(), right = sum(correct), .groups = "drop") |>
+  mutate(score = right / cases)
+human <- bind_cols(human, wilson(human$right, human$cases))
+
+models_same <- model_pass1_on(scores, human_cases$case_id)
+
+who_levels <- c("One volunteer", "Five models (pass@1)")
+human_plot <- human |>
+  mutate(
+    who = factor(who_levels[1], who_levels),
+    panel = label_split(split)
+  )
+models_plot <- models_same |>
+  mutate(
+    who = factor(who_levels[2], who_levels),
+    panel = label_split(split)
+  )
+
+ggplot(mapping = aes(y = label_suite_axis(suite))) +
+  geom_point(
+    data = models_plot,
+    aes(x = pass1, colour = who, shape = who), size = 4
+  ) +
+  geom_linerange(
+    data = human_plot,
+    aes(xmin = lo, xmax = hi), colour = col_pen, linewidth = 0.7, alpha = 0.6
+  ) +
+  geom_point(
+    data = human_plot,
+    aes(x = score, colour = who, shape = who), size = 2.8
+  ) +
+  facet_wrap(~panel, nrow = 1) +
+  scale_colour_manual(values = setNames(c(col_pen, col_muted), who_levels)) +
+  scale_shape_manual(values = setNames(c(16, 124), who_levels)) +
+  pct_axis +
+  labs(x = "Cases fully correct (%)", y = NULL) +
+  theme_ofm()
+```
+
+```{r}
+#| label: tbl-human
+#| tbl-cap: >
+#|   **One volunteer and the five models on the same cases.** A case is correct
+#|   only when every field matches the answer key, graded by the same code as
+#|   the models. Volunteer intervals are 95% Wilson intervals over cases. The
+#|   model column gives the lowest and highest pass@1 among the five models.
+models_range <- models_same |>
+  group_by(suite, split) |>
+  summarise(lowest = min(pass1), highest = max(pass1), .groups = "drop")
+
+human |>
+  left_join(models_range, by = c("suite", "split")) |>
+  arrange(match(suite, names(suite_labels)), desc(split)) |>
+  transmute(
+    Suite = ifelse(split == "test", suite_labels[suite], ""),
+    Split = split_labels[split],
+    `Volunteer correct` = paste0(right, " of ", cases),
+    `Volunteer (%)` = fmt_ci(score, lo, hi),
+    `Models, lowest to highest (%)` = paste0(
+      fmt_pct(lowest), " to ", fmt_pct(highest)
+    )
+  ) |>
+  site_table(align = c("l", "l", "r", "r", "r"))
+
+count_cases <- function(d) paste0(sum(d$correct), " of ", nrow(d))
+has_field <- function(x, field) {
+  vapply(strsplit(x, ";"), \(parts) field %in% parts, logical(1))
+}
+h_vm <- human_cases |> filter(suite == "voicemail")
+h_doc <- human_cases |> filter(suite == "documents")
+h_sch <- human_cases |> filter(suite == "scheduling")
+h_auth <- human_cases |> filter(suite == "authorization")
+h_lab <- human_cases |> filter(suite == "forms")
+vm_name_wrong <- sum(has_field(h_vm$wrong_fields, "patient_name"))
+vm_name_blank <- sum(has_field(h_vm$blank_fields, "patient_name"))
+lab_only_payer <- sum(h_lab$wrong_fields == "payer")
+form_seconds <- human_cases |>
+  filter(!is.na(seconds)) |>
+  group_by(suite) |>
+  summarise(median = median(seconds), .groups = "drop")
+```
+
+On documents and scheduling the volunteer is at the level of the models:
+`r count_cases(h_doc)` documents and `r count_cases(h_sch)` scheduling cases
+correct, with every miss on the hard split. Records release is lower
+(`r count_cases(h_auth)`). The volunteer for voicemail, documents and scheduling
+spent a median of `r round(min(form_seconds$median))` to
+`r round(max(form_seconds$median))` seconds on a task.
+
+The two low scores come mostly from conventions that the prompts do not state:
+
+- **Voicemail (`r count_cases(h_vm)`).** The patient's name is wrong in
+  `r vm_name_wrong` of the `r nrow(h_vm)` voicemails, and in `r vm_name_blank`
+  of them the volunteer left it blank. When callers phone about themselves, the
+  answer key repeats the caller's name as the patient's name; the volunteer
+  read the name as not stated, which the prompt says to leave empty. Most
+  remaining errors are names spelled differently from the key, which a listener
+  cannot know from the recording alone.
+- **Lab requisition (`r count_cases(h_lab)`).** The payer is the only wrong
+  field in `r lab_only_payer` of the `r nrow(h_lab)` cases. The chart extracts
+  do not name a payer and the prompt gives no default; the volunteer answered
+  that it was missing or left it blank, and the key expects OHIP-insured. Leaving the payer out
+  of the comparison, `r sum(h_lab$correct_without_payer)` of the
+  `r nrow(h_lab)` cases are correct. This is a check added after seeing the
+  answers; the key and the grading are unchanged.
+
+The models followed both conventions without being told. We report the scores
+as graded and read these two gaps as weaknesses in our prompts, which a next
+version should fix, more than as a measure of how well people listen or fill in
+forms.
+
+::: {.caveat}
+Each suite was answered by a single volunteer, and there were two volunteers in
+all. We had no funding to pay participants and little time, so we could not
+recruit more people, and nothing here describes people in general. During scheduling, the volunteer asked how to
+answer an annual physical, which needs two slots, and was told to pick the
+first; the prompt does not say this. Records release and lab requisition were
+collected with a separate form that did not record time on task.
+:::
+
 ## Run-to-run stability
 
 ```{r}

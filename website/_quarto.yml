@@ -5,7 +5,7 @@ project:
   pre-render: Rscript R/write_packages_bib.R
 
 website:
-  title: "OFMATBench"
+  title: "ONMedBench"
   site-url: "https://github.com/mh2244/OFMATBench"
   repo-url: "https://github.com/mh2244/OFMATBench"
   page-navigation: true

@@ -1,8 +1,10 @@
 #### Preamble ####
 # Purpose: Shared data loading, labels, formatting and plot theme for the
-#   OFMATBench website. Every page sources this file in its setup chunk.
+#   ONMedBench website. Every page sources this file in its setup chunk.
 # Inputs: aggregate result files in ../results/summary/ (v1.0 test split),
-#   ../results/summary_hard/ (v1.1 hard split) and ../results/scores.csv.
+#   ../results/summary_hard/ (v1.1 hard split), ../results/scores.csv and the
+#   added analyses in ../results/baselines/, ../results/posthoc_medication/
+#   and ../results/human_baseline/.
 #   Paths are relative to the website/ folder (Quarto runs code there because
 #   _quarto.yml sets execute-dir: project).
 # Outputs: none written; functions and objects only.
@@ -86,6 +88,15 @@ label_model <- function(x) {
 
 label_suite <- function(x) {
   factor(suite_labels[x], levels = suite_labels)
+}
+
+# Suites as a y axis, first suite at the top.
+label_suite_axis <- function(x) {
+  factor(suite_labels[x], levels = rev(suite_labels))
+}
+
+label_split <- function(x) {
+  factor(split_labels[x], levels = split_labels)
 }
 
 #### Colours ####
@@ -235,6 +246,50 @@ read_medication_errors <- function() {
     file.path(results_dir, "posthoc_medication", "medication_errors.csv"),
     show_col_types = FALSE
   )
+}
+
+# Human baseline: one row per case answered by a volunteer. Voicemail,
+# documents and scheduling come from harness/human_scores.py (per_case.csv).
+# Records release and lab requisition were collected and scored separately
+# (case_scores.csv; see results/human_baseline/README.md).
+read_human_cases <- function() {
+  human_dir <- file.path(results_dir, "human_baseline")
+  as_text <- cols(.default = col_character())
+  from_forms <- read_csv(
+    file.path(human_dir, "per_case.csv"),
+    col_types = as_text
+  ) |>
+    transmute(
+      suite = .data$suite, split = .data$split, case_id = .data$case_id,
+      correct = as.integer(.data$correct),
+      wrong_fields = coalesce(.data$wrong_fields, ""),
+      blank_fields = coalesce(.data$blank_fields, ""),
+      seconds = as.numeric(.data$seconds),
+      correct_without_payer = NA_integer_
+    )
+  separate <- read_csv(
+    file.path(human_dir, "case_scores.csv"),
+    col_types = as_text
+  ) |>
+    transmute(
+      suite = .data$suite, split = .data$split, case_id = .data$case_id,
+      correct = as.integer(.data$correct),
+      wrong_fields = gsub(",", ";", coalesce(.data$wrong_fields, "")),
+      blank_fields = "",
+      seconds = NA_real_,
+      correct_without_payer = as.integer(.data$correct_excluding_payer)
+    )
+  bind_rows(from_forms, separate)
+}
+
+# pass@1 of each model on a given set of cases (frozen grading).
+model_pass1_on <- function(scores, case_ids) {
+  scores |>
+    filter(.data$case_id %in% case_ids, !is.na(.data$correct)) |>
+    group_by(.data$model, .data$suite, .data$split, .data$case_id) |>
+    summarise(share = mean(.data$correct), .groups = "drop") |>
+    group_by(.data$model, .data$suite, .data$split) |>
+    summarise(pass1 = mean(.data$share), .groups = "drop")
 }
 
 read_scores <- function() {

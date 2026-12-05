@@ -21,7 +21,7 @@ Record each decision with a date so the group can see what is settled.
 
 ## To decide
 
-- [x] Benchmark name: OFMATBench (see Nov 30)
+- [x] Benchmark name: OFMATBench (see Nov 30); renamed ONMedBench on Dec 5
 - [x] Paper vs. website: website only (see Nov 30)
 - [x] Which models: 5 via OpenRouter (see `harness/MODELS.md`); 5 runs per case (see Nov 25)
 - [x] Tests per suite: 20 (see Nov 24)
@@ -151,4 +151,18 @@ costs below are from `results/scores.csv`; times are Toronto time.
 - **One instruction was given outside the form:** during scheduling, C1 asked how to answer an annual physical (two
   consecutive slots, one answer) and was told to pick the first slot. The prompt does not state this. Recorded in
   `human_baseline/README.md` as a difference from the model condition.
+
+## Renamed to ONMedBench; human baseline on the website (Dec 5, 2026)
+
+- **Name:** the benchmark is now called **ONMedBench**. The website, README and answer forms use the new name.
+  Kept under the earlier name (OFMATBench) so that nothing the models saw changes and existing links keep working:
+  the repository address and website URL, everything in `suites/` (including the "FICTIONAL TEST DATA" stamps on
+  v1.0 inputs and the canary string), the roster file name, environment variable names, and the names of the
+  human-baseline answer files. Earlier entries in this file keep the old name.
+- **Human baseline on the website:** the Results page reports one volunteer per suite (friends of team members)
+  next to the models on the same cases, with the frozen grading. Two gaps are explained and left as graded: the
+  voicemail volunteer left the patient's name blank when the caller was the patient, and the lab requisition
+  volunteer answered that the payer was missing where the key expects OHIP-insured. `per_case.csv` now also records
+  which wrong fields were left blank. We could not pay participants, so there is one volunteer per suite; stated
+  as a limitation.
 

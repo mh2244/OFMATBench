@@ -1,6 +1,6 @@
 ---
 title: "Bench card"
-subtitle: "What OFMATBench measures, how it was built, and where it falls short."
+subtitle: "What ONMedBench measures, how it was built, and where it falls short."
 ---
 
 ```{r}
@@ -18,8 +18,9 @@ benchmark meets.
 
 ::: {.form-sheet}
 ::: {.form-head}
-[OFMATBench bench card]{.form-title}
-[Versions 1.0 (test split) and 1.1 (hard split), November 2026]{.form-id}
+[ONMedBench bench card]{.form-title}
+[Versions 1.0 (test split) and 1.1 (hard split), November 2026. Formerly
+OFMATBench; the repository and the released files keep that name.]{.form-id}
 :::
 
 ::: {.form-section}
@@ -76,8 +77,9 @@ Items and answers
 Team members wrote every case from a fictional patient roster and real Ontario
 templates. Each case had an author and a different reviewer before release. The
 hard split was built after v1.0 by difficulty type chosen in advance, not by
-keeping cases that models failed. Voices are team and family members, recorded
-with consent.
+keeping cases that models failed. A team member with pharmacy and hospital
+volunteer experience checked the medical content. Voices are team and family
+members, recorded with consent.
 :::
 :::
 ::: {.form-field}
@@ -179,29 +181,29 @@ Similar benchmarks
 :::
 ::: {.form-grid}
 ::: {.form-field .wide}
-[How OFMATBench differs]{.field-label}
+[How ONMedBench differs]{.field-label}
 
 ::: {.field-entry}
 <!-- TODO(team): expand and add others you find. -->
 - **MedQA** [@jin2021medqa] tests medical knowledge with exam questions;
-  OFMATBench gives the rules and tests whether a model applies them.
+  ONMedBench gives the rules and tests whether a model applies them.
 - **HealthBench** [@arora2025healthbench] grades open-ended health conversations
-  with physician-written rubrics; OFMATBench uses fixed answer keys and
+  with physician-written rubrics; ONMedBench uses fixed answer keys and
   administrative tasks.
 - **MedHELM** [@bedi2025medhelm] covers many medical task types, including
-  administration, mostly on text; OFMATBench focuses on front-desk work with
+  administration, mostly on text; ONMedBench focuses on front-desk work with
   audio and image inputs.
 - **MedAgentBench** [@jiang2025medagentbench] tests agents acting in a simulated
-  health record system; OFMATBench uses single calls with no tools.
+  health record system; ONMedBench uses single calls with no tools.
 - **HealthAdminBench** [@bedi2026healthadminbench] tests agents on United
-  States insurer paperwork through simulated websites; OFMATBench covers an
+  States insurer paperwork through simulated websites; ONMedBench covers an
   Ontario front desk with audio and handwritten inputs, one call per case.
 - **PhysicianBench** [@liu2026physicianbench] tests physician tasks reviewed by
-  physicians in a health record system; OFMATBench tests administrative tasks.
+  physicians in a health record system; ONMedBench tests administrative tasks.
 - **DocVQA** [@mathew2021docvqa] asks questions about document images;
-  OFMATBench asks the model to act on them.
+  ONMedBench asks the model to act on them.
 - **GardenBench** [@cumminsmburu2026gardenbench] runs short daily tests of general model
-  ability; OFMATBench adds repeated runs and intervals.
+  ability; ONMedBench adds repeated runs and intervals.
 :::
 :::
 :::
@@ -219,6 +221,9 @@ Limitations
   that shared space with a family practice, and who volunteered in the
   emergency department at SickKids. No physician, nurse or clinic
   administrator reviewed the cases.
+- The human baseline is one volunteer per suite, each a friend of a team
+  member, on 13 or 14 cases. We had no funding to pay participants, so we could
+  not recruit more.
 - A few speakers and a few people's handwriting.
 - 18 test and 10 hard cases per suite, so per-suite intervals are wide.
 - Lab requisition is still near the ceiling on the hard split.
@@ -259,12 +264,12 @@ tibble::tribble(
   "Design", "Capability linked to tasks", "Met", "Benchmark",
   "Design", "Real-world relevance", "Met", "This card",
   "Design", "Use cases and users", "Met", "Overview, this card",
-  "Design", "Domain experts involved", "Partly", "Limitations",
+  "Design", "Domain experts involved", "Partly", "Discussion, limitations",
   "Design", "Domain literature used", "Met", "Related work",
   "Design", "How to read scores", "Met", "Overview",
   "Design", "Metric choice explained", "Met", "Benchmark",
   "Design", "Floors and ceilings", "Met", "Results (baselines)",
-  "Design", "Human performance", "Not met", "",
+  "Design", "Human performance", "Met", "Results (one volunteer per suite)",
   "Design", "Random performance", "Met", "Results (baselines)",
   "Design", "Input sensitivity", "Partly", "Results (hard voicemail)",
   "Design", "Validated automatic grading", "Met", "Benchmark",

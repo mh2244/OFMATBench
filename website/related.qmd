@@ -1,10 +1,10 @@
 ---
 title: "Related work"
-subtitle: "What came before OFMATBench, and how each piece shaped it."
+subtitle: "What came before ONMedBench, and how each piece shaped it."
 ---
 
 <!-- TODO(team): read every point, rewrite in your own words, and add works you
-find. Each entry says what the work is and what it means for OFMATBench. -->
+find. Each entry says what the work is and what it means for ONMedBench. -->
 
 Most existing healthcare AI benchmarks test clinical knowledge or clinical
 decisions, such as answering licensing exam questions [@jin2021medqa],
@@ -33,7 +33,7 @@ right on every run, following PhysicianBench.
 - **Ontario family doctors' administrative load** [@ocfp2023adminburden]
   - An Ontario College of Family Physicians survey found family doctors spend
     about 19 hours a week on administrative work.
-  - This is the gap OFMATBench targets: routine tasks such as forms,
+  - This is the gap ONMedBench targets: routine tasks such as forms,
     records requests and messages, rather than diagnosis.
 - **Patients before Paperwork** [@cfib2023patients]
   - Estimates that Canadian doctors spend about 18.5 million hours a year on
@@ -44,7 +44,7 @@ right on every run, following PhysicianBench.
 - **OntarioMD AI scribe evaluation** [@ontariomd2024aiscribe]
   - A province-funded study of AI scribes and automation bots in Ontario primary
     care, with family doctors reporting less time on paperwork.
-  - Shows that AI tools are already entering Ontario clinics. OFMATBench asks
+  - Shows that AI tools are already entering Ontario clinics. ONMedBench asks
     the next question: can these models handle the front-desk tasks around the
     visit, and how often do they get them wrong?
 - **Time and motion in ambulatory practice** [@sinsky2016allocation]
@@ -57,7 +57,7 @@ right on every run, following PhysicianBench.
 
 - **MedQA** [@jin2021medqa]
   - Multiple-choice questions from medical licensing exams.
-  - Tests what a model remembers. OFMATBench gives every rule in the prompt and
+  - Tests what a model remembers. ONMedBench gives every rule in the prompt and
     tests whether the model applies it, so a model cannot pass by recall alone.
 - **MultiMedQA and Med-PaLM** [@singhal2023clinical]
   - Medical question answering, including long answers judged by clinicians.
@@ -69,30 +69,30 @@ right on every run, following PhysicianBench.
 - **MedHELM** [@bedi2025medhelm]
   - A broad set of medical tasks, including an administration and workflow
     category, where models scored lowest.
-  - OFMATBench adds audio, scanned and handwritten inputs to these tasks.
+  - ONMedBench adds audio, scanned and handwritten inputs to these tasks.
   - Code: [stanford-crfm/helm](https://github.com/stanford-crfm/helm).
 - **HealthAdminBench** [@bedi2026healthadminbench]
   - The closest benchmark to ours: 135 administrative tasks (prior
     authorization, appeals and denials, equipment orders) for agents working in
     simulated health record, insurer and fax websites. We compare it with
-    OFMATBench in the [Discussion](discussion.qmd).
+    ONMedBench in the [Discussion](discussion.qmd).
 - **MedAgentBench** [@jiang2025medagentbench]
   - Tests AI agents that act inside a simulated health record system using
     tools.
-  - Complementary to OFMATBench: we test single calls with no tools, which
+  - Complementary to ONMedBench: we test single calls with no tools, which
     isolates whether the model reads the input and applies the rule correctly.
 - **PhysicianBench** [@liu2026physicianbench]
   - 100 long physician tasks built from real specialist consultations and
     run in a health record system; every task was reviewed by physicians.
     The best model completed 46% of tasks, and 28% in all three runs.
   - It tests clinical work rather than front-desk work. Its physician review is
-    something OFMATBench does not have (see the [Discussion](discussion.qmd)).
+    something ONMedBench does not have (see the [Discussion](discussion.qmd)).
 
 ## Reading documents and listening to speech
 
 - **DocVQA** [@mathew2021docvqa]
   - Questions about document images.
-  - OFMATBench asks the model to act on a document (file it under the right
+  - ONMedBench asks the model to act on a document (file it under the right
     patient) rather than answer a question about it.
 - **FUNSD** [@jaume2019funsd]
   - A dataset of real, noisy scanned forms for extracting form contents.
@@ -129,7 +129,7 @@ right on every run, following PhysicianBench.
 - **GardenBench** [@cumminsmburu2026gardenbench]
   - A lightweight benchmark that reruns models daily and shows results on a live
     dashboard.
-  - Our starting point for measuring run-to-run variation. OFMATBench adds five
+  - Our starting point for measuring run-to-run variation. ONMedBench adds five
     runs per case, intervals for every score and paired model comparisons, in a
     specific work setting rather than general tasks.
   - Dashboard: [gardenbench.ai](https://gardenbench.ai).

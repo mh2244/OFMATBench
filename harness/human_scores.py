@@ -11,7 +11,8 @@ model results. Other files in results/human_baseline/ (the separately collected 
 requisition answers and their README) are not read or changed.
 
 Writes to results/human_baseline/:
-    per_case.csv      per participant x case: correct, wrong fields, seconds on screen, audio plays
+    per_case.csv      per participant x case: correct, wrong fields (and which of them were left blank),
+                      seconds on screen, audio plays
     summary.csv       per participant x suite x split: cases, correct, score, 95% Wilson interval, median seconds
     comparison.csv    per suite x split x rule: mean human score and each model's pass@1 on the same cases
     human_baseline.md the same as tables
@@ -92,6 +93,7 @@ def main():
                     "correct": int(ok),
                     "correct_dose_insensitive": int(ok_loose),
                     "wrong_fields": ";".join(wrong),
+                    "blank_fields": ";".join(f for f in wrong if entry["answer"].get(f) in (None, "", [])),
                     "seconds": entry.get("seconds", ""),
                     "plays": entry.get("plays", "") if suite == "voicemail" else "",
                 }

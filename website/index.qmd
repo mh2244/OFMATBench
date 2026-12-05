@@ -1,5 +1,5 @@
 ---
-title: "OFMATBench"
+title: "ONMedBench"
 subtitle: "Can AI models handle the front-desk work of an Ontario family clinic?"
 ---
 
@@ -41,7 +41,7 @@ As such, our benchmark focuses on administrative tasks adapted to the Ontario
 healthcare system: we test whether AI models can handle the typical tasks an
 Ontario family medicine clinic faces on a day-to-day basis.
 
-OFMATBench gives a model the documents and messages that reach a family clinic's
+ONMedBench gives a model the documents and messages that reach a family clinic's
 front desk and checks whether it does the job correctly: it listens to a patient
 voicemail, files a faxed lab report under the right patient, decides whether a
 records request can be released, fills in a lab requisition, and books an
@@ -138,6 +138,10 @@ both |>
   speech does.
 - Only a few differences between models are larger than the uncertainty. We do
   not rank the models; see [Results](results.qmd#paired-differences).
+- One volunteer per suite answered a sample of the cases. They matched the
+  models on documents and scheduling and scored far lower on voicemail and lab
+  requisition, mostly through answer conventions that our prompts do not state;
+  see [Results](results.qmd#human-baseline).
 - The two Gemini models give almost the same answer on every run. The other
   three change their answers from run to run, so a single run can over- or
   under-state them.
