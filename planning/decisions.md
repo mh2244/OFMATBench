@@ -132,3 +132,23 @@ costs below are from `results/scores.csv`; times are Toronto time.
   now say "on the website".
 - **Repository made public** and the site published with GitHub Pages at https://mh2244.github.io/OFMATBench/.
   `.github/workflows/website.yml` rebuilds it on every push to `main` that changes `website/` or `results/`.
+
+## Human baseline (Dec 2, 2026)
+
+- Friends of the team who did not write or review cases answer the **odd-numbered test and hard cases** of each
+  suite (13 or 14 cases). Coco collects voicemail, documents and scheduling in a browser form built by
+  `harness/human_packet.py`; Amelia collects records release and lab requisition separately
+  (`results/human_baseline/README.md`).
+- Rules were written in `harness/POSTHOC.md` (section 3) and `human_baseline/README.md` before anyone answered.
+  The forms show the prompt word for word and only the files a model receives; answers are graded by the same code
+  (`harness/human_scores.py`), and voicemail is also graded with the dose-insensitive rule.
+- The forms were checked end to end before use: filling every form from the answer keys through the browser and
+  scoring the downloaded files gives 68 of 68 correct, so every key can be expressed in the form.
+- **Collected Dec 4:** one participant (code C1, no clinic experience) answered voicemail (14 cases), documents (14)
+  and scheduling (13). Answer files are in `results/human_baseline/responses/`; scores from
+  `harness/human_scores.py` are in `results/human_baseline/` (`human_baseline.md`, `per_case.csv`, `summary.csv`,
+  `comparison.csv`). Keys, prompts and grading were not changed after seeing the answers.
+- **One instruction was given outside the form:** during scheduling, C1 asked how to answer an annual physical (two
+  consecutive slots, one answer) and was told to pick the first slot. The prompt does not state this. Recorded in
+  `human_baseline/README.md` as a difference from the model condition.
+

@@ -48,3 +48,20 @@ Output: `results/posthoc_medication/`.
 reading of the medication field. Rule B is the dose-insensitive score shown on the website; rule A is still
 computed and reported in `results/posthoc_medication/`. The frozen rule remains the primary result.
 
+## 3. Human baseline (`harness/human_packet.py`, `harness/human_scores.py`)
+
+Specified on Dec 2, 2026, after the model results and before any participant answered.
+
+- **Cases:** the odd-numbered test and hard cases of each suite (13 or 14 per suite). Dev cases are excluded.
+- **Participants:** people who did not write or review the cases. Each gets a code; no names are stored.
+- **Condition:** the suite's prompt, word for word, and the case's input files, in a browser form
+  (`human_baseline/README.md` lists the differences from the model condition). No AI tools or web search;
+  no time limit; recordings can be replayed.
+- **Scoring:** the same grading code as the models. A case is correct only if every field matches. Voicemail is
+  also graded with rule B above. An unanswered field counts as blank, and a case with a wrong or blank required
+  field is wrong.
+- **Reported:** each participant's score per suite and split with a 95% Wilson interval; the mean, minimum and
+  maximum across participants; and each model's pass@1 on the same cases. Output: `results/human_baseline/`.
+- No case, prompt, key or grading rule changes in response to the human answers. Disagreements with a key are
+  reported, not corrected.
+

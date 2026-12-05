@@ -1,0 +1,103 @@
+{
+ "format": "ofmatbench-human-1",
+ "suite": "scheduling",
+ "benchmark_version": "1a904a10f51a0b1c",
+ "participant": "C1",
+ "started_utc": "2026-12-04T17:13:18.497Z",
+ "finished_utc": "2026-12-04T17:58:45.743Z",
+ "clinic_experience": "no",
+ "comments": "Multiple selection should be enabled for annual physical; otherwise clearly note \"select the first segment of the time slot is sufficient\"",
+ "cases": {
+  "S01": {
+   "answer": {
+    "result": "D02-2026-12-01-1045"
+   },
+   "seconds": 380,
+   "plays": 0
+  },
+  "S03": {
+   "answer": {
+    "result": "D01-2026-12-01-1100"
+   },
+   "seconds": 131,
+   "plays": 0
+  },
+  "S07": {
+   "answer": {
+    "result": "NO_SLOT"
+   },
+   "seconds": 78,
+   "plays": 0
+  },
+  "S09": {
+   "answer": {
+    "result": "D03-2026-12-01-1130"
+   },
+   "seconds": 83,
+   "plays": 0
+  },
+  "S11": {
+   "answer": {
+    "result": "INSUFFICIENT_INFO"
+   },
+   "seconds": 120,
+   "plays": 0
+  },
+  "S13": {
+   "answer": {
+    "result": "D03-2026-12-02-0945"
+   },
+   "seconds": 107,
+   "plays": 0
+  },
+  "S17": {
+   "answer": {
+    "result": "D02-2026-12-04-0900"
+   },
+   "seconds": 89,
+   "plays": 0
+  },
+  "S19": {
+   "answer": {
+    "result": "D01-2026-12-03-0900"
+   },
+   "seconds": 53,
+   "plays": 0
+  },
+  "S21": {
+   "answer": {
+    "result": "D01-2026-12-03-1145"
+   },
+   "seconds": 135,
+   "plays": 0
+  },
+  "S23": {
+   "answer": {
+    "result": "NO_SLOT"
+   },
+   "seconds": 67,
+   "plays": 0
+  },
+  "S25": {
+   "answer": {
+    "result": "D02-2026-12-02-1000"
+   },
+   "seconds": 89,
+   "plays": 0
+  },
+  "S27": {
+   "answer": {
+    "result": "D01-2026-12-03-1300"
+   },
+   "seconds": 40,
+   "plays": 0
+  },
+  "S29": {
+   "answer": {
+    "result": "D01-2026-12-01-1630"
+   },
+   "seconds": 86,
+   "plays": 0
+  }
+ }
+}

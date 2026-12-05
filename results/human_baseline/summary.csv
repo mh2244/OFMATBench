@@ -1,0 +1,7 @@
+participant,suite,split,cases,correct,score,lo,hi,correct_dose_insensitive,median_seconds
+C1,voicemail,test,9,0,0.0,0.0,0.2991,0,103
+C1,voicemail,hard,5,0,0.0,0.0,0.4345,0,99
+C1,documents,test,9,9,1.0,0.7009,1.0,,137
+C1,documents,hard,5,3,0.6,0.2307,0.8824,,118
+C1,scheduling,test,8,8,1.0,0.6756,1.0,,98.0
+C1,scheduling,hard,5,4,0.8,0.3755,0.9638,,86
