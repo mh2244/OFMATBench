@@ -1,6 +1,7 @@
 ---
 title: "ONMedBench"
 subtitle: "A benchmark of front-desk and administrative tasks in Ontario family medicine"
+title-block-banner: assets/front-desk.svg
 ---
 
 ```{r}

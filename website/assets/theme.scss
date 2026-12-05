@@ -291,6 +291,38 @@ caption, figcaption {
   &.notmet { color: $muted; text-decoration: underline dotted; }
 }
 
+// ---- Home page banner: a drawing of the front desk behind the title ----
+// The drawing is anchored to the bottom right at its natural height, so wide
+// screens show more of the waiting area and narrow screens keep the desk. The
+// title sits on a white sign so that it stays readable over the drawing.
+#title-block-header .quarto-title-banner {
+  background-color: $field;
+  background-size: auto 440px;
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  min-height: 440px;
+  padding: 2.6rem 0 0;
+  margin-bottom: 0;
+  border-bottom: 2px solid $ink;
+  color: $ink;
+  align-content: start;
+  .quarto-title {
+    background: #FFFFFF;
+    border: 2px solid $ink;
+    padding: 1rem 1.4rem 1.1rem;
+    max-width: 29rem;
+    align-self: start;
+  }
+  .title {
+    color: $ink;
+    margin: 0 0 0.35rem;
+  }
+  .subtitle {
+    color: $muted;
+    margin: 0;
+  }
+}
+
 // ---- Accessibility ----
 a:focus-visible, button:focus-visible {
   outline: 2px solid $pen;
@@ -299,6 +331,11 @@ a:focus-visible, button:focus-visible {
 
 @media (max-width: 720px) {
   h1, .title { font-size: 1.85rem; }
+  #title-block-header .quarto-title-banner {
+    background-size: auto 300px;
+    min-height: 0;
+    padding: 1.2rem 0 290px;
+  }
   .task-list { grid-template-columns: 1fr; }
   .task-list > div.task-name { border-bottom: none; padding-bottom: 0; }
   .form-grid { grid-template-columns: 1fr; }

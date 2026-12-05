@@ -34,6 +34,7 @@ quarto render website    # builds website/_site/
 | `references.qmd` | Software citations and the full reference list |
 | `R/helpers.R` | Data loading, display labels, formatting, Wilson intervals, plot theme |
 | `assets/theme.scss` | Colours, type and layout |
+| `assets/front-desk.svg` | Drawing of the clinic front desk behind the title on the home page (set with `title-block-banner` in `index.qmd`) |
 | `references.bib` | Literature, forms, software (R packages go in the generated `packages.bib`) |
 
 ## Design rules
