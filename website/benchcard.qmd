@@ -215,6 +215,37 @@ Similar benchmarks
 :::
 
 ::: {.form-section}
+Assumptions
+:::
+::: {.form-grid}
+::: {.form-field .wide}
+[Normative assumptions]{.field-label}
+
+::: {.field-entry}
+These are choices about what counts as a good answer. A reader who disagrees
+with one of them should read the scores accordingly.
+
+- One wrong field makes the whole case wrong. We give no partial credit,
+  because a document filed under the wrong patient is not partly right.
+- Each case has one correct answer. We left out situations where careful
+  people could reasonably disagree.
+- The rule written in the prompt decides the answer. A model that departs from
+  the rule is marked wrong, even if its reasoning sounds sensible.
+- Declining is sometimes the correct answer. When no slot fits or the
+  information is missing, the model should say so and not force an answer.
+- Being right every time matters more than being right on average. Therefore,
+  we report pass^5 alongside pass@1.
+- Ontario rules and English are the standard. Practice in other provinces or
+  languages is not covered.
+- The answer keys follow two conventions that the prompts do not state: a
+  caller who phones about themselves is also the patient, and the payer is
+  OHIP unless the chart says otherwise (see
+  [Results](results.qmd#human-baseline)).
+:::
+:::
+:::
+
+::: {.form-section}
 Limitations
 :::
 ::: {.form-grid}
@@ -292,7 +323,7 @@ tibble::tribble(
   "Implementation", "Statistical significance", "Met", "Results",
   "Documentation", "Requirements file", "Met", "Repository",
   "Documentation", "Construction process", "Met", "Data and methods",
-  "Documentation", "Normative assumptions", "Partly", "This card",
+  "Documentation", "Normative assumptions", "Met", "This card",
   "Documentation", "Limitations", "Met", "This card",
   "Documentation", "License", "Met", "Repository",
   "Maintenance", "Feedback channel", "Met", "GitHub issues",
