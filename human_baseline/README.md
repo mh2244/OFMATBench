@@ -53,6 +53,13 @@ Differences from the model condition, to state when reporting:
 - There is no time limit. Participants can replay recordings, zoom images and change earlier answers.
 - Participants know they are being compared with AI models.
 
+## Notes on the collected answers
+
+- **Scheduling, participant C1 (Dec 4, 2026):** the form accepts one slot. After starting, the participant asked
+  how to answer an annual physical, which takes two consecutive slots, and was told to pick the first slot. The
+  prompt does not say this; the models had to infer it from the answer format, which allows one slot ID. The
+  participant's comment in the answer file asks for the form to state it.
+
 ## What is recorded
 
 Answers, seconds each task was on screen, how many times each recording was played, whether the participant has

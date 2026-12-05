@@ -148,4 +148,7 @@ costs below are from `results/scores.csv`; times are Toronto time.
   and scheduling (13). Answer files are in `results/human_baseline/responses/`; scores from
   `harness/human_scores.py` are in `results/human_baseline/` (`human_baseline.md`, `per_case.csv`, `summary.csv`,
   `comparison.csv`). Keys, prompts and grading were not changed after seeing the answers.
+- **One instruction was given outside the form:** during scheduling, C1 asked how to answer an annual physical (two
+  consecutive slots, one answer) and was told to pick the first slot. The prompt does not state this. Recorded in
+  `human_baseline/README.md` as a difference from the model condition.
 
