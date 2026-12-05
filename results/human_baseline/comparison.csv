@@ -1,0 +1,9 @@
+suite,split,rule,cases,participants,human_mean,human_min,human_max,gemini-4-argon,gemini-4-carbon,inkling,mimo-v2-6-pro,muse-spark-open
+voicemail,test,frozen,9,1,0.0,0.0,0.0,0.8889,0.8889,0.6667,0.6667,0.8667
+voicemail,test,dose_insensitive,9,1,0.0,0.0,0.0,0.8889,0.8889,0.6667,0.6667,0.8667
+voicemail,hard,frozen,5,1,0.0,0.0,0.0,0.6,0.64,0.12,0.36,0.44
+voicemail,hard,dose_insensitive,5,1,0.0,0.0,0.0,0.92,0.92,0.2,0.56,0.56
+documents,test,frozen,9,1,1.0,1.0,1.0,1.0,1.0,1.0,0.9778,1.0
+documents,hard,frozen,5,1,0.6,0.6,0.6,0.8,0.72,1.0,0.92,0.84
+scheduling,test,frozen,8,1,1.0,1.0,1.0,1.0,1.0,0.9,0.95,1.0
+scheduling,hard,frozen,5,1,0.8,0.8,0.8,1.0,1.0,0.8,1.0,1.0

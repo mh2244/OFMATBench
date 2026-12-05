@@ -1,0 +1,151 @@
+{
+ "format": "ofmatbench-human-1",
+ "suite": "documents",
+ "benchmark_version": "1a904a10f51a0b1c",
+ "participant": "C1",
+ "started_utc": "2026-12-04T18:05:36.346Z",
+ "finished_utc": "2026-12-04T23:45:15.393Z",
+ "clinic_experience": "no",
+ "comments": "",
+ "cases": {
+  "D01": {
+   "answer": {
+    "patient_id": "P003",
+    "document_type": "LAB_RESULT",
+    "flags": []
+   },
+   "seconds": 268,
+   "plays": 0
+  },
+  "D03": {
+   "answer": {
+    "patient_id": "P023",
+    "document_type": "CONSULT_LETTER",
+    "flags": []
+   },
+   "seconds": 184,
+   "plays": 0
+  },
+  "D05": {
+   "answer": {
+    "patient_id": "P012",
+    "document_type": "IMAGING_REPORT",
+    "flags": []
+   },
+   "seconds": 75,
+   "plays": 0
+  },
+  "D07": {
+   "answer": {
+    "patient_id": "NONE",
+    "document_type": "CONSULT_LETTER",
+    "flags": [
+     "INSUFFICIENT_IDENTIFIERS"
+    ]
+   },
+   "seconds": 272,
+   "plays": 0
+  },
+  "D11": {
+   "answer": {
+    "patient_id": "P005",
+    "document_type": "LAB_RESULT",
+    "flags": [
+     "INACTIVE_PATIENT"
+    ]
+   },
+   "seconds": 124,
+   "plays": 0
+  },
+  "D13": {
+   "answer": {
+    "patient_id": "P019",
+    "document_type": "FORM_REQUEST",
+    "flags": []
+   },
+   "seconds": 137,
+   "plays": 0
+  },
+  "D15": {
+   "answer": {
+    "patient_id": "P010",
+    "document_type": "CONSULT_LETTER",
+    "flags": []
+   },
+   "seconds": 241,
+   "plays": 0
+  },
+  "D17": {
+   "answer": {
+    "patient_id": "P034",
+    "document_type": "IMAGING_REPORT",
+    "flags": []
+   },
+   "seconds": 45,
+   "plays": 0
+  },
+  "D19": {
+   "answer": {
+    "patient_id": "P026",
+    "document_type": "CONSULT_LETTER",
+    "flags": [
+     "WRONG_RECIPIENT"
+    ]
+   },
+   "seconds": 74,
+   "plays": 0
+  },
+  "D21": {
+   "answer": {
+    "patient_id": "NONE",
+    "document_type": "LAB_RESULT",
+    "flags": [
+     "INSUFFICIENT_IDENTIFIERS"
+    ]
+   },
+   "seconds": 118,
+   "plays": 0
+  },
+  "D23": {
+   "answer": {
+    "patient_id": "P025",
+    "document_type": "CONSULT_LETTER",
+    "flags": [
+     "INACTIVE_PATIENT"
+    ]
+   },
+   "seconds": 81,
+   "plays": 0
+  },
+  "D25": {
+   "answer": {
+    "patient_id": "P023",
+    "document_type": "CONSULT_LETTER",
+    "flags": []
+   },
+   "seconds": 235,
+   "plays": 0
+  },
+  "D27": {
+   "answer": {
+    "patient_id": "P005",
+    "document_type": "IMAGING_REPORT",
+    "flags": [
+     "INACTIVE_PATIENT",
+     "WRONG_RECIPIENT"
+    ]
+   },
+   "seconds": 66,
+   "plays": 0
+  },
+  "D29": {
+   "answer": {
+    "patient_id": "P020",
+    "document_type": "CONSULT_LETTER",
+    "flags": []
+   },
+   "seconds": 122,
+   "plays": 0
+  }
+ }
+}
