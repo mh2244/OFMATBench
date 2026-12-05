@@ -82,8 +82,8 @@ hospital emergency department. Her experience shaped the choice of tasks, and
 she checked the medical content of the cases. This gives the suites a
 reasonable foundation. However, it is not a review by a clinician.
 
-A third limitation is that our human baseline is one volunteer per suite, each
-a friend of a team member. We had no funding to pay participants, so we could
+A third limitation is that our human baseline is two volunteers, one per
+suite, each a friend of a team member. We had no funding to pay participants, so we could
 not recruit more people. Therefore, the comparison with people is a first look.
 It was still useful, because the answers of the volunteers pointed to two
 answer conventions that our prompts leave unstated (see

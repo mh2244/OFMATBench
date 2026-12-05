@@ -227,8 +227,9 @@ Limitations
   assistant in a pharmacy that shared space with a family practice, and who
   volunteered in the emergency department at SickKids. No physician, nurse, or
   clinic administrator reviewed the cases.
-- The human baseline is one volunteer per suite, each a friend of a team
-  member, on 13 or 14 cases. We had no funding to pay participants, so we could
+- The human baseline is two volunteers, one per suite, each a friend of a team
+  member, on 13 or 14 cases per suite. Neither was involved in creating the
+  benchmark. We had no funding to pay participants, so we could
   not recruit more people.
 - The recordings and handwriting come from a few speakers and a few writers.
 - Each suite has 18 test cases and 10 hard cases. As a result, the intervals

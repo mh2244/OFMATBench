@@ -177,7 +177,10 @@ interval for the difference in overall score excluded zero for only
 pairs on the hard split. Therefore, we do not rank the models (see
 [Results](results.qmd#paired-differences)).
 
-In addition, one volunteer per suite answered a sample of the cases. The
+In addition, two volunteers answered a sample of the cases. One volunteer
+answered the voicemail, documents, and scheduling suites, and the other
+answered the records release and lab requisition suites. Neither volunteer was
+involved in creating the benchmark or had seen the cases before. The
 volunteers matched the models on documents and scheduling. However, they scored
 far lower on voicemail and lab requisition, mostly because of answer
 conventions that our prompts do not state (see

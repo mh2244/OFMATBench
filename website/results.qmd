@@ -225,11 +225,13 @@ limitation and did not change the frozen grader.
 
 ## Comparison with human volunteers {#human-baseline}
 
-To compare the models with people, one volunteer per suite answered the
-odd-numbered cases, which amounted to 13 or 14 cases per suite from both
-splits. Two volunteers took part, and each was a friend of a team member. One
-volunteer answered the voicemail, documents, and scheduling suites, and the
-other answered the records release and lab requisition suites. The volunteers
+To compare the models with people, two volunteers answered the odd-numbered
+cases, which amounted to 13 or 14 cases per suite from both splits. Each
+volunteer was a friend of a team member. One volunteer answered the voicemail,
+documents, and scheduling suites, and the other answered the records release
+and lab requisition suites, so each suite was answered by one person. Neither
+volunteer was involved in creating the benchmark, and neither had seen the
+cases before answering them. The volunteers
 received the same prompt, word for word, and the same input files as the
 models. They used no AI tools and no web search, and they had no time limit. We
 collected this baseline after the model results, and we wrote down its rules
