@@ -323,7 +323,7 @@ function renderFinish() {
   const out = el("div", {});
   const download = () => {
     const text = JSON.stringify(buildResult(), null, 1);
-    const name = "OFMATBench_human_" + PACKET.suite + "_" + state.participant + ".json";
+    const name = "ONMedBench_human_" + PACKET.suite + "_" + state.participant + ".json";
     try {
       const link = el("a", { href: URL.createObjectURL(new Blob([text], { type: "application/json" })), download: name });
       document.body.append(link); link.click(); link.remove();

@@ -186,7 +186,7 @@ def main():
             "cases": cases,
         }
         payload = json.dumps(packet, ensure_ascii=False).replace("</", "<\\/")
-        out = os.path.join(OUT, f"OFMATBench_human_{suite}.html")
+        out = os.path.join(OUT, f"ONMedBench_human_{suite}.html")
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(template.replace("/*__PACKET_JSON__*/null", payload, 1))
         size = os.path.getsize(out) / 1e6

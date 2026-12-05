@@ -21,7 +21,7 @@ Record each decision with a date so the group can see what is settled.
 
 ## To decide
 
-- [x] Benchmark name: OFMATBench (see Nov 30); renamed ONMedBench on Dec 5
+- [x] Benchmark name: ONMedBench (called OFMATBench until Dec 5; see Nov 30)
 - [x] Paper vs. website: website only (see Nov 30)
 - [x] Which models: 5 via OpenRouter (see `harness/MODELS.md`); 5 runs per case (see Nov 25)
 - [x] Tests per suite: 20 (see Nov 24)
@@ -127,7 +127,7 @@ costs below are from `results/scores.csv`; times are Toronto time.
 
 ## Website only (Nov 30, 2026)
 
-- **Name:** OFMATBench.
+- **Name:** settled on this date; the benchmark was renamed ONMedBench on Dec 5 (see below).
 - **The write-up is the website** (`website/`); the paper was dropped. Notes that said "record in the paper"
   now say "on the website".
 - **Repository made public** and the site published with GitHub Pages at https://mh2244.github.io/OFMATBench/.
@@ -157,8 +157,8 @@ costs below are from `results/scores.csv`; times are Toronto time.
 - **Name:** the benchmark is now called **ONMedBench**. The website, README and answer forms use the new name.
   Kept under the earlier name (OFMATBench) so that nothing the models saw changes and existing links keep working:
   the repository address and website URL, everything in `suites/` (including the "FICTIONAL TEST DATA" stamps on
-  v1.0 inputs and the canary string), the roster file name, environment variable names, and the names of the
-  human-baseline answer files. Earlier entries in this file keep the old name.
+  v1.0 inputs and the canary string), the roster file name and environment variable names. The human-baseline answer files were renamed to
+  `ONMedBench_human_<suite>_<code>.json` later the same day; the format label inside them is unchanged.
 - **Human baseline on the website:** the Results page reports one volunteer per suite (friends of team members)
   next to the models on the same cases, with the frozen grading. Two gaps are explained and left as graded: the
   voicemail volunteer left the patient's name blank when the caller was the patient, and the lab requisition
