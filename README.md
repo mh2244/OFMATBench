@@ -138,11 +138,12 @@ repository work, explanations and writing.
 
 **Tools.**
 
-- Claude Opus 5.5 (`claude-opus-5-5`), through Claude Code (Anthropic's coding agent) and in the Claude app.
+- Claude Opus 5.5 (`claude-opus-5-5`), through Claude Code (Anthropic's coding agent) and in the Claude app,
+  from November to December 2026.
 - Claude Fable 5.2 (`claude-fable-5-2`), in the Claude app working as a coding agent on the repository, in
   December 2026.
-- GPT-6.1 Sol (`gpt-6.1-sol`), used through OpenAI Codex (a coding agent), and GPT-6, used through the ChatGPT
-  web app.
+- GPT-6.1 Sol (`gpt-6.1-sol`), used through OpenAI Codex (a coding agent), from November to December 2026,
+  and GPT-6, used through the ChatGPT web app.
 
 None of these models is among the models evaluated, and none was used to grade model responses; grading is the
 deterministic code in `harness/grade.py`.
