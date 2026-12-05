@@ -235,12 +235,6 @@ with one of them should read the scores accordingly.
   information is missing, the model should say so and not force an answer.
 - Being right every time matters more than being right on average. Therefore,
   we report pass^5 alongside pass@1.
-- Ontario rules and English are the standard. Practice in other provinces or
-  languages is not covered.
-- The answer keys follow two conventions that the prompts do not state: a
-  caller who phones about themselves is also the patient, and the payer is
-  OHIP unless the chart says otherwise (see
-  [Results](results.qmd#human-baseline)).
 :::
 :::
 :::
@@ -272,6 +266,10 @@ Limitations
   report a dose-insensitive rescoring as an added analysis. However, it cannot
   check whether a stated dose is right. A future version should fix the prompt
   or add doses to the keys.
+- The answer keys follow two conventions that the prompts do not state: a
+  caller who phones about themselves is also the patient, and the payer is
+  OHIP unless the chart says otherwise (see
+  [Results](results.qmd#human-baseline)).
 - The grader accepts extra policy clauses. Therefore, listing every clause
   always passes that field of a records-release answer.
 - The limit of 4,000 output tokens causes some empty responses.
