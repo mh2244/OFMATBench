@@ -16,7 +16,8 @@ Steps, in order:
     3. field_scores.py (test, hard)    secondary metrics in the same folders
     4. baselines.py                    results/baselines/            (added after the results)
     5. medication_posthoc.py           results/posthoc_medication/   (added after the results)
-    6. quarto render website           website/_site/                (only with --website)
+    6. human_scores.py                 results/human_baseline/                (human baseline; skipped if no answers)
+    7. quarto render website           website/_site/                (only with --website)
 """
 
 import argparse
@@ -38,6 +39,7 @@ STEPS = [
     ["field_scores.py", "--split", "hard"],
     ["baselines.py"],
     ["medication_posthoc.py"],
+    ["human_scores.py"],
 ]
 
 

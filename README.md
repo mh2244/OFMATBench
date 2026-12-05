@@ -76,6 +76,7 @@ and grading. It is run and reported separately (`python harness/run.py --split h
 | `results/raw/` | Every saved model response, one file per model, case and run |
 | `results/summary/`, `results/summary_hard/` | Scores with uncertainty and secondary metrics for the v1.0 test and v1.1 hard splits |
 | `results/baselines/`, `results/posthoc_medication/` | Analyses added after the results (`harness/POSTHOC.md`) |
+| `human_baseline/` | How the human baseline is collected (`README.md`); the answer forms are generated into `packets/` |
 | `website/` | Quarto website that presents the benchmark and results (see `website/README.md`) |
 | `planning/` | Decision log (`decisions.md`), hard-split tracker, and early plans in `archive/` |
 | `.github/workflows/` | Automatic checks on every push: code style, self-test, reproducibility |
@@ -158,7 +159,8 @@ baselines and the dose-insensitive medication rescoring); the GitHub Actions wor
 **Debugging and repository work.** Retrying the API calls that failed when the OpenRouter budget limit was hit,
 resolving Git issues and merge conflicts, publishing the website to GitHub Pages, and drafting commit messages
 and pull-request descriptions. In December, Claude Fable 5.2 checked the repository and the published website
-for leftover items and updated the bench card checklist and this statement.
+for leftover items, updated the bench card checklist and this statement, and wrote the human-baseline answer
+forms and scoring script (`harness/human_packet.py`, `harness/human_scores.py`).
 
 **Explanations and writing.** Explaining the benchmarks and papers we compared against and the methods we then
 chose between (pass@k and pass^k, cluster-bootstrap intervals, the BetterBench checklist); checking that figures,

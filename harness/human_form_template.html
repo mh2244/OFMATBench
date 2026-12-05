@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFMATBench answer form</title>
+<style>
+  :root { --ink: #1f2d33; --muted: #5a6a70; --rule: #cbd5d4; --field: #eaf1ef; --pen: #2346a0; --mark: #f3e36a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: #fafbfa; }
+  header { border-bottom: 2px solid var(--ink); padding: 0.7rem 1.2rem; display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap; background: #fff; position: sticky; top: 0; z-index: 5; }
+  header .name { font-weight: 800; }
+  header .where { color: var(--muted); }
+  header .saved { margin-left: auto; color: var(--muted); font-size: 0.85rem; }
+  main { max-width: 1000px; margin: 0 auto; padding: 1.2rem; }
+  h1 { font-size: 1.5rem; margin: 0.4rem 0 0.8rem; }
+  h2 { font-size: 1.1rem; margin: 1.6rem 0 0.5rem; padding-top: 0.5rem; border-top: 2px solid var(--ink); }
+  p, li { max-width: 72ch; }
+  pre { white-space: pre-wrap; word-wrap: break-word; font: 0.86rem/1.45 ui-monospace, Menlo, Consolas, monospace; background: #fff; border: 1px solid var(--rule); padding: 0.8rem; margin: 0.4rem 0; }
+  details.rules { border: 2px solid var(--ink); background: #fff; margin: 0.8rem 0 1.2rem; }
+  details.rules > summary { cursor: pointer; padding: 0.5rem 0.8rem; font-weight: 700; background: var(--field); }
+  details.rules pre { border: none; margin: 0; max-height: 55vh; overflow: auto; }
+  details.rules .note { padding: 0 0.8rem 0.6rem; color: var(--muted); font-size: 0.9rem; margin: 0; }
+  .file-name { font-size: 0.85rem; color: var(--muted); margin: 1rem 0 0.2rem; }
+  audio { width: 100%; max-width: 560px; }
+  img.doc { max-width: 100%; border: 1px solid var(--rule); cursor: zoom-in; display: block; background: #fff; }
+  .doc-wrap.zoom { overflow: auto; border: 1px solid var(--rule); }
+  .doc-wrap.zoom img.doc { max-width: none; cursor: zoom-out; border: none; }
+  fieldset { border: 1px solid var(--rule); background: #fff; margin: 0 0 0.7rem; padding: 0.6rem 0.8rem 0.7rem; }
+  legend { font-weight: 700; padding: 0 0.3rem; }
+  legend .key { font: 0.78rem ui-monospace, Menlo, Consolas, monospace; color: var(--muted); font-weight: 400; margin-left: 0.4rem; }
+  .hint { color: var(--muted); font-size: 0.86rem; margin: 0 0 0.4rem; }
+  .opts { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; }
+  .opts label { white-space: nowrap; }
+  input[type=text], select, textarea { font: inherit; color: var(--pen); padding: 0.3rem 0.45rem; border: 1px solid var(--muted); border-radius: 2px; width: 100%; max-width: 420px; background: #fff; }
+  textarea { max-width: 640px; min-height: 4.5rem; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, td.slot:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; }
+  .nav { display: flex; gap: 0.6rem; margin: 1.4rem 0 2.5rem; flex-wrap: wrap; }
+  button { font: inherit; font-weight: 700; padding: 0.5rem 1rem; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; border-radius: 2px; }
+  button.primary { background: var(--pen); border-color: var(--pen); color: #fff; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  .warn { background: rgba(243, 227, 106, 0.45); padding: 0.6rem 0.8rem; margin: 0.8rem 0; max-width: 72ch; }
+  .steps { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+  .steps button { padding: 0.15rem 0.5rem; font-weight: 600; font-size: 0.85rem; border-width: 1px; }
+  .steps button.done { background: var(--field); }
+  .steps button.here { background: var(--ink); color: #fff; }
+  table.sched { border-collapse: collapse; margin: 0.3rem 0 1rem; font-size: 0.88rem; background: #fff; }
+  table.sched th, table.sched td { border: 1px solid var(--rule); padding: 0.18rem 0.6rem; text-align: left; }
+  table.sched th { background: var(--field); font-weight: 600; }
+  table.sched tr.gap td, table.sched tr.gap th { border-top: 3px double var(--ink); }
+  td.slot { cursor: pointer; }
+  td.slot.booked { color: var(--muted); background: #f1f3f3; }
+  td.slot.same_day_reserved { background: rgba(243, 227, 106, 0.3); }
+  td.slot.picked { background: var(--pen); color: #fff; font-weight: 700; }
+  .days { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .picked-id { font: 0.95rem ui-monospace, Menlo, Consolas, monospace; color: var(--pen); }
+</style>
+</head>
+<body>
+<header>
+  <span class="name">OFMATBench answer form</span>
+  <span class="where" id="where"></span>
+  <span class="saved" id="saved"></span>
+</header>
+<main id="main"></main>
+
+<script>
+const PACKET = /*__PACKET_JSON__*/null;
+
+// ---------- state (kept in this browser so a closed tab does not lose answers) ----------
+const STORE_KEY = "ofmat-human-" + PACKET.suite + "-" + PACKET.benchmark_version;
+const N = PACKET.cases.length;
+let state = loadState() || { participant: "", started_utc: null, view: -1, cases: {}, clinic_experience: null, comments: "" };
+for (const c of PACKET.cases) {
+  if (!state.cases[c.id]) state.cases[c.id] = { answer: {}, raw: {}, ms: 0, plays: 0 };
+}
+let shownSince = null;
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) { return null; }
+}
+function saveState() {
+  let ok = true;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { ok = false; }
+  document.getElementById("saved").textContent = ok ? "Answers saved in this browser" : "Keep this tab open until you download your answers";
+}
+function tick() {
+  // add the time the current case has been on screen
+  if (shownSince !== null && state.view >= 0 && state.view < N) {
+    state.cases[PACKET.cases[state.view].id].ms += Date.now() - shownSince;
+  }
+  shownSince = (document.visibilityState === "visible" && state.view >= 0 && state.view < N) ? Date.now() : null;
+}
+document.addEventListener("visibilitychange", () => { tick(); saveState(); });
+window.addEventListener("beforeunload", () => { tick(); saveState(); });
+
+// ---------- small DOM helpers ----------
+function el(tag, attrs, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined && v !== false) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid !== null && kid !== undefined) node.append(kid.nodeType ? kid : document.createTextNode(kid));
+  }
+  return node;
+}
+function go(view) {
+  tick();
+  state.view = view;
+  if (view >= 0 && !state.started_utc) state.started_utc = new Date().toISOString();
+  saveState();
+  render();
+  tick();
+  window.scrollTo(0, 0);
+}
+function splitList(text) {
+  return (text || "").split(/[,;\n]/).map((s) => s.trim()).filter((s) => s);
+}
+function answered(caseId) {
+  return Object.values(state.cases[caseId].answer).some((v) => (Array.isArray(v) ? v.length > 0 : v !== null && v !== undefined));
+}
+
+// ---------- the rules shown to the models ----------
+function rulesPanel(open) {
+  // on task pages the panel stays open or closed as the participant last left it
+  const remember = (e) => { if (state.view >= 0) { state.rules_open = e.target.open; saveState(); } };
+  return el("details", { class: "rules", open: open, ontoggle: remember },
+    el("summary", {}, "Rules for this task (the same text the AI models received)"),
+    el("pre", {}, PACKET.prompt),
+    el("p", { class: "note" }, "The last lines describe the answer format the AI models used. You fill in the form instead."));
+}
+
+// ---------- inputs of one case ----------
+function inputBlock(input, record) {
+  const nodes = [el("div", { class: "file-name" }, input.name)];
+  if (input.kind === "audio") {
+    const audio = el("audio", { controls: true, preload: "auto", src: input.data });
+    audio.addEventListener("play", () => { record.plays += 1; saveState(); });
+    nodes.push(audio);
+  } else if (input.kind === "image") {
+    const wrap = el("div", { class: "doc-wrap" });
+    wrap.append(el("img", { class: "doc", src: input.data, alt: "Document image " + input.name, title: "Click to zoom", onclick: () => wrap.classList.toggle("zoom") }));
+    nodes.push(wrap);
+  } else if (input.kind === "text") {
+    nodes.push(el("pre", {}, input.data));
+  }
+  return nodes;
+}
+
+// ---------- answer fields ----------
+function fieldBox(field, ...kids) {
+  return el("fieldset", {},
+    el("legend", {}, field.label, el("span", { class: "key" }, field.key)),
+    field.hint ? el("p", { class: "hint" }, field.hint) : null, ...kids);
+}
+function renderField(field, record) {
+  const ans = record.answer, raw = record.raw, key = field.key;
+  const changed = () => saveState();
+  if (field.type === "text") {
+    return fieldBox(field, el("input", { type: "text", value: raw[key] || "", placeholder: field.placeholder || "", autocomplete: "off", spellcheck: "false",
+      oninput: (e) => { raw[key] = e.target.value; ans[key] = e.target.value.trim() || null; changed(); } }));
+  }
+  if (field.type === "list_text") {
+    return fieldBox(field, el("input", { type: "text", value: raw[key] || "", placeholder: field.placeholder || "", autocomplete: "off", spellcheck: "false",
+      oninput: (e) => { raw[key] = e.target.value; ans[key] = splitList(e.target.value); changed(); } }));
+  }
+  if (field.type === "select") {
+    const select = el("select", { onchange: (e) => { ans[key] = e.target.value || null; changed(); } },
+      el("option", { value: "" }, "Choose..."),
+      field.options.map((o) => el("option", { value: o, selected: ans[key] === o }, o)));
+    return fieldBox(field, select);
+  }
+  if (field.type === "choice") {
+    return fieldBox(field, el("div", { class: "opts" }, field.options.map((o) =>
+      el("label", {}, el("input", { type: "radio", name: key, value: o, checked: ans[key] === o, onchange: () => { ans[key] = o; changed(); } }), " " + o))));
+  }
+  if (field.type === "checks" || field.type === "checks_plus") {
+    const ticked = new Set(raw[key + ":ticked"] || []);
+    const update = () => {
+      raw[key + ":ticked"] = field.options.filter((o) => ticked.has(o));
+      const others = field.type === "checks_plus" ? splitList(raw[key + ":other"]).map((t) => "Other: " + t) : [];
+      ans[key] = raw[key + ":ticked"].concat(others);
+      changed();
+    };
+    const boxes = el("div", { class: "opts" }, field.options.map((o) =>
+      el("label", {}, el("input", { type: "checkbox", checked: ticked.has(o), onchange: (e) => { if (e.target.checked) ticked.add(o); else ticked.delete(o); update(); } }), " " + o)));
+    const other = field.type === "checks_plus"
+      ? [el("p", { class: "hint", style: "margin-top:0.6rem" }, field.other_hint), el("input", { type: "text", value: raw[key + ":other"] || "", autocomplete: "off", spellcheck: "false",
+          oninput: (e) => { raw[key + ":other"] = e.target.value; update(); } })]
+      : [];
+    if (ans[key] === undefined) ans[key] = [];
+    return fieldBox(field, boxes, ...other);
+  }
+  if (field.type === "slot") return renderSlotField(field, record);
+  return fieldBox(field, "Unknown field type");
+}
+
+// ---------- scheduling: the schedule JSON laid out as a table per day ----------
+function renderSlotField(field, record) {
+  const ans = record.answer, key = field.key;
+  const caseData = PACKET.cases[state.view];
+  const sched = caseData.inputs.find((i) => i.kind === "schedule").data;
+  const special = field.special;
+  const picked = el("span", { class: "picked-id" });
+  const cells = {};
+  const show = () => {
+    for (const [id, td] of Object.entries(cells)) td.classList.toggle("picked", ans[key] === id);
+    picked.textContent = ans[key] && !special.includes(ans[key]) ? ans[key] : "none";
+    for (const r of radios) r.checked = ans[key] === r.value;
+  };
+  const pick = (value) => { ans[key] = ans[key] === value ? null : value; saveState(); show(); };
+  const radios = special.map((s) => el("input", { type: "checkbox", value: s, onchange: () => pick(s) }));
+
+  const physicians = [...new Set(sched.slots.map((s) => s.physician_id))].sort();
+  const dates = [...new Set(sched.slots.map((s) => s.date))].sort();
+  const byKey = {};
+  for (const s of sched.slots) byKey[s.date + " " + s.start + " " + s.physician_id] = s;
+  const minutes = (t) => parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3), 10);
+  const days = el("div", { class: "days" });
+  for (const date of dates) {
+    const starts = [...new Set(sched.slots.filter((s) => s.date === date).map((s) => s.start))].sort();
+    const weekday = new Date(date + "T12:00:00Z").toLocaleDateString("en-CA", { weekday: "long", timeZone: "UTC" });
+    const table = el("table", { class: "sched" },
+      el("caption", { style: "text-align:left;font-weight:700;padding:0.2rem 0" }, weekday + " " + date),
+      el("tr", {}, el("th", {}, "Start"), physicians.map((p) => el("th", {}, p))));
+    let previous = null;
+    for (const start of starts) {
+      const gap = previous !== null && minutes(start) - minutes(previous) > 15;
+      const row = el("tr", { class: gap ? "gap" : null }, el("th", {}, start));
+      for (const p of physicians) {
+        const slot = byKey[date + " " + start + " " + p];
+        if (!slot) { row.append(el("td", {}, "")); continue; }
+        const label = slot.status + (slot.minutes !== 15 ? " (" + slot.minutes + " min)" : "");
+        const td = el("td", { class: "slot " + slot.status, tabindex: "0", title: slot.slot_id, role: "button",
+          onclick: () => pick(slot.slot_id), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(slot.slot_id); } } }, label);
+        cells[slot.slot_id] = td;
+        row.append(td);
+      }
+      table.append(row);
+      previous = start;
+    }
+    days.append(table);
+  }
+  const meta = Object.entries(sched).filter(([k]) => k !== "slots").map(([k, v]) => k + ": " + v).join("\n");
+  const box = el("div", {},
+    el("div", { class: "file-name" }, "schedule.json (every slot in the file, shown as a table; slots are 15 minutes unless marked)"),
+    el("pre", {}, meta), days,
+    fieldBox(field,
+      el("p", {}, "Slot chosen: ", picked),
+      el("div", { class: "opts" }, special.map((s, i) => el("label", {}, radios[i], " " + s)))));
+  show();
+  return box;
+}
+
+// ---------- views ----------
+function stepList() {
+  return el("ul", { class: "steps" }, PACKET.cases.map((c, i) =>
+    el("li", {}, el("button", { class: (i === state.view ? "here" : answered(c.id) ? "done" : ""), onclick: () => go(i), title: answered(c.id) ? "Answered" : "Not answered yet" }, String(i + 1)))));
+}
+function renderIntro() {
+  const code = el("input", { type: "text", value: state.participant, maxlength: "12", placeholder: "e.g. H1", style: "max-width:160px", autocomplete: "off",
+    oninput: (e) => { state.participant = e.target.value.replace(/[^A-Za-z0-9_-]/g, ""); e.target.value = state.participant; start.disabled = !state.participant; saveState(); } });
+  const start = el("button", { class: "primary", disabled: !state.participant, onclick: () => go(0) }, state.started_utc ? "Continue" : "Start");
+  const reset = state.started_utc
+    ? el("button", { onclick: () => { if (confirm("Clear every answer in this form and start over?")) { try { localStorage.removeItem(STORE_KEY); } catch (e) { /* nothing stored */ } location.reload(); } } }, "Clear answers and start over")
+    : null;
+  return [
+    el("h1", {}, PACKET.title),
+    el("p", {}, "Thank you for helping. We gave these " + N + " tasks to AI models, and we want to know how people do on the same tasks. Every patient, clinic and document here is fictional."),
+    el("h2", {}, "How it works"),
+    el("ul", {},
+      el("li", {}, "Read the rules below. They are exactly what the AI models were given, and they stay available on every page."),
+      el("li", {}, "Answer each task using only the rules and the material shown. Please do not use AI tools or search the web."),
+      el("li", {}, "There is no time limit. You can replay, re-read and go back to change answers. The form records how long each task is on screen" + (PACKET.suite === "voicemail" ? " and how many times you play each recording." : ".")),
+      el("li", {}, "If something is not stated, leave that answer blank."),
+      el("li", {}, "At the end, download your answers file and send it to the person who invited you.")),
+    el("p", {}, "Your answers will be shared publicly as part of the benchmark's results under the code below, never under your name."),
+    el("h2", {}, "Your participant code"),
+    el("p", { class: "hint" }, "Use the code you were given."),
+    code,
+    el("h2", {}, "The rules"),
+    rulesPanel(true),
+    el("div", { class: "nav" }, start, reset),
+  ];
+}
+function renderCase(i) {
+  const c = PACKET.cases[i];
+  const record = state.cases[c.id];
+  const inputs = c.inputs.filter((x) => x.kind !== "schedule").flatMap((x) => inputBlock(x, record));
+  return [
+    el("h1", {}, "Task " + (i + 1) + " of " + N),
+    stepList(),
+    rulesPanel(state.rules_open === true),
+    el("h2", {}, "Material"),
+    ...inputs,
+    el("h2", {}, "Your answer"),
+    ...PACKET.fields.map((f) => renderField(f, record)),
+    el("div", { class: "nav" },
+      el("button", { onclick: () => go(i - 1) }, i === 0 ? "Back to instructions" : "Previous"),
+      el("button", { class: "primary", onclick: () => go(i + 1) }, i === N - 1 ? "Finish" : "Next")),
+  ];
+}
+function buildResult() {
+  const cases = {};
+  for (const c of PACKET.cases) {
+    const r = state.cases[c.id];
+    const answer = {};
+    for (const f of PACKET.fields) {
+      const v = r.answer[f.key];
+      answer[f.key] = v === undefined ? (f.type.startsWith("checks") || f.type === "list_text" ? [] : null) : v;
+    }
+    cases[c.id] = { answer: answer, seconds: Math.round(r.ms / 1000), plays: r.plays };
+  }
+  return { format: "ofmatbench-human-1", suite: PACKET.suite, benchmark_version: PACKET.benchmark_version,
+    participant: state.participant, started_utc: state.started_utc, finished_utc: new Date().toISOString(),
+    clinic_experience: state.clinic_experience, comments: state.comments || "", cases: cases };
+}
+function renderFinish() {
+  const missing = PACKET.cases.map((c, i) => (answered(c.id) ? null : i + 1)).filter((x) => x);
+  const out = el("div", {});
+  const download = () => {
+    const text = JSON.stringify(buildResult(), null, 1);
+    const name = "OFMATBench_human_" + PACKET.suite + "_" + state.participant + ".json";
+    try {
+      const link = el("a", { href: URL.createObjectURL(new Blob([text], { type: "application/json" })), download: name });
+      document.body.append(link); link.click(); link.remove();
+    } catch (e) { /* the text box below still has the answers */ }
+    out.replaceChildren(
+      el("p", {}, "A file named ", el("strong", {}, name), " should now be in your Downloads folder. Please send it to the person who invited you."),
+      el("p", { class: "hint" }, "If no file was downloaded, copy all the text in this box and send that instead."),
+      el("textarea", { readonly: true, id: "result-text", style: "max-width:100%;min-height:10rem;font:0.8rem ui-monospace,Menlo,monospace" }, text));
+  };
+  return [
+    el("h1", {}, "Finish"),
+    stepList(),
+    missing.length ? el("p", { class: "warn" }, "No answer yet for task" + (missing.length > 1 ? "s " : " ") + missing.join(", ") + ". You can go back with the numbered buttons above.") : null,
+    el("h2", {}, "Two last questions"),
+    el("fieldset", {}, el("legend", {}, "Have you ever worked in a clinic or medical office?"),
+      el("div", { class: "opts" }, ["yes", "no"].map((o) => el("label", {}, el("input", { type: "radio", name: "clinic", checked: state.clinic_experience === o, onchange: () => { state.clinic_experience = o; saveState(); } }), " " + o)))),
+    el("fieldset", {}, el("legend", {}, "Was anything unclear? (optional)"),
+      el("p", { class: "hint" }, "Stored with your answers, so please do not include personal details."),
+      el("textarea", { oninput: (e) => { state.comments = e.target.value; saveState(); } }, state.comments || "")),
+    el("div", { class: "nav" },
+      el("button", { onclick: () => go(N - 1) }, "Previous"),
+      el("button", { class: "primary", id: "download", onclick: download }, "Download my answers")),
+    out,
+  ];
+}
+function render() {
+  const view = Math.max(-1, Math.min(N, state.view));
+  state.view = view;
+  document.getElementById("where").textContent = PACKET.title;
+  const nodes = view === -1 ? renderIntro() : view === N ? renderFinish() : renderCase(view);
+  document.getElementById("main").replaceChildren(...nodes.filter((n) => n));
+}
+render();
+tick();
+saveState();
+</script>
+</body>
+</html>

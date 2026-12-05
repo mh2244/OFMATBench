@@ -15,7 +15,9 @@ Run everything from the **repository root**.
 | `reproduce.py` | Regenerates every result file from `results/raw/` in one command; `--check` fails if anything differs (used by CI) |
 | `baselines.py` | Simple-rule baselines (most common answer, first open slot, random choice) → `results/baselines/`. Added after the results |
 | `medication_posthoc.py` | Rescores voicemail medications without doses → `results/posthoc_medication/`. Added after the results |
-| `POSTHOC.md` | The rules for the two analyses above, written before they were run |
+| `human_packet.py` | Builds the human-baseline answer forms (one HTML file per suite) from `human_form_template.html` → `human_baseline/packets/` |
+| `human_scores.py` | Grades returned human answers (`results/human_baseline/responses/`) with the same rules as the models → `results/human_baseline/` |
+| `POSTHOC.md` | The rules for the analyses added after the results (baselines, medication rescoring, human baseline), written before they were run |
 | `render_chart.py` | Renders EHR-style chart images from the patient roster (used while building cases) |
 
 ## One-time setup
