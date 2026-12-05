@@ -144,7 +144,8 @@ repository work, explanations and writing.
   on the repository, in December 2026.
 - GPT-6.1 Sol (`gpt-6.1-sol`, released September 29, 2026), through OpenAI Codex (a coding agent), from November
   to December 2026.
-- GPT-6 Astra (`gpt-6-astra`, released September 3, 2026), through the ChatGPT web app.
+- GPT-6 Astra (`gpt-6-astra`, released September 3, 2026), through the ChatGPT web app, from November to
+  December 2026.
 
 The identifiers are the model IDs that Anthropic and OpenAI publish. None of the four has a dated snapshot ID, so
 each is given with its release date.
