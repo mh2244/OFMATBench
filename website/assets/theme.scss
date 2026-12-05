@@ -334,6 +334,31 @@ caption, figcaption {
   }
 }
 
+// ---- Reference list at the foot of each page ----
+// Set smaller and quieter than the text, like the notes at the foot of a
+// form. The References page lists everything at full size.
+#quarto-appendix.default {
+  .quarto-appendix-heading {
+    font-size: 0.85rem !important;
+    font-weight: 700;
+    letter-spacing: normal;
+    border-top: none;
+    padding-top: 0;
+    margin-bottom: 0.5rem;
+  }
+  #quarto-bibliography > .references {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: $muted;
+    .csl-entry {
+      margin-bottom: 0.3rem;
+    }
+    a {
+      color: $muted;
+    }
+  }
+}
+
 // ---- Accessibility ----
 a:focus-visible, button:focus-visible {
   outline: 2px solid $pen;
