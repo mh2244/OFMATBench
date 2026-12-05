@@ -41,7 +41,8 @@ quarto render website    # builds website/_site/
 
 - Printed-form grammar: slate ink for structure, ballpoint blue (`#2346A0`) for data,
   pale green-grey (`#EAF1EF`) for section strips, highlighter only for caveats.
-- Raleway for headings and labels, Source Serif 4 for body text. No all-caps labels.
+- One typeface, Inter: regular weight with tight letter-spacing for titles and headings, bold for labels.
+  No all-caps labels.
 - Never show a variable name: use the label maps in `R/helpers.R`.
 - Percentages with one decimal in tables; whole percentages with "percent" spelled out in running text;
   thousands with commas; every table and figure has a
